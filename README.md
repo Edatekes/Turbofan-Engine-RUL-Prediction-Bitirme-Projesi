@@ -38,11 +38,14 @@ cd ..
 | Bölüm | Kapsam |
 |---|---|
 | [Veri inceleme ve ön işleme](02_eda_ve_on_isleme/) · [Model girdileri](03_model_girdisi/) | Sensörler, motor bölmeleri, ölçekleme ve pencereleme |
-| [CNN](04_cnn_attention/scripts/cnn_attention/README.md) · [LSTM](05_lstm_attention/) · [GRU](06_gru/) | FD001, FD002, FD004 |
-| [SVR](07_svr/results/COMPARISON.md) · [Gradient Boosting](08_gradient_boosting/results/COMPARISON.md) | FD001, FD002, FD004 |
-| CNN–LSTM | [FD001](10_cnn_lstm_hibrit/fd001/REPORT.md) · [FD002](10_cnn_lstm_hibrit/fd002/COMPARISON.md) |
-| [Sürekli öğrenme](09_surekli_ogrenme/03_resmi_test/reports/REPORT.md) | Altı yöntem, sabit FD001 ölçekleyicileri ve [FD002 ek deneyi](09_surekli_ogrenme/04_fd002_normalizasyon/reports/REPORT.md) |
-| [Sürekli öğrenme 2](sürekli_ögrenme2/02_resmi_test/reports/REPORT.md) | İlk üç yöntem, göreve özgü sensör ölçekleme ve sabit FD001 hedef ölçekleyicisi |
+| [CNN](04_cnn_attention/scripts/cnn_attention/README.md) | [FD001](04_cnn_attention/results/fd001/cnn_attention_comparison/official_test/OFFICIAL_TEST_REPORT.md) · [FD002](04_cnn_attention/results/fd002/cnn_attention_4model/official_test/OFFICIAL_TEST_REPORT.md) · [FD004](04_cnn_attention/results/fd004/cnn_attention_4model/official_test/OFFICIAL_TEST_REPORT.md) |
+| [LSTM](05_lstm_attention/README.md) | [FD001](05_lstm_attention/results/fd001/lstm_attention_163216/OFFICIAL_TEST_REPORT.md) · [FD002](05_lstm_attention/results/fd002/lstm_attention_163216/OFFICIAL_TEST_REPORT.md) · [FD004](05_lstm_attention/results/fd004/lstm_attention_163216/OFFICIAL_TEST_REPORT.md) |
+| [GRU](06_gru/README.md) | [FD001](06_gru/results/fd001/official_test/summary.csv) · [FD002](06_gru/results/fd002/official_test/summary.csv) · [FD004](06_gru/results/fd004/official_test/summary.csv) |
+| [SVR](07_svr/results/COMPARISON.md) | [FD001](07_svr/results/fd001/official_test/summary.csv) · [FD002](07_svr/results/fd002/official_test/summary.csv) · [FD004](07_svr/results/fd004/official_test/summary.csv) |
+| [Gradient Boosting](08_gradient_boosting/results/COMPARISON.md) | [FD001](08_gradient_boosting/results/fd001/official_test/summary.csv) · [FD002](08_gradient_boosting/results/fd002/official_test/summary.csv) · [FD004](08_gradient_boosting/results/fd004/official_test/summary.csv) |
+| [CNN–LSTM](10_cnn_lstm_hibrit/) | [FD001](10_cnn_lstm_hibrit/fd001/REPORT.md) · [FD002](10_cnn_lstm_hibrit/fd002/COMPARISON.md) |
+| [Sürekli öğrenme](09_surekli_ogrenme/03_resmi_test/reports/REPORT.md) | [Altı yöntem](09_surekli_ogrenme/02_birlesik_ve_oncelikli_replay/reports/SIX_METHOD_COMPARISON.md), sabit FD001 ölçekleyicileri ve [FD002 ek deneyi](09_surekli_ogrenme/04_fd002_normalizasyon/reports/REPORT.md) |
+| [Sürekli öğrenme 2](sürekli_ögrenme2/02_resmi_test/reports/REPORT.md) | [İlk üç yöntem](sürekli_ögrenme2/01_temel_yontemler/reports/REPORT.md), [göreve özgü sensör ölçekleme](sürekli_ögrenme2/02_resmi_test/reports/COMPARISON.md) ve sabit FD001 hedef ölçekleyicisi |
 
 Her bölmede önce motorlar ayrılır. Dönüşümler ilgili eğitim motorlarından öğrenilir. Resmî test verisi ve hedefleri model seçimine girmez. Ana karşılaştırmada her test motorunun son gözlemi için RMSE ve MAE raporlanır. Daha düşük değer daha az hata anlamına gelir.
 
