@@ -1,0 +1,102 @@
+{
+  "dataset": "FD002",
+  "training_reference": "experiments/fd001/lstm_attention_163216",
+  "preprocessing_reference": "experiments/fd002/cnn_attention_4model",
+  "sensors": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    20,
+    21
+  ],
+  "training_engine_count": 260,
+  "outer_training_count": 208,
+  "outer_evaluation_count": 52,
+  "test_engine_count": 259,
+  "dataset_changes": [
+    "input17",
+    "FD002 fold manifest",
+    "train-only 6-condition K-Means and condition z-score",
+    "condition diagnostic columns"
+  ],
+  "hidden_sizes": [
+    16,
+    32,
+    16
+  ],
+  "training_functions_unchanged": true,
+  "architectures": {
+    "lstm_self_attention_flatten": {
+      "package_sha256": "97ae317ec688446c27dae38ce39ab80ac8285b8163867cdeb3abcc7d3cc60d51",
+      "unchanged_functions": [
+        "save",
+        "checkpoint",
+        "read_resume",
+        "RunLock",
+        "target_stats",
+        "EarlyStop",
+        "validate_package",
+        "fit",
+        "base",
+        "selection"
+      ]
+    },
+    "lstm_self_attention_pooling": {
+      "package_sha256": "46e39214141eb9447c8a06bab7367b99ff239e25664ff97e107f7039e9c25748",
+      "unchanged_functions": [
+        "save",
+        "checkpoint",
+        "read_resume",
+        "RunLock",
+        "target_stats",
+        "EarlyStop",
+        "validate_package",
+        "fit",
+        "base",
+        "selection"
+      ]
+    },
+    "lstm_self_attention_last": {
+      "package_sha256": "f955e690c0fa32dfa19791647466a1d0ba5f93c422c4f86a5936e261f0608ea4",
+      "unchanged_functions": [
+        "save",
+        "checkpoint",
+        "read_resume",
+        "RunLock",
+        "target_stats",
+        "EarlyStop",
+        "validate_package",
+        "fit",
+        "base",
+        "selection"
+      ]
+    },
+    "lstm_flatten": {
+      "package_sha256": "6ac11a054a115411036b856e48a01b35bb1ed8642bbb9a88ad8a31bebe147bf5",
+      "unchanged_functions": [
+        "save",
+        "checkpoint",
+        "read_resume",
+        "RunLock",
+        "target_stats",
+        "EarlyStop",
+        "validate_package",
+        "fit",
+        "base",
+        "selection"
+      ]
+    }
+  }
+}

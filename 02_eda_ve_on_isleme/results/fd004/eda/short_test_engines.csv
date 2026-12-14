@@ -1,0 +1,17 @@
+unit_number,observed_cycles,split,is_complete_lifetime
+10,23,test,False
+19,24,test,False
+28,20,test,False
+46,37,test,False
+59,37,test,False
+125,21,test,False
+141,19,test,False
+144,34,test,False
+156,28,test,False
+164,29,test,False
+169,34,test,False
+204,19,test,False
+225,39,test,False
+229,20,test,False
+239,28,test,False
+246,29,test,False

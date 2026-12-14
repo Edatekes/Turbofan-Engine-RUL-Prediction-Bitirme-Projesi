@@ -1,0 +1,5 @@
+,rows,engines,missing_labels,negative_labels,terminal_zero_labels,unit_decrease_steps,expected_unit_decrease_steps,rul_min,rul_max
+FD001,20631,100,0,0,100,20531,20531,0,361
+FD002,53759,260,0,0,260,53499,53499,0,377
+FD003,24720,100,0,0,100,24620,24620,0,524
+FD004,61249,249,0,0,249,61000,61000,0,542

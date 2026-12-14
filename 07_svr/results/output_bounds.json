@@ -1,0 +1,7 @@
+{
+  "negative_predictions": 59,
+  "engines_with_negative_predictions": 12,
+  "above_cap_predictions": 1218,
+  "min_prediction": -8.15292259638246,
+  "max_prediction": 149.74574301895476
+}

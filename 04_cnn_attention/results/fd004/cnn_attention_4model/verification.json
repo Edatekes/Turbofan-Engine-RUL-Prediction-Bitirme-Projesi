@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checkpoints_reloaded": 700,
+  "failed_inner": 0,
+  "refits": 100,
+  "sensor_and_target_scalers_recomputed": true,
+  "all_outer_predictions_recomputed": true,
+  "selection_and_earlystop_verified": true,
+  "official_test_used": false
+}

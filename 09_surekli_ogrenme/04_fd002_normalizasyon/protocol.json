@@ -1,0 +1,63 @@
+{
+  "purpose": "FD002 paired normalization diagnosis; no official test",
+  "arms": [
+    "frozen_fd001",
+    "condition_zscore_fd002"
+  ],
+  "sensors": [
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17,
+    20,
+    21
+  ],
+  "seeds": [
+    101,
+    211,
+    307,
+    1001,
+    2030
+  ],
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "window": 40,
+  "stride": 5,
+  "cap": 125,
+  "initialization": "same matched FD001 Task1 trained checkpoint, per fold/seed/inner",
+  "target_scaler": "same frozen Task1 motor-balanced target scaler in both arms",
+  "optimizer": "AdamW",
+  "lr": 0.0001,
+  "weight_decay_matrix": 0.001,
+  "weight_decay_bias_norm": 0,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "eps": 1e-08,
+  "max_epochs": 100,
+  "patience": 6,
+  "min_delta_cycles": 0.05,
+  "batch": 256,
+  "gradient_clip": 1,
+  "scheduler": null,
+  "loss": "motor-balanced MSE in standardized target units",
+  "selection": "FD002-only inner validation motor-balanced RMSE; median 3 best epochs for outer refit",
+  "outer_refit": "start again from matched outer Task1 checkpoint; no new FD001 training",
+  "condition_fit": "6 clusters; operation StandardScaler + KMeans(n_init=20,random_state=42); per-condition sensor StandardScaler; training engines only",
+  "condition_order": "canonical ascending raw operating-setting centers",
+  "zero_variance": "sklearn StandardScaler scale=1 for constant features; no sensor deletion or clipping",
+  "pairing": "identical FD2 windows, labels, seeds, initial weights, target scaler, optimizer, batch order and dropout RNG until differing stopping epochs",
+  "scope_limit": "diagnostic of FD2 adaptation; not a replacement six-method CL result; no replay, no EWC; no measurement of FD1 forgetting",
+  "reference_engine_sha256": "685ade74ed1a3ccbb609200d33041831fe026c9e93e21ecb3031121b8393b769",
+  "model_sha256": "a0fa31a2661f4828331c6da6aabb3c9a8494e267555aa8c97c8ab40bc687af90",
+  "train_fd002_sha256": "dac6c4dbc4e7c1bdeb5747da3d313d05c395bb99801b44a002b26a2ba13d788f"
+}

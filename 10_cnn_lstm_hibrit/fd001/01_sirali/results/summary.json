@@ -1,0 +1,16 @@
+[
+  {
+    "architecture": "sirali",
+    "rmse_mean": 20.935448427597443,
+    "rmse_std": 0.2746093732354183,
+    "mae_mean": 16.6863905365881,
+    "mae_std": 0.3124642446352541,
+    "training_rmse": 21.123084826876507,
+    "validation_rmse": 21.613436448551436,
+    "gap": 0.49035162167493185,
+    "degradation": 0.002327499253988634,
+    "late_overfit": 3,
+    "selected_inner": 75,
+    "early_stopped": 11
+  }
+]

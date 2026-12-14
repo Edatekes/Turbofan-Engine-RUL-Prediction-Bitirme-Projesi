@@ -1,0 +1,95 @@
+{
+  "subset": "FD002",
+  "rows": 53759,
+  "engines": 260,
+  "working_conditions_documented": 6,
+  "fault_modes_documented": 1,
+  "train_sha256": "dac6c4dbc4e7c1bdeb5747da3d313d05c395bb99801b44a002b26a2ba13d788f",
+  "test_data_used": false,
+  "python": "3.12.14",
+  "missing_cells": 0,
+  "duplicate_engine_cycles": 0,
+  "constant_sensors": [],
+  "low_cardinality_nonconstant_sensors": [
+    "sensor_16",
+    "sensor_19"
+  ],
+  "cycle_min": 128,
+  "cycle_median": 199.0,
+  "cycle_max": 378,
+  "condition_silhouette": 0.997151929085152,
+  "condition_row_counts": {
+    "0": 8044,
+    "1": 8096,
+    "2": 8122,
+    "3": 8002,
+    "4": 8037,
+    "5": 13458
+  },
+  "sensors_with_over_50pct_between_condition_variance": [
+    "sensor_1",
+    "sensor_2",
+    "sensor_3",
+    "sensor_4",
+    "sensor_5",
+    "sensor_6",
+    "sensor_7",
+    "sensor_8",
+    "sensor_9",
+    "sensor_10",
+    "sensor_11",
+    "sensor_12",
+    "sensor_13",
+    "sensor_14",
+    "sensor_15",
+    "sensor_16",
+    "sensor_17",
+    "sensor_18",
+    "sensor_19",
+    "sensor_20",
+    "sensor_21"
+  ],
+  "strongest_absolute_raw_RUL_spearman": {
+    "sensor_13": -0.24682184141894337,
+    "sensor_11": -0.16981018679987744,
+    "sensor_4": -0.16520157823344347,
+    "sensor_15": -0.16096070547424543,
+    "sensor_17": -0.1186672225747939
+  },
+  "early_late_paired_engine_conditions": 1556,
+  "early_late_possible_engine_conditions": 1560,
+  "rul_labels": {
+    "validation": {
+      "rows": 53759,
+      "engines": 260,
+      "missing_labels": 0,
+      "negative_labels": 0,
+      "terminal_zero_labels": 260,
+      "unit_decrease_steps": 53499,
+      "expected_unit_decrease_steps": 53499,
+      "rul_min": 0,
+      "rul_max": 377
+    },
+    "output_file": "train_FD002_rul.csv.gz",
+    "output_sha256": "9afd74f3846f1b29df5ea4a598a3402a667291b817c7261fa0f5085e70d2cf4f",
+    "capped": false,
+    "windows_created": false,
+    "candidate_caps": [
+      100,
+      125,
+      150
+    ],
+    "selected_cap": null
+  },
+  "figures": [
+    "02_lifetime_rul",
+    "06_conditions",
+    "07_condition_correlations",
+    "04_correlations",
+    "08_condition_trajectories",
+    "03_sensor_trajectories",
+    "09_engine_heterogeneity",
+    "10_rul_cap_candidates",
+    "11_condition_rul_distribution"
+  ]
+}

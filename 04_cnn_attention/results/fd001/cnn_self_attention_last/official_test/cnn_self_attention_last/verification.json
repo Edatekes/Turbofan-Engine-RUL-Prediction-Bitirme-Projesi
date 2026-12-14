@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "models": 25,
+  "new_training_runs": 0,
+  "test_used_for_selection": false,
+  "unchanged_checkpoints": true,
+  "dataset": "fd001",
+  "test_files": {
+    "test_FD001.txt": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851",
+    "RUL_FD001.txt": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca"
+  },
+  "architecture": "cnn_self_attention_last",
+  "training_experiment": "cnn_self_attention_last",
+  "training_protocol_sha256": "8eb4fe3103931e0e5199528ba7aedf5e54be143857e408ace93a1656b99905b9",
+  "training_source_sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+  "test_motors": 100,
+  "short_history_motors": 4
+}

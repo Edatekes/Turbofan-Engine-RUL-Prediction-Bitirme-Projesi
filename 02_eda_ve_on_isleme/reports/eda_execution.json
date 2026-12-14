@@ -1,0 +1,57 @@
+{
+  "python": "3.12.14",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.2",
+    "matplotlib": "3.10.1",
+    "scikit-learn": "1.6.1",
+    "threadpoolctl": "3.6.0",
+    "ipython": "8.32.0",
+    "ipykernel": "6.29.5",
+    "nbformat": "5.10.4",
+    "nbclient": "0.10.2",
+    "nbconvert": "7.16.6"
+  },
+  "notebooks": [
+    {
+      "notebook": "01_eda_cmapss.ipynb",
+      "code_cells": 9,
+      "embedded_png_outputs": 8,
+      "status": "passed"
+    },
+    {
+      "notebook": "02_eda_fd002.ipynb",
+      "code_cells": 9,
+      "embedded_png_outputs": 9,
+      "status": "passed"
+    },
+    {
+      "notebook": "03_eda_fd003.ipynb",
+      "code_cells": 9,
+      "embedded_png_outputs": 8,
+      "status": "passed"
+    },
+    {
+      "notebook": "04_eda_fd004.ipynb",
+      "code_cells": 9,
+      "embedded_png_outputs": 9,
+      "status": "passed"
+    },
+    {
+      "notebook": "05_eda_comparison.ipynb",
+      "code_cells": 1,
+      "embedded_png_outputs": 2,
+      "status": "passed"
+    }
+  ],
+  "test_data_used": false,
+  "source_sha256": {
+    "src/eda_comparison.py": "ec0368a815d19bcaee8b2cedc37bac7dce89d1fda16d933c68cb9b30473b69cc",
+    "src/data_loader.py": "f82528d2febcf8589450799835ca8e5e2a28aacf7e130bfc67f1556f6d5e8645",
+    "src/cmapss_eda.py": "2775d4d5aee295b84a1870e9a616e89db8ddfceee6522eccb09f6a1ac5f19afe",
+    "src/rul_labels.py": "60ee2c6cd7f3e4176daa55eec6f536de684f5b5855b13d0cbf715fa3d3c85a52",
+    "requirements-eda.txt": "c9e43f07b93aebff77a4c1013da1d4aedae671f053b78e83da0622debb67c360",
+    "requirements.txt": "eb26f69e6189ba6ca1e4e9753844c41493b80574d89555e01731ccdbedcbe7dc"
+  }
+}

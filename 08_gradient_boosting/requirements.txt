@@ -1,0 +1,2 @@
+-r ../02_eda_ve_on_isleme/requirements-eda.txt
+joblib==1.5.3

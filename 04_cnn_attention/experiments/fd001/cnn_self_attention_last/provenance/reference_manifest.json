@@ -1,0 +1,6 @@
+{
+  "source_zip_sha256": "32b926e038983abb13907e592e3eef0f3991f2dc297d4569dfc9e043cb2df9b0",
+  "source_package_sha256": "d6b993818a40fe9242ef27e74bef039b5890838bb8ad61b6d4b39746bee9d315",
+  "reference_architecture": "cnn_self_attention_flatten",
+  "experiment_architecture": "cnn_self_attention_last"
+}

@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "reloaded_inner_models": 600,
+  "reloaded_refits": 25,
+  "scalers_recomputed": 100,
+  "inner_checkpoint_patience_verified": true,
+  "refit_no_validation_access": true,
+  "official_test_used": false
+}

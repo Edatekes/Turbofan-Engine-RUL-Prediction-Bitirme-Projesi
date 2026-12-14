@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "split": "train",
+      "rows": 61249,
+      "columns": 26,
+      "engines": 249,
+      "missing_values": 0,
+      "nonfinite_values": 0,
+      "invalid_width_lines": 0,
+      "duplicate_engine_cycle": 0,
+      "duplicate_full_rows": 0,
+      "engine_ids_consecutive": true,
+      "sorted_engine_cycle": true,
+      "all_engines_start_at_one": true,
+      "all_cycles_consecutive": true,
+      "missing_cycles": 0,
+      "sha256": "27ef6160b6a1dcb2613a88de9c239f763b223f02cdc41dc5cdedc5dc189b6218",
+      "sha256_matches": true,
+      "passed": true
+    },
+    {
+      "split": "test",
+      "rows": 41214,
+      "columns": 26,
+      "engines": 248,
+      "missing_values": 0,
+      "nonfinite_values": 0,
+      "invalid_width_lines": 0,
+      "duplicate_engine_cycle": 0,
+      "duplicate_full_rows": 0,
+      "engine_ids_consecutive": true,
+      "sorted_engine_cycle": true,
+      "all_engines_start_at_one": true,
+      "all_cycles_consecutive": true,
+      "missing_cycles": 0,
+      "sha256": "1dc675fff0624bac10786927c6715b37d1297657137400d2b1a3138d777a3ba5",
+      "sha256_matches": true,
+      "passed": true
+    }
+  ],
+  "source_order_preserved": true,
+  "smoothing_applied": false
+}

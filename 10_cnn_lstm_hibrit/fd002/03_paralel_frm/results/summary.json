@@ -1,0 +1,16 @@
+[
+  {
+    "architecture": "paralel_frm",
+    "rmse_mean": 25.045836130603863,
+    "rmse_std": 0.0850898092964036,
+    "mae_mean": 20.526523627470386,
+    "mae_std": 0.1000731446902373,
+    "training_rmse": 24.968414047874965,
+    "validation_rmse": 25.13406426477749,
+    "gap": 0.16565021690252663,
+    "degradation": 0.008508790744166437,
+    "late_overfit": 4,
+    "selected_inner": 75,
+    "early_stopped": 57
+  }
+]

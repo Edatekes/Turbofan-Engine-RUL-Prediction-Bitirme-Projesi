@@ -1,0 +1,83 @@
+--- reference/src/model.py
++++ last/src/model.py
+@@ -2,7 +2,7 @@
+ import torch
+ from torch import nn
+ from torch.nn import functional as F
+-ARCHS=['cnn_flatten','cnn_self_attention_flatten','cnn_self_attention_pooling']
++ARCHS=['cnn_flatten','cnn_self_attention_flatten','cnn_self_attention_pooling','cnn_self_attention_last']
+ class Model(nn.Module):
+     def __init__(self, architecture):
+         super().__init__()
+@@ -11,7 +11,7 @@
+         self.convs=nn.ModuleList([nn.Conv1d(14,16,5),nn.Conv1d(16,16,3),nn.Conv1d(16,16,3)])
+         # Create common head before attention so matched seeds give matched CNN
+         # initialization; flatten models also have matching initial dense weights.
+-        self.dense=nn.Linear(16 if architecture==ARCHS[2] else 640,16)
++        self.dense=nn.Linear(16 if architecture in [ARCHS[2],ARCHS[3]] else 640,16)
+         self.dropout=nn.Dropout(.2)
+         self.output=nn.Linear(16,1)
+         if architecture!=ARCHS[0]:
+@@ -33,6 +33,7 @@
+         if self.architecture==ARCHS[2]:
+             alpha=torch.softmax(self.pool_score(z).squeeze(-1),dim=1)
+             z=(z*alpha.unsqueeze(-1)).sum(dim=1)
++        elif self.architecture==ARCHS[3]: z=z[:,-1,:]
+         else: z=z.reshape(len(z),640)
+         out=self.output(self.dropout(torch.relu(self.dense(z)))).squeeze(-1)
+         return (out,alpha) if return_pool_weights else out
+--- reference/src/experiment.py
++++ last/src/experiment.py
+@@ -5,17 +5,18 @@
+ import pandas as pd
+ import torch
+ from common import *
+-from model import Model, ARCHS, optimizer
++from model import Model, optimizer
++ARCHS=['cnn_self_attention_last']
+ 
+ SEEDS=[101,211,307,1001,2030]
+ LRS=[.003,.0001]
+ CANDIDATES=[dict(architecture=a,lr=lr,id=f'{a}__lr_{lr:g}') for a in ARCHS for lr in LRS]
+-CONFIG=dict(name='cnn_attention_comparison',seeds=SEEDS,candidates=CANDIDATES,
++CONFIG=dict(name='cnn_self_attention_last',seeds=SEEDS,candidates=CANDIDATES,
+     sensors=SENSORS,window=40,rul_cap=125,train_stride=5,validation_stride=5,outer_stride=5,
+     conv_channels=[16,16,16],kernels=[5,3,3],conv_stride=1,padding='causal left zeros',
+     head='Dense16 ReLU Dropout0.2 Linear1',attention_heads=2,attention_dropout=0.,
+     attention='time-axis MHA, residual then LayerNorm; no mask, no added position encoding',
+-    pooling='Linear16->1 score; softmax over 40 time steps; weighted sum',
++    pooling='last temporal output after self-attention residual and LayerNorm; no pooling',
+     batch_size=256,max_epochs=100,patience=6,min_delta=.05,
+     optimizer='AdamW',betas=[.9,.999],eps=1e-8,weight_decay=.001,
+     decay_scope='parameters with ndim>=2; biases and LayerNorm weights no decay',
+@@ -111,7 +112,7 @@
+             'Önceki ortam sürümlerini kurun veya yeni sonuç klasörü kullanın.')
+     else: save(p,protocol)
+     save(out/'model_architecture.json',{a:dict(parameters=sum(p.numel() for p in Model(a).parameters()),
+-        input=[40,14],cnn_output=[40,16],readout_features=16 if a==ARCHS[2] else 640,
++        input=[40,14],cnn_output=[40,16],readout_features=16,
+         architecture=a) for a in ARCHS})
+     save(out/'optimizer_config.json',{k:CONFIG[k] for k in ['optimizer','betas','eps','weight_decay','decay_scope','gradient_clip','scheduler']})
+     return raw,x,meta,folds
+--- reference/scripts/verify.py
++++ last/scripts/verify.py
+@@ -63,8 +63,8 @@
+                         stored=json.loads((p/'outer_metrics.json').read_text())
+                         for k,v in actual.items():assert abs(v-stored[k])<1e-5
+                     print(f'VERIFY checkpoint {count}: {c["id"]}',flush=True)
+-    assert refits==len(SEEDS)*len(folds['folds'])*3
+-    assert count-refits+failed==len(SEEDS)*len(folds['folds'])*3*6
++    assert refits==len(SEEDS)*len(folds['folds'])*len(ARCHS)
++    assert count-refits+failed==len(SEEDS)*sum(len(f['inner_folds']) for f in folds['folds'])*len(CANDIDATES)
+     save(out/'verification.json',dict(passed=True,checkpoints_reloaded=count,failed_inner=failed,refits=refits,
+         sensor_and_target_scalers_recomputed=True,all_outer_predictions_recomputed=True,
+         selection_and_earlystop_verified=True,official_test_used=False))
+--- reference/scripts/pipeline.py
++++ last/scripts/pipeline.py
+@@ -1,5 +1,6 @@
+ """Use unbuffered python (-u). All output is mirrored to persistent pipeline.log."""
+ import os
++os.environ['MPLBACKEND']='Agg'
+ os.environ.setdefault('MPLCONFIGDIR','/tmp/cnn-attention-mpl')
+ import argparse, sys, traceback, zipfile
+ from pathlib import Path

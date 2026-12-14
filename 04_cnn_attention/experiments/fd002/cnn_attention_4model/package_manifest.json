@@ -1,0 +1,24 @@
+{
+  "subset": "FD002",
+  "files": {
+    "COLAB_BASLAT.ipynb": "9dda76e979ed799b12955fcf8073da028e85b5c11ddc54fe7a9676dc14622dd9",
+    "README.md": "61e6f344e8910091a26ffdeda7b56b4d05c455f5658a30e9421ba50e337aa9cc",
+    "config/experiment.json": "f2b5fca7f8c38fa9549f1687e90d14476babae89002d855b6beb0ce478cca74c",
+    "config/folds.json": "f4bebbc12414c78a954e44a09b7d197100b7f1652f9e1e016eef91ea28af59d4",
+    "config/model_shapes.json": "5f2a63ecf1ff3a4b31f768903d60b4ba45ef37d3fd18a13facce45c0fe00ba67",
+    "data/train_FD002.txt": "dac6c4dbc4e7c1bdeb5747da3d313d05c395bb99801b44a002b26a2ba13d788f",
+    "requirements-torch.txt": "9cfecafcba772765b423fff9b385a753166fed4852b3595e6800f918d9044563",
+    "requirements.txt": "0640cf023b719c38b2e75fcaf1f550f0a1e36b303c1b3697e0c6d49ee2ead738",
+    "scripts/condition_report.py": "82ee8d41ef202ccbc95e62f304b636c86b0544f134dba2ed04b851178836004a",
+    "scripts/pipeline.py": "412be33830a2d7688848c360e87cc3554dcd312fe13fd9a609e5f0d73f8f0c55",
+    "scripts/preflight.py": "5bd6f5b95be8c2a5a0690bef86b6e6a9ee80f0054d1b3a7cbb6c431b0fca60f1",
+    "scripts/report.py": "e0c704b43890ae298a2be7a894be73606e303f75f86b43444f45a51e999f9ffd",
+    "scripts/smoke_test.py": "6ba38aa4a7eb5b043c0522998cd5660561c5fc13550827f0b96f4139e765c16c",
+    "scripts/verify.py": "1561d736fa62ae113f6a52c968ed914a79908134289d923b00b17a9e9974ce9d",
+    "src/common.py": "1bbc3de2e9e470ad728de63adbc881c9777e397f614080316a5d9afa4835fff0",
+    "src/condition_preprocessing.py": "4b7a9f4e3a2227f6bed6678069c2ac227d6f496b2edeb2775b952ef67062eeba",
+    "src/experiment.py": "d341c718517db40e619bc648753387487835db185e03820bbf31ea9b99a4ebb1",
+    "src/model.py": "07e3ccadd8d1dfdd8451eeb06800d7e34dec1828a1a6cdbdcf5e10a0a896184b",
+    "tests/test_experiment.py": "407285ba14ab50c26742ce74851ccd4f752f718d7f3ec03063027186cf7c21a4"
+  }
+}

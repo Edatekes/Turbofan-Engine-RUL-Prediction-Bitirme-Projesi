@@ -1,0 +1,15 @@
+{
+  "lstm_flatten": {
+    "parameters": 21921,
+    "input": [
+      40,
+      14
+    ],
+    "lstm_output": [
+      40,
+      16
+    ],
+    "readout_features": 640,
+    "architecture": "lstm_flatten"
+  }
+}

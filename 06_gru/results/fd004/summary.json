@@ -1,0 +1,23 @@
+{
+  "metrics": {
+    "engine_rmse": {
+      "mean": 15.019367826377437,
+      "seed_std": 0.14522650560791162
+    },
+    "engine_mae": {
+      "mean": 10.54565520737832,
+      "seed_std": 0.12629110984993788
+    },
+    "window_rmse": {
+      "mean": 14.68790997728389,
+      "seed_std": 0.13915269114536347
+    },
+    "window_mae": {
+      "mean": 10.06954168210324,
+      "seed_std": 0.1169384237145979
+    }
+  },
+  "inner_fits": 600,
+  "refits": 25,
+  "official_test_used": false
+}

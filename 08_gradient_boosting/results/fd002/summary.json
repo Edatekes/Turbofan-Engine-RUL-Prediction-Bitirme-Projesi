@@ -1,0 +1,13 @@
+{
+  "dataset": "FD002",
+  "windows": 43619,
+  "engines": 260,
+  "oof": {
+    "rmse": 17.82320872989185,
+    "mae": 13.966593121731062,
+    "engine_mean_rmse": 17.352407917293394,
+    "engine_mean_mae": 14.468955313927092
+  },
+  "fit_count": 65,
+  "official_test_used": false
+}

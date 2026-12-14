@@ -1,0 +1,73 @@
+{
+  "subset": "FD001",
+  "rows": 20631,
+  "engines": 100,
+  "working_conditions_documented": 1,
+  "fault_modes_documented": 1,
+  "train_sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+  "test_data_used": false,
+  "python": "3.12.14",
+  "missing_cells": 0,
+  "duplicate_engine_cycles": 0,
+  "constant_sensors": [
+    "sensor_1",
+    "sensor_5",
+    "sensor_10",
+    "sensor_16",
+    "sensor_18",
+    "sensor_19"
+  ],
+  "low_cardinality_nonconstant_sensors": [
+    "sensor_6"
+  ],
+  "cycle_min": 128,
+  "cycle_median": 199.0,
+  "cycle_max": 362,
+  "condition_silhouette": null,
+  "condition_row_counts": {
+    "0": 20631
+  },
+  "sensors_with_over_50pct_between_condition_variance": [],
+  "strongest_absolute_raw_RUL_spearman": {
+    "sensor_11": -0.7181317192085388,
+    "sensor_4": -0.7017713035513337,
+    "sensor_12": 0.6931487099104524,
+    "sensor_7": 0.6788452278745493,
+    "sensor_15": -0.6659053348298762
+  },
+  "early_late_paired_engine_conditions": 100,
+  "early_late_possible_engine_conditions": 100,
+  "rul_labels": {
+    "validation": {
+      "rows": 20631,
+      "engines": 100,
+      "missing_labels": 0,
+      "negative_labels": 0,
+      "terminal_zero_labels": 100,
+      "unit_decrease_steps": 20531,
+      "expected_unit_decrease_steps": 20531,
+      "rul_min": 0,
+      "rul_max": 361
+    },
+    "output_file": "train_FD001_rul.csv.gz",
+    "output_sha256": "e4ee3e54fad55cd546ffa896378c42260f937d6960347cb440be7390632efe50",
+    "capped": false,
+    "windows_created": false,
+    "candidate_caps": [
+      100,
+      125,
+      150
+    ],
+    "selected_cap": null
+  },
+  "figures": [
+    "02_lifetime_rul",
+    "06_conditions",
+    "07_condition_correlations",
+    "04_correlations",
+    "03_sensor_trajectories",
+    "09_engine_heterogeneity",
+    "10_rul_cap_candidates",
+    "11_condition_rul_distribution"
+  ]
+}

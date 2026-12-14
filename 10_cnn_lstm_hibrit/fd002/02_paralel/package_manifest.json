@@ -1,0 +1,15 @@
+{
+  "files": {
+    "config/folds.json": "f4bebbc12414c78a954e44a09b7d197100b7f1652f9e1e016eef91ea28af59d4",
+    "scripts/pipeline.py": "382a789051d972b931c4f581094b0ac55fce395c58e037e767b6d62130d03c64",
+    "scripts/preflight.py": "9f0e82dedd906259553bd745a5408fe928425009b9f3869912153f2acb98e8f4",
+    "scripts/report.py": "d4cc1ba763f68d136bc3c255cca15c3f98258b647f750024f9efa42457d48560",
+    "scripts/test_inference.py": "9a2cbe24a6f785cd64c2adef6b3a43c46444796370e49a565984b7bf7960dc63",
+    "scripts/verify.py": "73245f1c79567ba20fec9aabaaff167f6adcbf31510bcf5bb2a1504d95495a57",
+    "src/common.py": "4d4297f59a155cb9d34f7fadb63277cf9ae1509934699969d9bb6391c6bdc16f",
+    "src/experiment.py": "7b6d92ed31dab780a75ff4dddb9eae95db9456505f12ec9877d142d8869e5591",
+    "src/model.py": "bf8b50e645e5716bfafe59104357b22abe237a34441752f5347eed8bbdd92dea",
+    "../../../02_eda_ve_on_isleme/src/condition_preprocessing.py": "4b7a9f4e3a2227f6bed6678069c2ac227d6f496b2edeb2775b952ef67062eeba"
+  },
+  "training_package_sha256": "639f2ba9a0f4e01ad6215f67d6fcc94790afeedb051282a5d96183e6214db7a4"
+}

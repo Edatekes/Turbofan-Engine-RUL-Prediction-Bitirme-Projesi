@@ -1,0 +1,91 @@
+{
+  "subset": "FD001",
+  "split": "train",
+  "source_file": "train_FD001.txt",
+  "source_sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+  "output_file": "train_FD001_prepared.csv.gz",
+  "output_sha256": "9924abd20ac49163c7a23685aa4e5b2fd6b7440ac99ac41de1661d82e7f637d2",
+  "rows": 20631,
+  "engines": 100,
+  "columns": [
+    "unit_number",
+    "time_in_cycles",
+    "sensor_2",
+    "sensor_3",
+    "sensor_4",
+    "sensor_7",
+    "sensor_8",
+    "sensor_9",
+    "sensor_11",
+    "sensor_12",
+    "sensor_13",
+    "sensor_14",
+    "sensor_15",
+    "sensor_17",
+    "sensor_20",
+    "sensor_21",
+    "RUL"
+  ],
+  "feature_columns": [
+    "sensor_2",
+    "sensor_3",
+    "sensor_4",
+    "sensor_7",
+    "sensor_8",
+    "sensor_9",
+    "sensor_11",
+    "sensor_12",
+    "sensor_13",
+    "sensor_14",
+    "sensor_15",
+    "sensor_17",
+    "sensor_20",
+    "sensor_21"
+  ],
+  "key_columns": [
+    "unit_number",
+    "time_in_cycles"
+  ],
+  "target_column": "RUL",
+  "excluded_sensor_columns": [
+    "sensor_1",
+    "sensor_5",
+    "sensor_6",
+    "sensor_10",
+    "sensor_16",
+    "sensor_18",
+    "sensor_19"
+  ],
+  "excluded_setting_columns": [
+    "op_setting_1",
+    "op_setting_2",
+    "op_setting_3"
+  ],
+  "feature_selection": "fixed_user_approved_fd001_14_sensors",
+  "target_formula": "max_cycle_per_engine - time_in_cycles",
+  "scaler_fitted": false,
+  "scaled": false,
+  "target_cap": null,
+  "windows_created": false,
+  "folds_created": false,
+  "models_trained": false,
+  "smoothing_applied": false,
+  "rows_removed": 0,
+  "test_data_used": false,
+  "checks": {
+    "keys_order_and_sensor_values_preserved": true,
+    "saved_table_exact_roundtrip": true,
+    "raw_source_unchanged": true,
+    "raw_rul": {
+      "rows": 20631,
+      "engines": 100,
+      "missing_labels": 0,
+      "negative_labels": 0,
+      "terminal_zero_labels": 100,
+      "unit_decrease_steps": 20531,
+      "expected_unit_decrease_steps": 20531,
+      "rul_min": 0,
+      "rul_max": 361
+    }
+  }
+}

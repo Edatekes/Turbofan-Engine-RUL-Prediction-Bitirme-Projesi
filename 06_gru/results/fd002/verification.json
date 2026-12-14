@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "checkpoints_reloaded": 625,
+  "preprocessors_refitted": 20,
+  "all_windows_reconstructed": true,
+  "all_inner_and_outer_predictions_verified": true,
+  "official_test_used": false
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "architecture": "lstm_flatten",
+    "rmse_mean": 15.095691596744777,
+    "rmse_std": 0.11572841787723452,
+    "mae_mean": 11.632883583492449,
+    "mae_std": 0.23330772872929126,
+    "training_rmse": 13.935226783669169,
+    "validation_rmse": 14.99829453727366,
+    "gap": 1.0630677536044908,
+    "degradation": 0.42859281595175325,
+    "late_overfit": 55,
+    "selected_inner": 75,
+    "early_stopped": 75
+  }
+]

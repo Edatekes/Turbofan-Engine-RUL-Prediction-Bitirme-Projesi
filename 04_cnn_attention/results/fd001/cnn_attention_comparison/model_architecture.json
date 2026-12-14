@@ -1,0 +1,41 @@
+{
+  "cnn_flatten": {
+    "parameters": 12977,
+    "input": [
+      40,
+      14
+    ],
+    "cnn_output": [
+      40,
+      16
+    ],
+    "readout_features": 640,
+    "architecture": "cnn_flatten"
+  },
+  "cnn_self_attention_flatten": {
+    "parameters": 14097,
+    "input": [
+      40,
+      14
+    ],
+    "cnn_output": [
+      40,
+      16
+    ],
+    "readout_features": 640,
+    "architecture": "cnn_self_attention_flatten"
+  },
+  "cnn_self_attention_pooling": {
+    "parameters": 4130,
+    "input": [
+      40,
+      14
+    ],
+    "cnn_output": [
+      40,
+      16
+    ],
+    "readout_features": 16,
+    "architecture": "cnn_self_attention_pooling"
+  }
+}

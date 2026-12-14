@@ -1,0 +1,17 @@
+{
+  "unit_tests_passed": 18,
+  "exact_resume_candidates": 6,
+  "smoke_inner_trainings": 18,
+  "smoke_refits": 3,
+  "smoke_checkpoint_reloads": 21,
+  "full_pipeline_report_and_verification_passed": true,
+  "second_run_skipped_all_completed_training": true,
+  "preflight_real_inner_epoch_timing_tested": true,
+  "full_525_training_started": false,
+  "tested_device": "cpu",
+  "tested_python": "3.12",
+  "tested_torch": "2.6.0+cpu",
+  "colab_drive_live_runtime_tested": false,
+  "notebook_code_compiled": true,
+  "package_manifest_sha256": "d6b993818a40fe9242ef27e74bef039b5890838bb8ad61b6d4b39746bee9d315"
+}

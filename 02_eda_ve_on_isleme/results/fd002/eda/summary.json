@@ -1,0 +1,40 @@
+{
+  "train_rows": 53759,
+  "train_engines": 260,
+  "test_rows": 33991,
+  "test_engines": 259,
+  "train_lifetime_min": 128,
+  "train_lifetime_max": 378,
+  "short_test_engines": [
+    28,
+    51,
+    59,
+    83,
+    101,
+    122,
+    165,
+    201,
+    205,
+    218,
+    223,
+    249
+  ],
+  "train_silhouette": 0.997151929085152,
+  "constant_candidates": [
+    "sensor_1",
+    "sensor_5",
+    "sensor_18",
+    "sensor_19"
+  ],
+  "mean_engine_transition_rate_train": 0.825322634659182,
+  "mean_engine_transition_rate_test": 0.8228258524186026,
+  "test_above_training_distance_q999": 37,
+  "distance_threshold": 0.0048906679424309115,
+  "source_hashes": {
+    "train_FD002.txt": "dac6c4dbc4e7c1bdeb5747da3d313d05c395bb99801b44a002b26a2ba13d788f",
+    "test_FD002.txt": "de7b5bf7e998a985c378488480528b7c02cff1406a46740def362dda8d9b4e02"
+  },
+  "eda_only": true,
+  "global_eda_fits_not_for_cv": true,
+  "official_test_labels_used": false
+}

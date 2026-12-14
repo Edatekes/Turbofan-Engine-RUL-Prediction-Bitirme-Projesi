@@ -1,0 +1,45 @@
+{
+  "fold_checks": [
+    {
+      "fold": 1,
+      "prediction_reload": true,
+      "selection_matches_inner_scores": true,
+      "validation_rows_and_labels_match": true,
+      "baseline_uses_training_only": true
+    },
+    {
+      "fold": 2,
+      "prediction_reload": true,
+      "selection_matches_inner_scores": true,
+      "validation_rows_and_labels_match": true,
+      "baseline_uses_training_only": true
+    },
+    {
+      "fold": 3,
+      "prediction_reload": true,
+      "selection_matches_inner_scores": true,
+      "validation_rows_and_labels_match": true,
+      "baseline_uses_training_only": true
+    },
+    {
+      "fold": 4,
+      "prediction_reload": true,
+      "selection_matches_inner_scores": true,
+      "validation_rows_and_labels_match": true,
+      "baseline_uses_training_only": true
+    },
+    {
+      "fold": 5,
+      "prediction_reload": true,
+      "selection_matches_inner_scores": true,
+      "validation_rows_and_labels_match": true,
+      "baseline_uses_training_only": true
+    }
+  ],
+  "oof_recomputed_matches": true,
+  "code_hashes_match": true,
+  "all_model_artifacts_reloaded": true,
+  "official_test_used": false,
+  "total_windows": 16731,
+  "engines": 100
+}

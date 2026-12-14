@@ -1,0 +1,122 @@
+{
+  "paralel__h_16__lr_0.0003__wd_0.0001": {
+    "parameters": 4801,
+    "input": [
+      40,
+      14
+    ],
+    "cnn_output": [
+      32,
+      40
+    ],
+    "lstm_hidden": 16,
+    "layers": 1,
+    "architecture": "paralel",
+    "cnn_relu_after_first_only": true
+  },
+  "paralel__h_16__lr_0.0003__wd_1e-05": {
+    "parameters": 4801,
+    "input": [
+      40,
+      14
+    ],
+    "cnn_output": [
+      32,
+      40
+    ],
+    "lstm_hidden": 16,
+    "layers": 1,
+    "architecture": "paralel",
+    "cnn_relu_after_first_only": true
+  },
+  "paralel__h_16__lr_0.001__wd_0.0001": {
+    "parameters": 4801,
+    "input": [
+      40,
+      14
+    ],
+    "cnn_output": [
+      32,
+      40
+    ],
+    "lstm_hidden": 16,
+    "layers": 1,
+    "architecture": "paralel",
+    "cnn_relu_after_first_only": true
+  },
+  "paralel__h_16__lr_0.001__wd_1e-05": {
+    "parameters": 4801,
+    "input": [
+      40,
+      14
+    ],
+    "cnn_output": [
+      32,
+      40
+    ],
+    "lstm_hidden": 16,
+    "layers": 1,
+    "architecture": "paralel",
+    "cnn_relu_after_first_only": true
+  },
+  "paralel__h_32__lr_0.0003__wd_0.0001": {
+    "parameters": 8913,
+    "input": [
+      40,
+      14
+    ],
+    "cnn_output": [
+      32,
+      40
+    ],
+    "lstm_hidden": 32,
+    "layers": 1,
+    "architecture": "paralel",
+    "cnn_relu_after_first_only": true
+  },
+  "paralel__h_32__lr_0.0003__wd_1e-05": {
+    "parameters": 8913,
+    "input": [
+      40,
+      14
+    ],
+    "cnn_output": [
+      32,
+      40
+    ],
+    "lstm_hidden": 32,
+    "layers": 1,
+    "architecture": "paralel",
+    "cnn_relu_after_first_only": true
+  },
+  "paralel__h_32__lr_0.001__wd_0.0001": {
+    "parameters": 8913,
+    "input": [
+      40,
+      14
+    ],
+    "cnn_output": [
+      32,
+      40
+    ],
+    "lstm_hidden": 32,
+    "layers": 1,
+    "architecture": "paralel",
+    "cnn_relu_after_first_only": true
+  },
+  "paralel__h_32__lr_0.001__wd_1e-05": {
+    "parameters": 8913,
+    "input": [
+      40,
+      14
+    ],
+    "cnn_output": [
+      32,
+      40
+    ],
+    "lstm_hidden": 32,
+    "layers": 1,
+    "architecture": "paralel",
+    "cnn_relu_after_first_only": true
+  }
+}

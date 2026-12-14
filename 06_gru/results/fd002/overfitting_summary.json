@@ -1,0 +1,13 @@
+{
+  "selected_inner_training_rmse": 12.946612320379693,
+  "selected_inner_validation_rmse": 16.01229916294486,
+  "selected_gap": 3.065686842565171,
+  "selected_best_to_last_degradation": 0.568541888348593,
+  "late_overfit_count": 70,
+  "selected_inner_count": 75,
+  "max_epoch_count_all": 0,
+  "max_epoch_count_selected": 0,
+  "best_epoch100_selected": 0,
+  "refit_epoch_min": 19,
+  "refit_epoch_max": 45
+}

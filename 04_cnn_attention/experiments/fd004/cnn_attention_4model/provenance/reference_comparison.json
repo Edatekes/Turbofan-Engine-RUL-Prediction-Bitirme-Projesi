@@ -1,0 +1,12 @@
+{
+  "reference": "experiments/fd002/cnn_attention_4model",
+  "identical_model_source": true,
+  "identical_functions": [
+    "fit",
+    "EarlyStop",
+    "target_stats",
+    "selection",
+    "run"
+  ],
+  "changed": "FD004 raw training data and motor folds; outer train size199/200; same17sensors and condition_zscore"
+}

@@ -1,0 +1,1 @@
+-r ../04_cnn_attention/requirements.txt

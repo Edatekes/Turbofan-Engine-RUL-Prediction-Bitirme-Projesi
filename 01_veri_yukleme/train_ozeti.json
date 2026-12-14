@@ -1,0 +1,40 @@
+{
+  "source_url": "https://zenodo.org/records/15346912/files/CMAPSSData.zip?download=1",
+  "archive_sha256": "74bef434a34db25c7bf72e668ea4cd52afe5f2cf8e44367c55a82bfd91a5a34f",
+  "official_rul_labels_read": false,
+  "preprocessing_applied": false,
+  "records": [
+    {
+      "subset": "FD001",
+      "split": "train",
+      "rows": 20631,
+      "columns": 26,
+      "engines": 100,
+      "sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8"
+    },
+    {
+      "subset": "FD002",
+      "split": "train",
+      "rows": 53759,
+      "columns": 26,
+      "engines": 260,
+      "sha256": "dac6c4dbc4e7c1bdeb5747da3d313d05c395bb99801b44a002b26a2ba13d788f"
+    },
+    {
+      "subset": "FD003",
+      "split": "train",
+      "rows": 24720,
+      "columns": 26,
+      "engines": 100,
+      "sha256": "2abbe9968cc5e8eb091980f51b20f62bb4127336d3482cb52071d53bf23329e2"
+    },
+    {
+      "subset": "FD004",
+      "split": "train",
+      "rows": 61249,
+      "columns": 26,
+      "engines": 249,
+      "sha256": "27ef6160b6a1dcb2613a88de9c239f763b223f02cdc41dc5cdedc5dc189b6218"
+    }
+  ]
+}

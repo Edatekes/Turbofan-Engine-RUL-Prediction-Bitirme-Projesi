@@ -1,0 +1,16 @@
+{
+  "max_prediction_absolute_difference": 6.781982422410238e-05,
+  "prediction_tolerance": 0.001,
+  "metric_tolerance": 0.0001,
+  "original_results_preserved": true,
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.6.0+cpu",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "device": "cpu",
+    "gpu": null,
+    "cuda": null,
+    "cudnn": null
+  }
+}

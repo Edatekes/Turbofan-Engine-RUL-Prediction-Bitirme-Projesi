@@ -1,0 +1,229 @@
+{
+  "passed": true,
+  "experiments": 12,
+  "checkpoints": 300,
+  "new_training_runs": 0,
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.6.0+cpu",
+    "numpy": "2.2.6"
+  },
+  "experiments_detail": [
+    {
+      "passed": true,
+      "models": 25,
+      "new_training_runs": 0,
+      "test_used_for_selection": false,
+      "unchanged_checkpoints": true,
+      "dataset": "fd001",
+      "test_files": {
+        "test_FD001.txt": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851",
+        "RUL_FD001.txt": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca"
+      },
+      "architecture": "cnn_flatten",
+      "training_experiment": "cnn_attention_comparison",
+      "training_protocol_sha256": "bc9c167dfc187c1bac25b2f7d889f7054ed038bd88fff708f8f0b194dce8829b",
+      "training_source_sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+      "test_motors": 100,
+      "short_history_motors": 4
+    },
+    {
+      "passed": true,
+      "models": 25,
+      "new_training_runs": 0,
+      "test_used_for_selection": false,
+      "unchanged_checkpoints": true,
+      "dataset": "fd001",
+      "test_files": {
+        "test_FD001.txt": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851",
+        "RUL_FD001.txt": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca"
+      },
+      "architecture": "cnn_self_attention_flatten",
+      "training_experiment": "cnn_attention_comparison",
+      "training_protocol_sha256": "bc9c167dfc187c1bac25b2f7d889f7054ed038bd88fff708f8f0b194dce8829b",
+      "training_source_sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+      "test_motors": 100,
+      "short_history_motors": 4
+    },
+    {
+      "passed": true,
+      "models": 25,
+      "new_training_runs": 0,
+      "test_used_for_selection": false,
+      "unchanged_checkpoints": true,
+      "dataset": "fd001",
+      "test_files": {
+        "test_FD001.txt": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851",
+        "RUL_FD001.txt": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca"
+      },
+      "architecture": "cnn_self_attention_pooling",
+      "training_experiment": "cnn_attention_comparison",
+      "training_protocol_sha256": "bc9c167dfc187c1bac25b2f7d889f7054ed038bd88fff708f8f0b194dce8829b",
+      "training_source_sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+      "test_motors": 100,
+      "short_history_motors": 4
+    },
+    {
+      "passed": true,
+      "models": 25,
+      "new_training_runs": 0,
+      "test_used_for_selection": false,
+      "unchanged_checkpoints": true,
+      "dataset": "fd001",
+      "test_files": {
+        "test_FD001.txt": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851",
+        "RUL_FD001.txt": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca"
+      },
+      "architecture": "cnn_self_attention_last",
+      "training_experiment": "cnn_self_attention_last",
+      "training_protocol_sha256": "8eb4fe3103931e0e5199528ba7aedf5e54be143857e408ace93a1656b99905b9",
+      "training_source_sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+      "test_motors": 100,
+      "short_history_motors": 4
+    },
+    {
+      "passed": true,
+      "models": 25,
+      "new_training_runs": 0,
+      "test_used_for_selection": false,
+      "unchanged_checkpoints": true,
+      "dataset": "fd002",
+      "test_files": {
+        "test_FD002.txt": "de7b5bf7e998a985c378488480528b7c02cff1406a46740def362dda8d9b4e02",
+        "RUL_FD002.txt": "c851dd96a6ea6998d3c4a8f834d3c8013aa90e93a6ed950dc826ad0655b2906b"
+      },
+      "architecture": "cnn_flatten",
+      "training_experiment": "cnn_attention_4model",
+      "training_protocol_sha256": "4e6681b973c7ca2b846150a7fef9d79e2589d667a30f72e4b176ab0455f8d7bc",
+      "training_source_sha256": "dac6c4dbc4e7c1bdeb5747da3d313d05c395bb99801b44a002b26a2ba13d788f",
+      "test_motors": 259,
+      "short_history_motors": 12
+    },
+    {
+      "passed": true,
+      "models": 25,
+      "new_training_runs": 0,
+      "test_used_for_selection": false,
+      "unchanged_checkpoints": true,
+      "dataset": "fd002",
+      "test_files": {
+        "test_FD002.txt": "de7b5bf7e998a985c378488480528b7c02cff1406a46740def362dda8d9b4e02",
+        "RUL_FD002.txt": "c851dd96a6ea6998d3c4a8f834d3c8013aa90e93a6ed950dc826ad0655b2906b"
+      },
+      "architecture": "cnn_self_attention_flatten",
+      "training_experiment": "cnn_attention_4model",
+      "training_protocol_sha256": "4e6681b973c7ca2b846150a7fef9d79e2589d667a30f72e4b176ab0455f8d7bc",
+      "training_source_sha256": "dac6c4dbc4e7c1bdeb5747da3d313d05c395bb99801b44a002b26a2ba13d788f",
+      "test_motors": 259,
+      "short_history_motors": 12
+    },
+    {
+      "passed": true,
+      "models": 25,
+      "new_training_runs": 0,
+      "test_used_for_selection": false,
+      "unchanged_checkpoints": true,
+      "dataset": "fd002",
+      "test_files": {
+        "test_FD002.txt": "de7b5bf7e998a985c378488480528b7c02cff1406a46740def362dda8d9b4e02",
+        "RUL_FD002.txt": "c851dd96a6ea6998d3c4a8f834d3c8013aa90e93a6ed950dc826ad0655b2906b"
+      },
+      "architecture": "cnn_self_attention_pooling",
+      "training_experiment": "cnn_attention_4model",
+      "training_protocol_sha256": "4e6681b973c7ca2b846150a7fef9d79e2589d667a30f72e4b176ab0455f8d7bc",
+      "training_source_sha256": "dac6c4dbc4e7c1bdeb5747da3d313d05c395bb99801b44a002b26a2ba13d788f",
+      "test_motors": 259,
+      "short_history_motors": 12
+    },
+    {
+      "passed": true,
+      "models": 25,
+      "new_training_runs": 0,
+      "test_used_for_selection": false,
+      "unchanged_checkpoints": true,
+      "dataset": "fd002",
+      "test_files": {
+        "test_FD002.txt": "de7b5bf7e998a985c378488480528b7c02cff1406a46740def362dda8d9b4e02",
+        "RUL_FD002.txt": "c851dd96a6ea6998d3c4a8f834d3c8013aa90e93a6ed950dc826ad0655b2906b"
+      },
+      "architecture": "cnn_self_attention_last",
+      "training_experiment": "cnn_attention_4model",
+      "training_protocol_sha256": "4e6681b973c7ca2b846150a7fef9d79e2589d667a30f72e4b176ab0455f8d7bc",
+      "training_source_sha256": "dac6c4dbc4e7c1bdeb5747da3d313d05c395bb99801b44a002b26a2ba13d788f",
+      "test_motors": 259,
+      "short_history_motors": 12
+    },
+    {
+      "passed": true,
+      "models": 25,
+      "new_training_runs": 0,
+      "test_used_for_selection": false,
+      "unchanged_checkpoints": true,
+      "dataset": "fd004",
+      "test_files": {
+        "test_FD004.txt": "1dc675fff0624bac10786927c6715b37d1297657137400d2b1a3138d777a3ba5",
+        "RUL_FD004.txt": "196b836b85a95ac7fdbbf29c5fdf1657382eafa445644d114ffaaf50dc2975e1"
+      },
+      "architecture": "cnn_flatten",
+      "training_experiment": "cnn_attention_4model",
+      "training_protocol_sha256": "6e451c333ff0c9b96135a9521fd76dcc4e75f0fc7c88d09d3f32d8a9f9787dce",
+      "training_source_sha256": "27ef6160b6a1dcb2613a88de9c239f763b223f02cdc41dc5cdedc5dc189b6218",
+      "test_motors": 248,
+      "short_history_motors": 16
+    },
+    {
+      "passed": true,
+      "models": 25,
+      "new_training_runs": 0,
+      "test_used_for_selection": false,
+      "unchanged_checkpoints": true,
+      "dataset": "fd004",
+      "test_files": {
+        "test_FD004.txt": "1dc675fff0624bac10786927c6715b37d1297657137400d2b1a3138d777a3ba5",
+        "RUL_FD004.txt": "196b836b85a95ac7fdbbf29c5fdf1657382eafa445644d114ffaaf50dc2975e1"
+      },
+      "architecture": "cnn_self_attention_flatten",
+      "training_experiment": "cnn_attention_4model",
+      "training_protocol_sha256": "6e451c333ff0c9b96135a9521fd76dcc4e75f0fc7c88d09d3f32d8a9f9787dce",
+      "training_source_sha256": "27ef6160b6a1dcb2613a88de9c239f763b223f02cdc41dc5cdedc5dc189b6218",
+      "test_motors": 248,
+      "short_history_motors": 16
+    },
+    {
+      "passed": true,
+      "models": 25,
+      "new_training_runs": 0,
+      "test_used_for_selection": false,
+      "unchanged_checkpoints": true,
+      "dataset": "fd004",
+      "test_files": {
+        "test_FD004.txt": "1dc675fff0624bac10786927c6715b37d1297657137400d2b1a3138d777a3ba5",
+        "RUL_FD004.txt": "196b836b85a95ac7fdbbf29c5fdf1657382eafa445644d114ffaaf50dc2975e1"
+      },
+      "architecture": "cnn_self_attention_pooling",
+      "training_experiment": "cnn_attention_4model",
+      "training_protocol_sha256": "6e451c333ff0c9b96135a9521fd76dcc4e75f0fc7c88d09d3f32d8a9f9787dce",
+      "training_source_sha256": "27ef6160b6a1dcb2613a88de9c239f763b223f02cdc41dc5cdedc5dc189b6218",
+      "test_motors": 248,
+      "short_history_motors": 16
+    },
+    {
+      "passed": true,
+      "models": 25,
+      "new_training_runs": 0,
+      "test_used_for_selection": false,
+      "unchanged_checkpoints": true,
+      "dataset": "fd004",
+      "test_files": {
+        "test_FD004.txt": "1dc675fff0624bac10786927c6715b37d1297657137400d2b1a3138d777a3ba5",
+        "RUL_FD004.txt": "196b836b85a95ac7fdbbf29c5fdf1657382eafa445644d114ffaaf50dc2975e1"
+      },
+      "architecture": "cnn_self_attention_last",
+      "training_experiment": "cnn_attention_4model",
+      "training_protocol_sha256": "6e451c333ff0c9b96135a9521fd76dcc4e75f0fc7c88d09d3f32d8a9f9787dce",
+      "training_source_sha256": "27ef6160b6a1dcb2613a88de9c239f763b223f02cdc41dc5cdedc5dc189b6218",
+      "test_motors": 248,
+      "short_history_motors": 16
+    }
+  ]
+}

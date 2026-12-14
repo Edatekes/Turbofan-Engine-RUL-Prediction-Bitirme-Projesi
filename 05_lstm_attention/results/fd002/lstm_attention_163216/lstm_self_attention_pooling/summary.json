@@ -1,0 +1,16 @@
+[
+  {
+    "architecture": "lstm_self_attention_pooling",
+    "rmse_mean": 16.151998507258305,
+    "rmse_std": 0.4272612061702004,
+    "mae_mean": 12.272267263889068,
+    "mae_std": 0.4929146177505291,
+    "training_rmse": 13.851673861711118,
+    "validation_rmse": 16.13894715771653,
+    "gap": 2.2872732960054147,
+    "degradation": 0.9012572949021139,
+    "late_overfit": 54,
+    "selected_inner": 75,
+    "early_stopped": 75
+  }
+]

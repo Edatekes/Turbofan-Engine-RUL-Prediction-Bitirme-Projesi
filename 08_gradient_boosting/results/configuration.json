@@ -1,0 +1,61 @@
+{
+  "model": "GradientBoostingRegressor",
+  "candidates": [
+    {
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "max_depth": 2,
+      "min_samples_leaf": 20
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "max_depth": 2,
+      "min_samples_leaf": 20
+    },
+    {
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "max_depth": 3,
+      "min_samples_leaf": 20
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "min_samples_leaf": 40
+    }
+  ],
+  "fixed_parameters": {
+    "loss": "squared_error",
+    "subsample": 1.0,
+    "max_features": "sqrt",
+    "n_iter_no_change": null,
+    "random_state": 42
+  },
+  "selection": "minimum unweighted mean of three inner group-fold window RMSEs",
+  "manifest_sha256": "d664b10aaa8108f92e07714cc2069478b8d315b10c7a802081d8d05e410d343b",
+  "source_sha256": {
+    "fd001_gradient_boosting.py": "03cf7e9365ec42b6f2c1e3cddd4eefc8a2ffa03fb5928d85ea56de29473997db",
+    "fd001_model_data.py": "84e679c4debd387d296604ceccfd95c19d21f0d82ad965ce23754aded97239a4",
+    "fd001_preprocessing.py": "b6e03714f86d55d78ed73d30c445803695a33355f4684401d7970660170360b2",
+    "data_loader.py": "f82528d2febcf8589450799835ca8e5e2a28aacf7e130bfc67f1556f6d5e8645",
+    "rul_labels.py": "60ee2c6cd7f3e4176daa55eec6f536de684f5b5855b13d0cbf715fa3d3c85a52"
+  },
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1",
+    "joblib": "1.6.0"
+  },
+  "scaler": null,
+  "official_test_used": false,
+  "prediction_clipping": false,
+  "input_shape": [
+    16731,
+    560
+  ],
+  "final_full_training_model_fitted": false,
+  "run_id": "11ca27b658cfa05046aa8e7e1e74160b102af5797bf20d60c164ce8de6f337b1"
+}

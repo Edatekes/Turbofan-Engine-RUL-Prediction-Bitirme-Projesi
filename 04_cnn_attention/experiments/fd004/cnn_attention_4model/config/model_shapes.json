@@ -1,0 +1,30 @@
+{
+  "cnn_flatten": {
+    "parameters": 13217,
+    "input": [
+      40,
+      17
+    ]
+  },
+  "cnn_self_attention_flatten": {
+    "parameters": 14337,
+    "input": [
+      40,
+      17
+    ]
+  },
+  "cnn_self_attention_pooling": {
+    "parameters": 4370,
+    "input": [
+      40,
+      17
+    ]
+  },
+  "cnn_self_attention_last": {
+    "parameters": 4353,
+    "input": [
+      40,
+      17
+    ]
+  }
+}

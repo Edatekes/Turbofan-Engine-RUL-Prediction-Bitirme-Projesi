@@ -1,0 +1,103 @@
+{
+  "config": {
+    "name": "fd002_lstm_flatten",
+    "subset": "FD002",
+    "seeds": [
+      101,
+      211,
+      307,
+      1001,
+      2030
+    ],
+    "candidates": [
+      {
+        "architecture": "lstm_flatten",
+        "lr": 0.003,
+        "id": "lstm_flatten__lr_0.003"
+      },
+      {
+        "architecture": "lstm_flatten",
+        "lr": 0.0001,
+        "id": "lstm_flatten__lr_0.0001"
+      }
+    ],
+    "sensors": [
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      20,
+      21
+    ],
+    "window": 40,
+    "rul_cap": 125,
+    "train_stride": 5,
+    "validation_stride": 5,
+    "outer_stride": 5,
+    "lstm_hidden_sizes": [
+      16,
+      32,
+      16
+    ],
+    "bidirectional": false,
+    "inter_layer_dropout": 0.0,
+    "head": "Dense16 ReLU Dropout0.2 Linear1",
+    "attention_heads": 2,
+    "attention_dropout": 0.0,
+    "attention": "time-axis MHA, residual then LayerNorm; no mask, no added position encoding",
+    "pooling": "none; flatten40x16",
+    "batch_size": 256,
+    "max_epochs": 100,
+    "patience": 6,
+    "min_delta": 0.05,
+    "optimizer": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.001,
+    "decay_scope": "parameters with ndim>=2; biases and LayerNorm weights no decay",
+    "gradient_clip": 1.0,
+    "scheduler": null,
+    "loss": "motor-balanced MSE in standardized target units",
+    "target_transform": "cap125 then motor-balanced training-window population mean/std",
+    "sensor_transform": "6-condition K-Means and condition-wise z-score fit on training engines only",
+    "metric": "sqrt(mean_engine(mean_window(squared error))) in RUL cycles",
+    "output": "linear; inverse target standardization; no clipping",
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "refit": "208 engines; median of 3 selected best epochs; new scaler/model",
+    "selection": "each architecture independently: lowest mean of 3 best validation RMSE; ties LR order",
+    "official_test_used": false,
+    "device": "cpu",
+    "threads": 2
+  },
+  "package_sha256": "6ac11a054a115411036b856e48a01b35bb1ed8642bbb9a88ad8a31bebe147bf5",
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.6.0+cpu",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "device": "cpu",
+    "gpu": null,
+    "cuda": null,
+    "cudnn": null
+  },
+  "source_sha256": "dac6c4dbc4e7c1bdeb5747da3d313d05c395bb99801b44a002b26a2ba13d788f",
+  "folds_sha256": "f4bebbc12414c78a954e44a09b7d197100b7f1652f9e1e016eef91ea28af59d4",
+  "evaluation_windows": 8818,
+  "original_manifest_stride": 5,
+  "actual_endpoint_rule": "40,45,50,... <= engine length; no forced final point"
+}

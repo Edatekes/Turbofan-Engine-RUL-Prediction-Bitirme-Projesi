@@ -1,0 +1,2 @@
+architecture,rmse_mean,rmse_std,mae_mean,mae_std,training_rmse,validation_rmse,gap,degradation,late_overfit,selected_inner,early_stopped
+paralel_cbam,24.88314290753269,0.10676221545350588,20.3370217700862,0.16824383739036713,24.915309286251752,25.08532519726533,0.1700159110135766,0.002217283924110755,2,75,15

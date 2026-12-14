@@ -1,0 +1,8 @@
+{
+  "tests_passed": 4,
+  "reference_training_exact_match": true,
+  "checkpoint_resume_exact_match": true,
+  "notebook_executed": true,
+  "notebook_code_cells": 2,
+  "full_training_completed": true
+}

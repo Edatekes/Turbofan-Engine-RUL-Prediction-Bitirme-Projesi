@@ -1,0 +1,6 @@
+{
+  "max_prediction_absolute_difference": 6.781982422410238e-05,
+  "prediction_tolerance": 0.001,
+  "metric_tolerance": 0.0001,
+  "reason": "different CPU/runtime, float32; exact hashes and groups retained"
+}

@@ -1,0 +1,116 @@
+{
+  "weights": 2100,
+  "tests": 60,
+  "notebooks_executed": 8,
+  "preflights_passed": 4,
+  "experiments": [
+    {
+      "dataset": "fd001",
+      "architecture": "cnn_flatten",
+      "refit_models": 25,
+      "test_windows_across_models": 49125,
+      "outer_windows_across_seeds": 16930,
+      "test_prediction_max_difference": 0.0,
+      "outer_prediction_max_difference": 4.93750000032378e-05
+    },
+    {
+      "dataset": "fd001",
+      "architecture": "cnn_self_attention_flatten",
+      "refit_models": 25,
+      "test_windows_across_models": 49125,
+      "outer_windows_across_seeds": 16930,
+      "test_prediction_max_difference": 0.0,
+      "outer_prediction_max_difference": 4.148681640003815e-05
+    },
+    {
+      "dataset": "fd001",
+      "architecture": "cnn_self_attention_last",
+      "refit_models": 25,
+      "test_windows_across_models": 49125,
+      "outer_windows_across_seeds": 16930,
+      "test_prediction_max_difference": 0.0,
+      "outer_prediction_max_difference": 7.470703138778845e-06
+    },
+    {
+      "dataset": "fd001",
+      "architecture": "cnn_self_attention_pooling",
+      "refit_models": 25,
+      "test_windows_across_models": 49125,
+      "outer_windows_across_seeds": 16930,
+      "test_prediction_max_difference": 0.0,
+      "outer_prediction_max_difference": 6.781982422410238e-05
+    },
+    {
+      "dataset": "fd002",
+      "architecture": "cnn_flatten",
+      "refit_models": 25,
+      "test_windows_across_models": 127550,
+      "outer_windows_across_seeds": 44090,
+      "test_prediction_max_difference": 0.0,
+      "outer_prediction_max_difference": 7.543945315546807e-06
+    },
+    {
+      "dataset": "fd002",
+      "architecture": "cnn_self_attention_flatten",
+      "refit_models": 25,
+      "test_windows_across_models": 127550,
+      "outer_windows_across_seeds": 44090,
+      "test_prediction_max_difference": 0.0,
+      "outer_prediction_max_difference": 7.543945315546807e-06
+    },
+    {
+      "dataset": "fd002",
+      "architecture": "cnn_self_attention_last",
+      "refit_models": 25,
+      "test_windows_across_models": 127550,
+      "outer_windows_across_seeds": 44090,
+      "test_prediction_max_difference": 0.0,
+      "outer_prediction_max_difference": 6.713867179541921e-06
+    },
+    {
+      "dataset": "fd002",
+      "architecture": "cnn_self_attention_pooling",
+      "refit_models": 25,
+      "test_windows_across_models": 127550,
+      "outer_windows_across_seeds": 44090,
+      "test_prediction_max_difference": 0.0,
+      "outer_prediction_max_difference": 7.568359364995558e-06
+    },
+    {
+      "dataset": "fd004",
+      "architecture": "cnn_flatten",
+      "refit_models": 25,
+      "test_windows_across_models": 166000,
+      "outer_windows_across_seeds": 52015,
+      "test_prediction_max_difference": 0.0,
+      "outer_prediction_max_difference": 7.592773442866019e-06
+    },
+    {
+      "dataset": "fd004",
+      "architecture": "cnn_self_attention_flatten",
+      "refit_models": 25,
+      "test_windows_across_models": 166000,
+      "outer_windows_across_seeds": 52015,
+      "test_prediction_max_difference": 0.0,
+      "outer_prediction_max_difference": 7.568359364995558e-06
+    },
+    {
+      "dataset": "fd004",
+      "architecture": "cnn_self_attention_last",
+      "refit_models": 25,
+      "test_windows_across_models": 166000,
+      "outer_windows_across_seeds": 52015,
+      "test_prediction_max_difference": 0.0,
+      "outer_prediction_max_difference": 7.397460933589173e-06
+    },
+    {
+      "dataset": "fd004",
+      "architecture": "cnn_self_attention_pooling",
+      "refit_models": 25,
+      "test_windows_across_models": 166000,
+      "outer_windows_across_seeds": 52015,
+      "test_prediction_max_difference": 0.0,
+      "outer_prediction_max_difference": 7.61718749231477e-06
+    }
+  ]
+}

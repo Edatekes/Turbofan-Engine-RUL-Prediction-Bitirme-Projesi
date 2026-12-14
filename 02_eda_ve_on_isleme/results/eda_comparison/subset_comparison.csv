@@ -1,0 +1,5 @@
+,engines,rows,cycle_min,cycle_median,cycle_max,working_conditions_documented,fault_modes_documented,missing_cells,duplicate_engine_cycles
+FD001,100.0,20631.0,128.0,199.0,362.0,1.0,1.0,0.0,0.0
+FD002,260.0,53759.0,128.0,199.0,378.0,6.0,1.0,0.0,0.0
+FD003,100.0,24720.0,145.0,220.5,525.0,1.0,2.0,0.0,0.0
+FD004,249.0,61249.0,128.0,234.0,543.0,6.0,2.0,0.0,0.0

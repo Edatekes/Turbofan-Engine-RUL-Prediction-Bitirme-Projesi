@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "models": 5,
+  "motors": 248,
+  "prediction_rows": 33200,
+  "final_predictions_reproduced": true,
+  "all_endpoints_and_targets_verified": true,
+  "metrics_recomputed": true,
+  "short_final_histories": 16
+}

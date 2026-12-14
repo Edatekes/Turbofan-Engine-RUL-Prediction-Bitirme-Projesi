@@ -1,0 +1,3 @@
+split,count,min,median,mean,max
+test,100,38,148.0,165.96,475
+train,100,145,220.5,247.2,525

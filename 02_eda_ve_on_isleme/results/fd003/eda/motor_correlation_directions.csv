@@ -1,0 +1,22 @@
+Sensör,r > 0.3 motor,r < -0.3 motor,Geçerli motor
+sensor_1,0,0,0
+sensor_10,0,44,44
+sensor_11,0,100,100
+sensor_12,56,44,100
+sensor_13,0,98,100
+sensor_14,19,74,100
+sensor_15,44,56,100
+sensor_16,0,0,0
+sensor_17,0,100,100
+sensor_18,0,0,0
+sensor_19,0,0,0
+sensor_2,0,100,100
+sensor_20,56,44,100
+sensor_21,56,44,100
+sensor_3,0,100,100
+sensor_4,0,100,100
+sensor_5,0,0,0
+sensor_6,15,6,82
+sensor_7,56,44,100
+sensor_8,0,99,100
+sensor_9,14,81,100

@@ -1,0 +1,53 @@
+# C-MAPSS ile kalan faydalı ömür tahmini
+
+Bir uçak motorunun sensör geçmişinden kalan çalışma süresini çevrim cinsinden tahmin ediyoruz. Bağımsız modellerde her veri kümesi için ayrı eğitim yapılır. Sürekli öğrenmede aynı model FD001 → FD002 → FD003 → FD004 sırasıyla güncellenir.
+
+**[Genel sonuçlar](GENEL_SONUCLAR.md)** · **[Sürekli öğrenmede ölçekleme karşılaştırması](sürekli_ögrenme2/02_resmi_test/reports/COMPARISON.md)** · **[Deneyleri çalıştırma](CALISTIRMA.md)**
+
+Tabloları, grafikleri ve sonuç defterlerini incelemek için eğitim gerekmez. Depoda kaynak kodu, deney ayarları, motor bölmeleri ve seçilmiş sonuçlar bulunur. Ham veri, eğitilmiş modeller, ara kayıtlar ve model başına tahmin dosyaları yerelde oluşturulur. Sonuç tabloları tek başına tahmin üretmek için yeterli değildir.
+
+## Kurulum ve veriyi hazırlama
+
+Komutları depo kökünden çalıştırın. Python 3.12 ve Linux için CPU ortamı kullanılır. Windows'ta tüm komutları aynı ortamda çalıştırmak için WSL kullanabilirsiniz.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python 01_veri_yukleme/download_data.py
+```
+
+[İndirme betiği](01_veri_yukleme/download_data.py) önce [NASA arşivini](https://data.nasa.gov/docs/legacy/CMAPSSData.zip), erişim veya bütünlük sorunu olursa [Zenodo kopyasını](https://doi.org/10.5281/zenodo.15346912) dener. Arşiv ve 12 dosya SHA-256 ile denetlenir. Geçerli yerel arşiv yeniden indirilmez. Doğrulanamayan mevcut dosyanın üzerine yazılmaz.
+
+Dört kümenin eğitim, test ve test hedef dosyaları `01_veri_yukleme/data/raw/CMAPSSData/` altına çıkarılır. FD001 hibrit paketlerinin beklediği yerel kopyalar da aynı arşivden hazırlanır. Bu dizinler Git kapsamı dışındadır.
+
+```bash
+cd 02_eda_ve_on_isleme
+python src/rul_labels.py
+python src/fd001_preprocessing.py
+python scripts/fd002/prepare.py
+python scripts/fd003_fd004/prepare.py --subset FD003
+python scripts/fd003_fd004/prepare.py --subset FD004
+cd ../03_model_girdisi
+python dogrula.py
+cd ..
+```
+
+## Deneyler ve ölçüm
+
+| Bölüm | Kapsam |
+|---|---|
+| [Veri inceleme ve ön işleme](02_eda_ve_on_isleme/) · [Model girdileri](03_model_girdisi/) | Sensörler, motor bölmeleri, ölçekleme ve pencereleme |
+| [CNN](04_cnn_attention/scripts/cnn_attention/README.md) · [LSTM](05_lstm_attention/) · [GRU](06_gru/) | FD001, FD002, FD004 |
+| [SVR](07_svr/results/COMPARISON.md) · [Gradient Boosting](08_gradient_boosting/results/COMPARISON.md) | FD001, FD002, FD004 |
+| CNN–LSTM | [FD001](10_cnn_lstm_hibrit/fd001/REPORT.md) · [FD002](10_cnn_lstm_hibrit/fd002/COMPARISON.md) |
+| [Sürekli öğrenme](09_surekli_ogrenme/03_resmi_test/reports/REPORT.md) | Altı yöntem, sabit FD001 ölçekleyicileri ve [FD002 ek deneyi](09_surekli_ogrenme/04_fd002_normalizasyon/reports/REPORT.md) |
+| [Sürekli öğrenme 2](sürekli_ögrenme2/02_resmi_test/reports/REPORT.md) | İlk üç yöntem, göreve özgü sensör ölçekleme ve sabit FD001 hedef ölçekleyicisi |
+
+Her bölmede önce motorlar ayrılır. Dönüşümler ilgili eğitim motorlarından öğrenilir. Resmî test verisi ve hedefleri model seçimine girmez. Ana karşılaştırmada her test motorunun son gözlemi için RMSE ve MAE raporlanır. Daha düşük değer daha az hata anlamına gelir.
+
+**Sürekli öğrenmeye başlamak için** FD001 üzerinde yalnızca [CNN Self-Attention Last eğitimini](04_cnn_attention/scripts/cnn_attention/README.md) bir kez tamamlayın. İki sürekli öğrenme deneyi de yerel ağırlıkları ve ölçekleyicileri aynı konumdan okur. Diğer modelleri eğitmek veya resmî testi çalıştırmak ön koşul değildir.
+
+## Veri kaynağı ve lisans
+
+C-MAPSS verisinin kaynağı [NASA Ames Prognostics Data Repository](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/), A. Saxena ve K. Goebel (2008). [NASA kataloğunda](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data) lisans belirtilmemiştir. [Zenodo kaydı](https://doi.org/10.5281/zenodo.15346912) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) lisansı taşır. Bu lisans proje koduna otomatik olarak uygulanmaz. [Atıf, veri kullanımı ve lisans ayrıntıları](DATA_LICENSE.md).

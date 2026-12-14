@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "candidate_architectures_checked": 8,
+  "identical_initialized_weights_and_outputs": true,
+  "reference_models_sha256": "5ded5f10d37229d245a793abfc10e0d62b9fce8fe8dd2cce90d9d86f4ebb13fa",
+  "training_code_equals_main_lstm_except_family_and_paths": true
+}

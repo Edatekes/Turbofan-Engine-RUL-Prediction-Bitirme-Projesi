@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "verified_checkpoints": {
+    "inner": 600,
+    "refit": 25
+  },
+  "verified_preprocessors": 20,
+  "verified_selections": 25,
+  "outer_predictions": 52015,
+  "official_test_used": false
+}

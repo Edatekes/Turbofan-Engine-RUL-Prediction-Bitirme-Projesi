@@ -1,0 +1,5 @@
+01_temel_yontemler/src/** -text
+01_temel_yontemler/config/** -text
+01_temel_yontemler/results/** -text
+02_resmi_test/results/** -text
+girdiler.py -text

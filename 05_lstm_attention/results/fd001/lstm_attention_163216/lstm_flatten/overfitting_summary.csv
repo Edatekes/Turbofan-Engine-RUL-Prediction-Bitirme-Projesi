@@ -1,0 +1,2 @@
+architecture,rmse_mean,rmse_std,mae_mean,mae_std,training_rmse,validation_rmse,gap,degradation,late_overfit,selected_inner,early_stopped
+lstm_flatten,13.211208414573871,0.21147730770967435,10.271295331782254,0.27989805705211784,12.050101561888658,13.243883038233829,1.1937814763451713,0.8527316014973512,46,75,75

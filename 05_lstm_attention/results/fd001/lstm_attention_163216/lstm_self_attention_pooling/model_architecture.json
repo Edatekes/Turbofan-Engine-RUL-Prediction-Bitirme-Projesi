@@ -1,0 +1,15 @@
+{
+  "lstm_self_attention_pooling": {
+    "parameters": 13074,
+    "input": [
+      40,
+      14
+    ],
+    "lstm_output": [
+      40,
+      16
+    ],
+    "readout_features": 16,
+    "architecture": "lstm_self_attention_pooling"
+  }
+}

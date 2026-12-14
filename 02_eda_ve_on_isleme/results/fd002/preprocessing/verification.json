@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "preprocessors_fitted": 40,
+  "inner_training_only_fits": 30,
+  "outer_training_only_fits": 10,
+  "methods": [
+    "condition_zscore",
+    "healthy_baseline"
+  ],
+  "all_windows_reconstructed_exactly": true,
+  "all_state_roundtrips_exact": true,
+  "official_test_fit_count": 0,
+  "models_trained": 0,
+  "fd001_untouched": true
+}

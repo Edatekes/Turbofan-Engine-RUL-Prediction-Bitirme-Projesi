@@ -1,0 +1,15 @@
+{
+  "lstm_self_attention_last": {
+    "parameters": 13249,
+    "input": [
+      40,
+      17
+    ],
+    "lstm_output": [
+      40,
+      16
+    ],
+    "readout_features": 16,
+    "architecture": "lstm_self_attention_last"
+  }
+}

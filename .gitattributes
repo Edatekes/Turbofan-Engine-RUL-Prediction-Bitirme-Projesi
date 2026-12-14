@@ -1,0 +1,13 @@
+01_veri_yukleme/data/raw/CMAPSSData/*.txt -text
+01_veri_yukleme/CMAPSS_readme.txt -text
+04_cnn_attention/experiments/** -text
+04_cnn_attention/results/** -text
+05_lstm_attention/experiments/** -text
+05_lstm_attention/results/** -text
+06_gru/results/** -text
+06_gru/provenance/** -text
+07_svr/results/** -text
+08_gradient_boosting/results/** -text
+*.joblib binary
+09_surekli_ogrenme/** -text
+10_cnn_lstm_hibrit/** -text

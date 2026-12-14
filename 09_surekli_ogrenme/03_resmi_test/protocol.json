@@ -1,0 +1,47 @@
+{
+  "mode": "inference_only",
+  "tasks": [
+    "FD001",
+    "FD002",
+    "FD003",
+    "FD004"
+  ],
+  "seeds": [
+    101,
+    211,
+    307,
+    1001,
+    2030
+  ],
+  "outer_folds": 5,
+  "checkpoint_inner_index": 0,
+  "architecture": "cnn_self_attention_last",
+  "window": 40,
+  "stride": 5,
+  "cap": 125,
+  "sensors": [
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17,
+    20,
+    21
+  ],
+  "scalers": "frozen Task1 training-engine input and target scalers of each chain",
+  "official_last": "all test engines; left repeat first observation if short",
+  "stride5": "endpoints 40+5k only; no forced final point; short engines excluded",
+  "prediction_clipping": false,
+  "selection_on_test": false,
+  "training": false,
+  "condition_analysis": "train-only outer-fold KMeans; endpoint condition; never used to normalize model input",
+  "aggregation": "motor balanced per chain; mean 5 folds per seed; mean and sample std over 5 seeds",
+  "forgetting": "positive increase over best earlier post-learning stage within each chain; own stage N/A; average prior tasks only"
+}

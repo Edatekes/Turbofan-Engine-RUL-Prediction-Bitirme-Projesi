@@ -1,0 +1,23 @@
+{
+  "subset": "FD004",
+  "files": {
+    "README.md": "f3de8f574b4986ab553557b7802732a09245357251550efa0e1b46f0467e3ea4",
+    "config/experiment.json": "2488de87300a7586d9aace58dae7a748905ba4218879a6fcd844dd91a704008f",
+    "config/folds.json": "3ddf89955e78e221002fa40904af42330c7c39694e9df14fcc7ee0097ae2e726",
+    "config/model_shapes.json": "1a80f1d94c0750405a08f40acab58061aedde68adf5da513d41c7170a892dc36",
+    "data/train_FD004.txt": "27ef6160b6a1dcb2613a88de9c239f763b223f02cdc41dc5cdedc5dc189b6218",
+    "requirements-torch.txt": "9cfecafcba772765b423fff9b385a753166fed4852b3595e6800f918d9044563",
+    "requirements.txt": "0640cf023b719c38b2e75fcaf1f550f0a1e36b303c1b3697e0c6d49ee2ead738",
+    "scripts/condition_report.py": "3a0662a368ad2171d49463f3dd82e9b6c0b15d62928a112cd2dabbd26ad9a956",
+    "scripts/pipeline.py": "412be33830a2d7688848c360e87cc3554dcd312fe13fd9a609e5f0d73f8f0c55",
+    "scripts/preflight.py": "5bd6f5b95be8c2a5a0690bef86b6e6a9ee80f0054d1b3a7cbb6c431b0fca60f1",
+    "scripts/report.py": "380e358c4603724998c25b0635e320c08f61cdd43dd7ba56a8d6d59655fac8bb",
+    "scripts/smoke_test.py": "6ba38aa4a7eb5b043c0522998cd5660561c5fc13550827f0b96f4139e765c16c",
+    "scripts/verify.py": "1561d736fa62ae113f6a52c968ed914a79908134289d923b00b17a9e9974ce9d",
+    "src/common.py": "137af7440a578efe3848643db4a57f09903e9341f4d0ad899f725e3c03ad6a37",
+    "src/condition_preprocessing.py": "4b7a9f4e3a2227f6bed6678069c2ac227d6f496b2edeb2775b952ef67062eeba",
+    "src/experiment.py": "c91d5fa44a76590b301e976ee41fc11b3da941ccade29c8ade1bfb949d3bd899",
+    "src/model.py": "07e3ccadd8d1dfdd8451eeb06800d7e34dec1828a1a6cdbdcf5e10a0a896184b",
+    "tests/test_experiment.py": "7fe15051c571e691adc3d85aeb37af960446a3d8bfdbbb46ecf209c83e572a00"
+  }
+}

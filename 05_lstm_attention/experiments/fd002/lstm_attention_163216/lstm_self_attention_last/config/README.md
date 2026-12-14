@@ -1,0 +1,1 @@
+Bu paketin experiment.json ve model_shapes.json dosyaları çalıştırılmış LSTM deneyinin protocol.json ve model_architecture.json kayıtlarından alınmıştır. folds.json eğitimde kullanılan motor bölmeleridir.

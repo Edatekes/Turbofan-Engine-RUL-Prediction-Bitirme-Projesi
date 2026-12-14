@@ -1,0 +1,74 @@
+{
+  "reference": "experiments/fd001/cnn_self_attention_last",
+  "reference_commit": "4c651e8295cd34d75dfacf8829a45857a6c904e6",
+  "changed_backbone": "three single-layer unidirectional LSTMs:14->16->32->16; sequence output throughout",
+  "training_loop_unchanged": true,
+  "official_test_used": false,
+  "tests": "3 architecture/gradient, unchanged-function, temporal-causality tests passed",
+  "experiments": {
+    "lstm_self_attention_flatten": {
+      "manifest_sha256": "63755ff82e85ae955317663971cf28ed21122600d78e33350368d56d1354aca4",
+      "unchanged_functions": [
+        "save",
+        "checkpoint",
+        "read_resume",
+        "RunLock",
+        "target_stats",
+        "EarlyStop",
+        "validate_package",
+        "fit",
+        "base",
+        "selection",
+        "run"
+      ]
+    },
+    "lstm_self_attention_pooling": {
+      "manifest_sha256": "5a3286596c383617415de715d30b4080307eba0aaa729ae0c292cf0202092024",
+      "unchanged_functions": [
+        "save",
+        "checkpoint",
+        "read_resume",
+        "RunLock",
+        "target_stats",
+        "EarlyStop",
+        "validate_package",
+        "fit",
+        "base",
+        "selection",
+        "run"
+      ]
+    },
+    "lstm_self_attention_last": {
+      "manifest_sha256": "e5ab86709f88ba5ecc9fa47f95ff17b2d1d89c5a2c4b15a3b304dee1714b0fe8",
+      "unchanged_functions": [
+        "save",
+        "checkpoint",
+        "read_resume",
+        "RunLock",
+        "target_stats",
+        "EarlyStop",
+        "validate_package",
+        "fit",
+        "base",
+        "selection",
+        "run"
+      ]
+    },
+    "lstm_flatten": {
+      "manifest_sha256": "d77413256a9f3b630871453eee6fde0c77ebb587fbdcadf62e6f2fe069f9df10",
+      "unchanged_functions": [
+        "save",
+        "checkpoint",
+        "read_resume",
+        "RunLock",
+        "target_stats",
+        "EarlyStop",
+        "validate_package",
+        "fit",
+        "base",
+        "selection",
+        "run"
+      ]
+    }
+  }
+}

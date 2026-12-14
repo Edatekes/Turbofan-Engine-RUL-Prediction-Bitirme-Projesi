@@ -1,0 +1,15 @@
+{
+  "cnn_self_attention_last": {
+    "parameters": 4113,
+    "input": [
+      40,
+      14
+    ],
+    "cnn_output": [
+      40,
+      16
+    ],
+    "readout_features": 16,
+    "architecture": "cnn_self_attention_last"
+  }
+}

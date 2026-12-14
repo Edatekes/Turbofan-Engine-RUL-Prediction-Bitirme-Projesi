@@ -1,0 +1,3 @@
+hidden,lr,weight_decay,selections
+16,0.001,1e-05,6
+32,0.001,1e-05,19

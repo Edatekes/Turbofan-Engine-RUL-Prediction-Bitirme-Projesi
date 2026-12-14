@@ -1,0 +1,16 @@
+[
+  {
+    "architecture": "lstm_self_attention_last",
+    "rmse_mean": 13.410480855302657,
+    "rmse_std": 0.25766104472309403,
+    "mae_mean": 10.043957926401822,
+    "mae_std": 0.22524419106028762,
+    "training_rmse": 12.034383941578106,
+    "validation_rmse": 13.331327722610679,
+    "gap": 1.296943781032573,
+    "degradation": 0.9356974905469793,
+    "late_overfit": 39,
+    "selected_inner": 75,
+    "early_stopped": 75
+  }
+]

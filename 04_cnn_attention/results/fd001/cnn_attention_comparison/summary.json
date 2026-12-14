@@ -1,0 +1,44 @@
+[
+  {
+    "architecture": "cnn_flatten",
+    "rmse_mean": 14.034829973922967,
+    "rmse_std": 0.4333307608615552,
+    "mae_mean": 10.993064424285427,
+    "mae_std": 0.3619787665397464,
+    "training_rmse": 11.826964679768722,
+    "validation_rmse": 13.819002649788757,
+    "gap": 1.9920379700200386,
+    "degradation": 0.9817071385420987,
+    "late_overfit": 54,
+    "selected_inner": 75,
+    "early_stopped": 73
+  },
+  {
+    "architecture": "cnn_self_attention_flatten",
+    "rmse_mean": 14.893843999308256,
+    "rmse_std": 0.48876308725473205,
+    "mae_mean": 11.733460702137894,
+    "mae_std": 0.5877839458027785,
+    "training_rmse": 11.242273432761394,
+    "validation_rmse": 14.282549869767887,
+    "gap": 3.040276437006495,
+    "degradation": 1.548628026529572,
+    "late_overfit": 63,
+    "selected_inner": 75,
+    "early_stopped": 75
+  },
+  {
+    "architecture": "cnn_self_attention_pooling",
+    "rmse_mean": 19.303489744443432,
+    "rmse_std": 1.7267912729137662,
+    "mae_mean": 14.432812469780202,
+    "mae_std": 1.292499009598444,
+    "training_rmse": 14.673865284683291,
+    "validation_rmse": 19.426285745952843,
+    "gap": 4.752420461269552,
+    "degradation": 1.667549868228128,
+    "late_overfit": 66,
+    "selected_inner": 75,
+    "early_stopped": 75
+  }
+]

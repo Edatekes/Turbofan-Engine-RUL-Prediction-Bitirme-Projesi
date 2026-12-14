@@ -1,0 +1,2 @@
+architecture,rmse_mean,rmse_std,mae_mean,mae_std,training_rmse,validation_rmse,gap,degradation,late_overfit,selected_inner,early_stopped
+cnn_self_attention_last,14.484426722831008,0.19847036974071544,10.876608603367718,0.15866097507223334,11.849620305308695,14.730986663984098,2.8813663586754057,0.7418976503693351,69,75,75

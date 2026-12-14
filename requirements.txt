@@ -1,0 +1,2 @@
+-r 04_cnn_attention/requirements.txt
+joblib==1.5.3

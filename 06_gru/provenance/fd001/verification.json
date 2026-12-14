@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "reloaded_inner_models": 600,
+  "reloaded_refits": 25,
+  "scalers_recomputed": 100,
+  "exact_same_assessment_points_as_yeni2_cnn": true,
+  "inner_checkpoint_patience_verified": true,
+  "refit_no_validation_access": true,
+  "official_test_used": false
+}

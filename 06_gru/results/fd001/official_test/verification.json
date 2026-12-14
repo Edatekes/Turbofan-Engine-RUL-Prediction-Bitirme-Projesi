@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "dataset": "FD001",
+  "outer_models": 25,
+  "motors": 100,
+  "prediction_rows": 49125,
+  "padded_final_motors": 4,
+  "scopes": [
+    "official_last",
+    "stride5"
+  ],
+  "test_used_for_selection": false
+}

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "package_tests": 23,
+  "repository_tests": 4,
+  "resume_candidates": 8,
+  "smoke_inner": 24,
+  "smoke_refits": 4,
+  "full_inner": 600,
+  "full_refits": 100,
+  "full_checkpoints_verified": 700,
+  "condition_metrics_independently_recomputed": true
+}

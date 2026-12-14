@@ -1,0 +1,52 @@
+{
+  "architecture": "cnn_self_attention_last",
+  "input": [
+    "B",
+    40,
+    14
+  ],
+  "cnn_channels": [
+    16,
+    16,
+    16
+  ],
+  "cnn_kernels": [
+    5,
+    3,
+    3
+  ],
+  "cnn_stride": [
+    1,
+    1,
+    1
+  ],
+  "padding": "causal left k-1",
+  "cnn_activations": [
+    "ReLU",
+    "ReLU",
+    "ReLU"
+  ],
+  "cnn_output": [
+    "B",
+    40,
+    16
+  ],
+  "attention": {
+    "embed_dim": 16,
+    "heads": 2,
+    "dropout": 0,
+    "mask": null,
+    "residual": true,
+    "LayerNorm_eps": 1e-05
+  },
+  "readout": "last time position",
+  "head": [
+    "Linear16to16",
+    "ReLU",
+    "Dropout0.2",
+    "Linear16to1",
+    "inverse frozen target standardization"
+  ],
+  "trainable_parameters": 4113,
+  "all_parameters_trainable": true
+}

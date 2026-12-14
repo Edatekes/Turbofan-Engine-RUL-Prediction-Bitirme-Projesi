@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "models": 25,
+  "new_training_runs": 0,
+  "test_used_for_selection": false,
+  "unchanged_checkpoints": true,
+  "dataset": "fd002",
+  "test_files": {
+    "test_FD002.txt": "de7b5bf7e998a985c378488480528b7c02cff1406a46740def362dda8d9b4e02",
+    "RUL_FD002.txt": "c851dd96a6ea6998d3c4a8f834d3c8013aa90e93a6ed950dc826ad0655b2906b"
+  },
+  "architecture": "cnn_self_attention_pooling",
+  "training_experiment": "cnn_attention_4model",
+  "training_protocol_sha256": "4e6681b973c7ca2b846150a7fef9d79e2589d667a30f72e4b176ab0455f8d7bc",
+  "training_source_sha256": "dac6c4dbc4e7c1bdeb5747da3d313d05c395bb99801b44a002b26a2ba13d788f",
+  "test_motors": 259,
+  "short_history_motors": 12
+}
