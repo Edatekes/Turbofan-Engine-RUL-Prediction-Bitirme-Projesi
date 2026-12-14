@@ -45,4 +45,4 @@ Altı yöntem aynı FD001 başlangıç modellerinden hareketle FD002, FD003 ve F
 | CL06 · Tahmin hatasına göre öncelikli replay | 13,997 / 10,164 | 43,679 / 37,899 | 14,904 / 10,969 | 43,124 / 38,050 |
 | CL07 · Unutmaya göre öncelikli replay | 14,581 / 10,677 | 43,335 / 37,867 | 15,361 / 11,388 | 43,006 / 38,227 |
 
-Örneğin son aşamada FD001 RMSE’si ardışık ince ayarda 15,893, eşit olasılıklı replay ile 14,075 çevrimdir. Aşama bazlı unutma hesabında aynı iki yöntemin FD001 hata artışı sırasıyla 2,003 ve 0,383 çevrimdir. Ayrı FD002 normalizasyon kontrolü ise iki ölçekleme yöntemini FD002 eğitim verisinde karşılaştırır. [Resmî test ve unutma tabloları](09_surekli_ogrenme/03_resmi_test/reports/REPORT.md) · [Normalizasyon kontrolü](09_surekli_ogrenme/04_fd002_normalizasyon/reports/REPORT.md)
+Örneğin son aşamada FD001 RMSE’si ardışık ince ayarda 15,893, eşit olasılıklı replay ile 14,075 çevrimdir. Aşama bazlı unutma hesabında aynı iki yöntemin FD001 hata artışı sırasıyla 2,003 ve 0,383 çevrimdir. [Resmî test ve unutma tabloları](09_surekli_ogrenme/03_resmi_test/reports/REPORT.md)

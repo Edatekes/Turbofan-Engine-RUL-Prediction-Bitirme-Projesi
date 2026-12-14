@@ -79,20 +79,9 @@ python 03_resmi_test/report.py
 cd ..
 ```
 
-FD002 normalizasyonunun etkisini tek başına ölçen ek deney için iki işçi ayrı bölme ve tohum çiftlerini işler. İkisi de tamamlanınca raporu oluşturun.
-
-```bash
-set -e
-cd 09_surekli_ogrenme/04_fd002_normalizasyon
-python src/experiment.py --worker 0
-python src/experiment.py --worker 1
-python report.py
-cd ../..
-```
-
 ### Göreve özgü sensör ölçekleme
 
-`check_inputs.py` model eğitmeden motor bölmelerini ve dönüşümleri kontrol eder. FD002 ek deneyinin kaydı yoksa karşılaştırma için yalnızca ilgili eğitim motorlarından dönüşümü hesaplar. Son satırdaki karşılaştırma betiği sabit ölçekleme deneyinin rapor tablosunu okur. İki yerel koşuyu karşılaştırmak için önce yukarıdaki altı yöntemin raporunu üretin.
+`check_inputs.py` model eğitmeden motor bölmelerini ve dönüşümleri kontrol eder. FD002 ölçeklemesini yalnızca ilgili eğitim motorlarıyla yeniden hesaplayarak doğrular. Son satırdaki karşılaştırma betiği sabit ölçekleme deneyinin rapor tablosunu okur. İki yerel koşuyu karşılaştırmak için önce yukarıdaki altı yöntemin raporunu üretin.
 
 ```bash
 set -e

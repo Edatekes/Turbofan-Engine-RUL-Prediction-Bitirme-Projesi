@@ -44,7 +44,7 @@ cd ..
 | [SVR](07_svr/results/COMPARISON.md) | [FD001](07_svr/results/fd001/official_test/summary.csv) · [FD002](07_svr/results/fd002/official_test/summary.csv) · [FD004](07_svr/results/fd004/official_test/summary.csv) |
 | [Gradient Boosting](08_gradient_boosting/results/COMPARISON.md) | [FD001](08_gradient_boosting/results/fd001/official_test/summary.csv) · [FD002](08_gradient_boosting/results/fd002/official_test/summary.csv) · [FD004](08_gradient_boosting/results/fd004/official_test/summary.csv) |
 | [CNN–LSTM](10_cnn_lstm_hibrit/) | [FD001](10_cnn_lstm_hibrit/fd001/REPORT.md) · [FD002](10_cnn_lstm_hibrit/fd002/COMPARISON.md) |
-| [Sürekli öğrenme](09_surekli_ogrenme/03_resmi_test/reports/REPORT.md) | [Altı yöntem](09_surekli_ogrenme/02_birlesik_ve_oncelikli_replay/reports/SIX_METHOD_COMPARISON.md), sabit FD001 ölçekleyicileri ve [FD002 ek deneyi](09_surekli_ogrenme/04_fd002_normalizasyon/reports/REPORT.md) |
+| [Sürekli öğrenme](09_surekli_ogrenme/03_resmi_test/reports/REPORT.md) | [Altı yöntem](09_surekli_ogrenme/02_birlesik_ve_oncelikli_replay/reports/SIX_METHOD_COMPARISON.md) ve sabit FD001 ölçekleyicileri |
 | [Sürekli öğrenme 2](sürekli_ögrenme2/02_resmi_test/reports/REPORT.md) | [İlk üç yöntem](sürekli_ögrenme2/01_temel_yontemler/reports/REPORT.md), [göreve özgü sensör ölçekleme](sürekli_ögrenme2/02_resmi_test/reports/COMPARISON.md) ve sabit FD001 hedef ölçekleyicisi |
 
 Her bölmede önce motorlar ayrılır. Dönüşümler ilgili eğitim motorlarından öğrenilir. Resmî test verisi ve hedefleri model seçimine girmez. Ana karşılaştırmada her test motorunun son gözlemi için RMSE ve MAE raporlanır. Daha düşük değer daha az hata anlamına gelir.
