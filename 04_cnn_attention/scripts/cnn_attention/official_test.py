@@ -43,7 +43,10 @@ def main():
     device=e.configure('cpu')
     protocol=json.loads((out/'protocol.json').read_text())
     assert protocol['config']==e.CONFIG
-    assert protocol['package_sha256']==e.validate_package()
+    accepted = {e.validate_package()}
+    if a.dataset == 'fd001':
+        accepted.add(json.loads((package/'package_manifest.json').read_bytes())['previous_package_sha256'])
+    assert protocol['package_sha256'] in accepted
     assert protocol['source_sha256']==digest(e.data_path())
     assert protocol['config']['sensors']==e.SENSORS
     if a.dataset!='fd001':assert protocol['config']['subset']==a.dataset.upper()

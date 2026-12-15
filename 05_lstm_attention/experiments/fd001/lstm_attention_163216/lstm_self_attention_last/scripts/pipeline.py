@@ -28,17 +28,11 @@ def main():
             print('Partial checkpoint:',pth)
         return
     if args.action=='unlock':
-        if not args.confirm_old_runtime_stopped:raise SystemExit('Önce eski çalışma zamanını durdurun. Ardından --confirm-old-runtime-stopped kullanın.')
-        lock=out/'.run_lock'
-        if lock.exists():
-            if (lock/'owner.json').exists():
-                o=json.loads((lock/'owner.json').read_text())
-                if o['host']==socket.gethostname():
-                    try:os.kill(o['pid'],0)
-                    except ProcessLookupError:pass
-                    else:raise SystemExit('Eski süreç hâlâ çalışıyor; kilit kaldırılmadı.')
-            shutil.rmtree(lock)
-        print('Kilit kaldırıldı. Checkpoint ve sonuç dosyaları korundu.');return
+        sys.path.insert(0, str(Path(__file__).resolve().parents[6]))
+        from rul_runtime import unlock_run
+        unlock_run(out, args.confirm_old_runtime_stopped)
+        print("Kilit kontrolü tamamlandı.")
+        return
     if args.action=='export':
         with RunLock(out):
             dest=out.parent/(out.name+'_results.zip')

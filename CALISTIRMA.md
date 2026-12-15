@@ -115,10 +115,16 @@ cd ..
 python -m pytest -q -rs
 ```
 
-[Varsayılan test grubu](pytest.ini) veri işleme, CNN kaynak ve sonuç bütünlüğü, CNN ve LSTM test pencereleri, GRU ve dosya kilidi kontrollerini kapsar. GRU testleri küçük sentetik örneklerle ağırlık güncelleme ve devam etme davranışını sınar. Deney modelleri yeniden eğitilmez.
+Pytest tüm `test_*.py` dosyalarını tarar. Hibritlerin `scripts/test_inference.py` dosyaları resmî tahmin komutlarıdır. Aynı adlı Python modülleri içeren paketler ayrı süreçlerde çalışır. Her alt sürecin sonucu kendi dosya adıyla gösterilir. Ana özette her alt süreç bir kontrol sayılır. Alt süreçteki hata ana komutu da başarısız kılar.
 
-Tam CNN arşivi olmadan üç ayrıntılı kontrol `SKIPPED` olarak görünür. FD001 kontrolü iki özgün eğitim paketindeki 700 ağırlık kaydını gerektirir. FD002 ve FD004 için dış tahminler ve koşul skorları, ilgili yerel eğitim `04_cnn_attention/runs/fd00X/cnn_attention_4model/` altında tamamlandığında denetlenir. Başlatılmış ancak eksik bırakılmış bir koşunun dosyaları eksikse kontrol hata verir.
+GRU ve SVR birim testleri küçük sentetik örnekler kullanır. Deney verisi üzerinde kısa eğitim ve kesintiden devam testlerini ayrıca çalıştırmak için `--run-fit-checks` seçeneği gerekir. Normal kontrol komutu deney eğitimi başlatmaz.
 
-Deney paketlerinin kendi testlerini ilgili klasörü belirterek ayrı Python süreçlerinde çalıştırın. Bu paketlerde aynı adlı modüller bulunur. Bazı testler eğitim kayıtları ister veya kısa eğitim çalıştırır.
+Tam CNN arşivi olmadan üç ayrıntılı kontrol `SKIPPED` olarak görünür. FD001 kontrolü iki eğitim paketindeki 700 ağırlık kaydını gerektirir. FD002 ve FD004 dış tahminleri ve koşul skorları ilgili yerel eğitim tamamlandığında denetlenir. Sürekli öğrenmede başlangıç ağırlığı gerektiren testler de yerel FD001 CNN koşusu oluşana kadar bekler. Eksik veya bozuk bir kaydın doğrulaması başarısız olur.
+
+CNN doğrulaması kayıtlı ağırlıkları yükler, eğitim motorlarıyla ölçekleyicileri yeniden hesaplar ve dış tahminleri karşılaştırır. Farklı işlemcilerde kayan nokta hesapları için mutlak tolerans tahminlerde 0,001 çevrim, metriklerde 0,0001 çevrimdir. Ayrıntılar `repository_audit/` dizinine yazılır.
+
+## Kesintiden sonra kilit kontrolü
+
+GRU ve sürekli öğrenme işlemlerinde sistem kilidi süreç kapandığında bırakır. Kilit dosyasını silmeyin. CNN, LSTM ve hibrit paketlerinde `.run_lock` kalmışsa önce ilgili `scripts/pipeline.py` ile `status --out <çıktı_dizini>` çalıştırın. Eski işlemin kapandığından eminseniz aynı betikte `unlock --out <çıktı_dizini> --confirm-old-runtime-stopped` kullanın. Canlı süreç, farklı bilgisayar veya doğrulanamayan sahip kaydı varsa kilit korunur. Kaynak sürümü değişmiş yarım eğitimleri yeni koşuyla birleştirmeyin.
 
 Deney paketlerindeki sabit dosya özetleri ve protokol kayıtları yayımlanan sonuçların izini tutar. Yeni bir yerel eğitimde başlangıç adayı, her dış bölme ve tohum için o eğitimde üretilen `selected_models.json` dosyasından okunur. Sabit bir öğrenme oranına göre klasör seçilmez.

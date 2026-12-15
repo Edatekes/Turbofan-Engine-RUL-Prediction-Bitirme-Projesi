@@ -15,7 +15,7 @@ def main():
    for seed in e.CFG['seeds']:
     for inner in [1,2,3,0]:
      out=R/'results'/method/f'fold_{fold}'/f'seed_{seed}'/f'inner_{inner}';done=json.loads((out/'complete.json').read_text())
-     for name,h in done['files'].items():assert e.sha(out/name)==h
+     for name,h in e.portable_hashes(done['files']).items():assert e.sha(out/name)==h
      m,sc,ts,tr,va,rec,initial=e.task1(fold,seed,inner);data={1:va}
      for t in [2,3,4]:_,data[t]=e.dataset(t,fold,inner,sc,ts)
      tab=pd.read_csv(out/'evaluation.csv');pred=pd.read_csv(out/'predictions.csv');prev=None

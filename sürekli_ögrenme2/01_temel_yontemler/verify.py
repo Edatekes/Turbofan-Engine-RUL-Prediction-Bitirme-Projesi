@@ -20,7 +20,7 @@ def main():
    for seed in e.CFG['seeds']:
     for inner in [1,2,3,0]:
      out=R/'results'/method/f'fold_{fold}'/f'seed_{seed}'/f'inner_{inner}';done=json.loads((out/'complete.json').read_text())
-     for name,h in done['files'].items():assert e.sha(out/name)==h
+     for name,h in e.portable_hashes(done['files']).items():assert e.sha(out/name)==h
      m,sc,ts,tr,va,rec,initial=e.task1(fold,seed,inner);data={1:va}
      assert json.loads((out/'scaler.json').read_text())==sc
      assert json.loads((out/'target_scaler.json').read_text())==ts

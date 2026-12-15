@@ -110,8 +110,13 @@ def setup(out,device):
                   actual_endpoint_rule='40,45,50,... <= engine length; no forced final point')
     p=out/'protocol.json'
     if p.exists():
-        assert json.loads(p.read_text())==protocol,('Protokol veya kütüphane sürümü değişti. Eski kayıtları silmeyin. '
-            'Önceki ortam sürümlerini kurun veya yeni sonuç klasörü kullanın.')
+        recorded = json.loads(p.read_text())
+        manifest = json.loads((ROOT/'package_manifest.json').read_text())
+        # Allow only the exact prior package identities for this architecture.
+        previous = {manifest[k] for k in ('previous_package_sha256', 'training_package_sha256') if k in manifest}
+        if recorded['package_sha256'] in previous:
+            protocol['package_sha256'] = recorded['package_sha256']
+        assert recorded == protocol, 'Protokol veya ortam değişti. Yeni çıktı klasörü kullanın.'
     else: save(p,protocol)
     save(out/'model_architecture.json',{c['id']:dict(parameters=sum(p.numel() for p in Model(c).parameters()),
         input=[40,14],cnn_output=[32,40],lstm_hidden=c['hidden'],layers=1,

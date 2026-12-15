@@ -8,11 +8,12 @@
     "src/common.py": "096a17366e151d12dccc584b7d0009308cc4cdc35e8fc5f085c2182f47842964",
     "scripts/condition_report.py": "82ee8d41ef202ccbc95e62f304b636c86b0544f134dba2ed04b851178836004a",
     "scripts/report.py": "a5337694f04be13693d3afb35ce30dfd422e37ae72436f363798876043d44834",
-    "scripts/pipeline.py": "d37ba86c0bc25f1c3fd2816556c5e0dbc8051ef885736ae814c8b6d4dd850d85",
+    "scripts/pipeline.py": "1f8fc203765a918f4a3c23d33ad6a539cc4eb9d9f77f41e325c8a7d33a1ec483",
     "scripts/preflight.py": "b2a65ae447c215d6e1f28a831faf41e41fa1117bbc27a3e66548ed5f03e82776",
     "scripts/verify.py": "8057351a7279e7edee4e3ef0fd3d739b24e535c3e1488b69afc52d43a1a18665",
     "config/experiment.json": "94dbe7414dad36d1b6c3ff89dbc3c4d6ed00f8fde71ce59982b55c0fe90320ae",
     "config/folds.json": "f4bebbc12414c78a954e44a09b7d197100b7f1652f9e1e016eef91ea28af59d4",
     "config/model_shapes.json": "70af2d4bc7af88b337475947d6a93726fec5c5d25280ebe2598501d35684405c"
-  }
+  },
+  "previous_package_sha256": "bb365af7a077daab15827c7469e88a44833a7111bcd647f252ce6cd944bb9055"
 }

@@ -9,7 +9,7 @@
     "reference_manifest.json": "862e70fcc742fcc16c8af6a5314f704bd7234b05e1d94175e4a48750cff41015",
     "requirements-torch.txt": "9cfecafcba772765b423fff9b385a753166fed4852b3595e6800f918d9044563",
     "requirements.txt": "0640cf023b719c38b2e75fcaf1f550f0a1e36b303c1b3697e0c6d49ee2ead738",
-    "scripts/pipeline.py": "f34d8ae0c4d3130e8bf9d9869ef285a7dbe938a7a7d08a28912159de25de2ba4",
+    "scripts/pipeline.py": "223d0fca77ada82485fe45ed17dae2d52d5c09005cd8a9b286702089edd42e6f",
     "scripts/preflight.py": "b2a65ae447c215d6e1f28a831faf41e41fa1117bbc27a3e66548ed5f03e82776",
     "scripts/report.py": "19fa12f5dfaf55805f372207f647e661460d5de6a39789a6dde1d8261cc87d34",
     "scripts/verify.py": "8057351a7279e7edee4e3ef0fd3d739b24e535c3e1488b69afc52d43a1a18665",
@@ -17,5 +17,6 @@
     "src/experiment.py": "35a326480d0724a95a876e815947dd309c6656ebaebe49dd34ee733a3eb791b6",
     "src/model.py": "a0fa31a2661f4828331c6da6aabb3c9a8494e267555aa8c97c8ab40bc687af90",
     "tests/test_last.py": "36606811e9455feff89516d7c4481a5802fecd48669f71a541546b3db5b57b0f"
-  }
+  },
+  "previous_package_sha256": "f9798ae5f85045693eb56937119a67b13ae688bc958fc38bc20642fdf8fa6312"
 }

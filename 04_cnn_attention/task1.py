@@ -34,7 +34,11 @@ def selections():
     cfg = read(PACKAGE / "config/experiment.json")
     protocol = read(CNN / "protocol.json")
     require(protocol["config"] == cfg and cfg["official_test_used"] is False, "deney ayarları")
-    require(protocol["package_sha256"] == sha(PACKAGE / "package_manifest.json"), "paket")
+    manifest = PACKAGE / "package_manifest.json"
+    require(protocol["package_sha256"] in {sha(manifest), read(manifest)["previous_package_sha256"]}, "paket")
+    for name, expected in read(manifest)["files"].items():
+        if name.startswith(("src/", "config/", "scripts/")):
+            require(sha(PACKAGE/name) == expected, name)
     folds = PACKAGE / "config/fd001_folds.json"
     require(protocol["folds_sha256"] == sha(folds), "motor bölmeleri")
     require(protocol["source_sha256"] == read(folds)["source_sha256"] == sha(RAW / "train_FD001.txt"),

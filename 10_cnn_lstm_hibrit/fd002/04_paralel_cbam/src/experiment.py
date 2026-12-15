@@ -111,13 +111,12 @@ def setup(out,device):
     p=out/'protocol.json'
     if p.exists():
         recorded = json.loads(p.read_text())
-        # The delivered weights predate the shared import path. Keep their
-        # original package identity and verify every other protocol field.
-        training_hash = json.loads((ROOT/'package_manifest.json').read_text())['training_package_sha256']
-        if recorded['package_sha256'] == training_hash:
-            protocol['package_sha256'] = training_hash
-        assert recorded==protocol,('Protokol veya kütüphane sürümü değişti. Eski kayıtları silmeyin. '
-            'Önceki ortam sürümlerini kurun veya yeni sonuç klasörü kullanın.')
+        manifest = json.loads((ROOT/'package_manifest.json').read_text())
+        # Allow only the exact prior package identities for this architecture.
+        previous = {manifest[k] for k in ('previous_package_sha256', 'training_package_sha256') if k in manifest}
+        if recorded['package_sha256'] in previous:
+            protocol['package_sha256'] = recorded['package_sha256']
+        assert recorded == protocol, 'Protokol veya ortam değişti. Yeni çıktı klasörü kullanın.'
     else: save(p,protocol)
     save(out/'model_architecture.json',{c['id']:dict(parameters=sum(p.numel() for p in Model(c).parameters()),
         input=[40,len(SENSORS)],cnn_output=[32,40],lstm_hidden=c['hidden'],layers=1,

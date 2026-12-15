@@ -1,5 +1,6 @@
 """Verify saved official predictions and report without fitting/selection."""
 from evaluate import *
+from rul_runtime import portable_path
 os.environ.setdefault('MPLCONFIGDIR','/tmp/cl-official-mpl')
 import matplotlib
 matplotlib.use('Agg')
@@ -20,9 +21,9 @@ def main():
   for fold in range(1,6):
    for seed in SEEDS:
     out=HERE/'results'/method/f'fold_{fold}'/f'seed_{seed}';done=read(out/'complete.json')
-    chain=REPO/done['source_chain']
-    assert all(sha(chain/p)==h for p,h in done['source_hashes'].items())
-    assert all(sha(out/p)==h for p,h in done['output_hashes'].items())
+    chain=REPO/portable_path(done['source_chain'])
+    assert all(sha(chain/p)==h for p,h in portable_hashes(done['source_hashes']).items())
+    assert all(sha(out/p)==h for p,h in portable_hashes(done['output_hashes']).items())
     provenance.append(dict(method=method,fold=fold,seed=seed,**done))
     m=pd.read_csv(out/'metrics.csv');c=pd.read_csv(out/'condition_metrics.csv')
     assert len(m)==20
@@ -79,7 +80,7 @@ def main():
  sources={}
  for t in range(1,5):
   raw=np.loadtxt(source(t,'test'));labels=np.loadtxt(source(t,'RUL'));lengths=pd.Series(raw[:,0]).value_counts()
-  sources[f'FD00{t}']=dict(training_sha256=sha(RAW/f'train_FD00{t}.txt'),fold_manifest_sha256=sha(BASE/f'config/FD00{t}_folds.json'),test_path=str(source(t,'test').relative_to(REPO)),test_sha256=sha(source(t,'test')),label_path=str(source(t,'RUL').relative_to(REPO)),label_sha256=sha(source(t,'RUL')),motors=len(labels),rows=len(raw),shorter_than_40=int((lengths<40).sum()),stride5_windows=int(sum(max(0,(int(n)-40)//5+1) for n in lengths)))
+  sources[f'FD00{t}']=dict(training_sha256=sha(RAW/f'train_FD00{t}.txt'),fold_manifest_sha256=sha(BASE/f'config/FD00{t}_folds.json'),test_path=source(t,'test').relative_to(REPO).as_posix(),test_sha256=sha(source(t,'test')),label_path=source(t,'RUL').relative_to(REPO).as_posix(),label_sha256=sha(source(t,'RUL')),motors=len(labels),rows=len(raw),shorter_than_40=int((lengths<40).sum()),stride5_windows=int(sum(max(0,(int(n)-40)//5+1) for n in lengths)))
  save(HERE/'data_manifest.json',sources)
  save(HERE/'checkpoint_provenance.json',provenance)
  save(HERE/'verification.json',dict(passed=True,chains=150,stage_checkpoints=600,checkpoint_dataset_evaluations=pairs,metric_rows=len(df),prediction_files=1500,training_performed=False,model_selection_on_test=False,checks=['source checkpoint and scaler SHA256 match training completion','source hashes unchanged after inference','all output SHA256','all prediction metrics independently recomputed','official label alignment and cap','unique engine endpoints and exact window coverage','short-history padding metadata','condition metrics independently recomputed','all 6 methods x 5 folds x 5 seeds x 4 stages present','shared Task1 predictions identical across six methods','condition assignments identical across methods','fold manifests identical across training phases']))

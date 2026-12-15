@@ -57,29 +57,14 @@ def modules(name):
     return package,e
 
 def verify(name,out,e):
-    import numpy as np
-    from types import ModuleType
     package=ROOT/'experiments/fd004'/name
     protocol=json.loads((out/'protocol.json').read_text())
     assert e.CONFIG==protocol['config']
     assert protocol['package_sha256']==e.validate_package()
     assert protocol['folds_sha256']==digest(package/'config/folds.json')
-    # Recompute instead of requiring a historical Python patch version.
-    # Keep source/group/hash checks exact; permit tiny cross-CPU float32 error.
-    maximum=[0.]
-    def compare(a,b):
-        maximum[0]=max(maximum[0],float(np.max(np.abs(np.asarray(a)-np.asarray(b)))))
-        np.testing.assert_allclose(a,b,rtol=0,atol=.001)
-    source=(package/'scripts/verify.py').read_text()
-    assert 'np.testing.assert_allclose(df.prediction,pred,rtol=0,atol=2e-5)' in source
-    adapted=source.replace('<1e-5','<1e-4').replace('np.testing.assert_allclose(df.prediction,pred,rtol=0,atol=2e-5)','compare_predictions(df.prediction,pred)')
-    namespace={'__file__':str(package/'scripts/verify.py'),'__name__':'repository_readonly_verifier'}
-    exec(compile(adapted,'<repository verifier>','exec'),namespace)
-    audit=out/'repository_audit'
-    namespace.update(setup=lambda _out,_device:e.load_data(),save=lambda p,obj:e.save(audit/Path(p).name,obj),compare_predictions=compare)
-    namespace['verify'](out,e.configure('cpu'))
-    e.save(audit/'numerical_reproduction.json',dict(max_prediction_absolute_difference=maximum[0],prediction_tolerance=.001,metric_tolerance=.0001,
-        original_results_preserved=True,environment=e.environment(e.configure('cpu'))))
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from cnn_attention.verification import verify_run
+    verify_run(out, e)
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('action',choices=['check','verify','preflight','run']);p.add_argument('--experiment',choices=NAMES,required=True);p.add_argument('--out',type=Path)

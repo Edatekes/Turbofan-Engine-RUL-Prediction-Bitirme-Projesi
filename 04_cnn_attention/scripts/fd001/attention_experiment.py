@@ -20,7 +20,7 @@ def source_check(name):
     manifest=json.loads((package/'package_manifest.json').read_text())
     checked=[]
     for relative,want in manifest['files'].items():
-        if relative.startswith(('src/','config/')) or relative in ['scripts/verify.py','scripts/preflight.py','scripts/report.py']:
+        if relative.startswith(('src/','config/')) or relative in ['scripts/pipeline.py','scripts/verify.py','scripts/preflight.py','scripts/report.py']:
             assert digest(package/relative)==want,f'Archived source mismatch: {relative}'
             checked.append(relative)
     assert {'src/model.py','src/experiment.py','src/common.py','config/fd001_folds.json'}<=set(checked)
@@ -30,7 +30,7 @@ def check_import(name):
     package,manifest,checked=source_check(name);out=ROOT/'results/fd001'/name
     protocol=json.loads((out/'protocol.json').read_text())
     assert protocol['source_sha256']=='963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8'
-    assert protocol['package_sha256']==digest(package/'package_manifest.json')
+    assert protocol['package_sha256'] in {digest(package/'package_manifest.json'),manifest['previous_package_sha256']}
     assert protocol['folds_sha256']==digest(package/'config/fd001_folds.json')
     inventory=json.loads((package/'provenance/imported_results_sha256.json').read_text())
     for relative,want in inventory.items():assert digest(out/relative)==want,f'Imported artifact changed: {relative}'
@@ -57,29 +57,14 @@ def modules(name):
     return package,e
 
 def verify(name,out,e):
-    import numpy as np
-    from types import ModuleType
     package=ROOT/'experiments/fd001'/name
     protocol=json.loads((out/'protocol.json').read_text())
     assert e.CONFIG==protocol['config']
-    assert protocol['package_sha256']==e.validate_package()
+    assert protocol['package_sha256'] in {e.validate_package(),json.loads((package/'package_manifest.json').read_bytes())['previous_package_sha256']}
     assert protocol['folds_sha256']==digest(package/'config/fd001_folds.json')
-    # Recompute instead of requiring a historical Python patch version.
-    # Keep source/group/hash checks exact; permit tiny cross-CPU float32 error.
-    maximum=[0.]
-    def compare(a,b):
-        maximum[0]=max(maximum[0],float(np.max(np.abs(np.asarray(a)-np.asarray(b)))))
-        np.testing.assert_allclose(a,b,rtol=0,atol=.001)
-    source=(package/'scripts/verify.py').read_text()
-    assert 'np.testing.assert_allclose(df.prediction,pred,rtol=0,atol=2e-5)' in source
-    adapted=source.replace('<1e-5','<1e-4').replace('np.testing.assert_allclose(df.prediction,pred,rtol=0,atol=2e-5)','compare_predictions(df.prediction,pred)')
-    namespace={'__file__':str(package/'scripts/verify.py'),'__name__':'repository_readonly_verifier'}
-    exec(compile(adapted,'<repository verifier>','exec'),namespace)
-    audit=out/'repository_audit'
-    namespace.update(setup=lambda _out,_device:e.load_data(),save=lambda p,obj:e.save(audit/Path(p).name,obj),compare_predictions=compare)
-    namespace['verify'](out,e.configure('cpu'))
-    e.save(audit/'numerical_reproduction.json',dict(max_prediction_absolute_difference=maximum[0],prediction_tolerance=.001,metric_tolerance=.0001,
-        original_results_preserved=True,environment=e.environment(e.configure('cpu'))))
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from cnn_attention.verification import verify_run
+    verify_run(out, e)
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('action',choices=['check','verify','preflight','run']);p.add_argument('--experiment',choices=NAMES,required=True);p.add_argument('--out',type=Path)

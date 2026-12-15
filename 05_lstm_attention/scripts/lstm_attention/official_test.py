@@ -36,7 +36,7 @@ def main():
     e.validate_package()
     protocol=json.loads((out/'protocol.json').read_text())
     assert protocol['config']==e.CONFIG==json.loads((package/'config/experiment.json').read_text())
-    assert protocol['package_sha256'] in {digest(package/'provenance/original_package_manifest.json'), digest(package/'package_manifest.json')}
+    assert protocol['package_sha256'] in {json.loads((package/'package_manifest.json').read_bytes())['previous_package_sha256'], digest(package/'provenance/original_package_manifest.json'), digest(package/'package_manifest.json')}
     assert protocol['source_sha256']==digest(e.data_path())
     assert protocol['folds_sha256']==digest(next((package/'config').glob('*folds.json')))
     expected=[2,3,4,7,8,9,11,12,13,14,15,17,20,21] if a.dataset=='fd001' else [2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,20,21]

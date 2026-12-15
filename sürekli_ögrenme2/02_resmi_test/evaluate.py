@@ -9,7 +9,7 @@ BASE=HERE.parent/'01_temel_yontemler'
 REPO=HERE.parents[1]
 sys.path.insert(0,str(HERE.parent))
 from dosya_kilidi import process_lock
-from girdiler import RAW
+from girdiler import portable_hashes, RAW
 sys.path.insert(0,str(BASE/'src'))
 from model import Model
 import engine as e
@@ -65,10 +65,11 @@ def run(method):
    complete=read(chain/'complete.json');assert complete['passed'] and complete['inner']==0
    paths=[f'task_{t}/scaler.json' for t in (2,3,4)]+['scaler.json','target_scaler.json']+[f'task_{t}/state.pt' for t in range(1,5)]
    hashes={p:sha(chain/p) for p in paths}
-   assert all(hashes[p]==complete['files'][p] for p in paths)
+   recorded=portable_hashes(complete['files'])
+   if not all(hashes[p]==recorded[p] for p in paths):raise ValueError('Checkpoint veya ölçekleyici özeti değişti')
    if (out/'complete.json').exists():
     done=read(out/'complete.json')
-    assert done['source_hashes']==hashes and all(sha(out/p)==h for p,h in done['output_hashes'].items())
+    assert portable_hashes(done['source_hashes'])==hashes and all(sha(out/p)==h for p,h in portable_hashes(done['output_hashes']).items())
     print('SKIP',method,fold,seed,flush=True);continue
    out.mkdir(parents=True,exist_ok=True)
    ts=read(chain/'target_scaler.json');datasets={}
@@ -96,7 +97,7 @@ def run(method):
    pd.DataFrame(metrics).to_csv(out/'metrics.csv',index=False)
    pd.DataFrame(cm).to_csv(out/'condition_metrics.csv',index=False)
    assert hashes=={p:sha(chain/p) for p in paths}
-   save(out/'complete.json',dict(passed=True,source_chain=str(chain.relative_to(REPO)),source_hashes=hashes,output_hashes={str(p.relative_to(out)):sha(p) for p in out.rglob('*') if p.is_file() and p.name!='complete.json'}))
+   save(out/'complete.json',dict(passed=True,source_chain=chain.relative_to(REPO).as_posix(),source_hashes=hashes,output_hashes={p.relative_to(out).as_posix():sha(p) for p in out.rglob('*') if p.is_file() and p.name!='complete.json'}))
 if __name__=='__main__':
  parser=argparse.ArgumentParser();parser.add_argument('--method',choices=METHODS,required=True);args=parser.parse_args()
  lockdir=HERE/'locks';lockdir.mkdir(exist_ok=True)

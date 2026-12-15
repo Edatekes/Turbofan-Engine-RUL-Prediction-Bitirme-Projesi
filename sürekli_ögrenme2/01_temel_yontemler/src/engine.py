@@ -11,7 +11,7 @@ from model import Model,optimizer
 ROOT=Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0,str(ROOT.parent))
-from girdiler import RAW, task1_dir
+from girdiler import portable_hashes, RAW, task1_dir
 CFG=json.loads((ROOT/'config/protocol.json').read_text());ARCH='cnn_self_attention_last'
 SENSORS=CFG['sensors'];DEVICE='cpu'
 torch.set_num_threads(2);torch.use_deterministic_algorithms(True)
@@ -211,7 +211,7 @@ def chain(method,fold,seed,inner):
  out=ROOT/'results'/method/f'fold_{fold}'/f'seed_{seed}'/f'inner_{inner}';out.mkdir(parents=True,exist_ok=True)
  if (out/'complete.json').exists():
   done=json.loads((out/'complete.json').read_text())
-  for name,h in done['files'].items():assert sha(out/name)==h
+  for name,h in portable_hashes(done['files']).items():assert sha(out/name)==h
   print('SKIP',out,flush=True);return
  lock=out/'.lock';lock.mkdir();save(lock/'owner.json',dict(pid=os.getpid(),started=time.time()))
  try:
@@ -250,7 +250,7 @@ def chain(method,fold,seed,inner):
     pred=predict(m,v['x'],ts);records.append(dict(stage=stage,task=t,**scores(v['y'],pred,v['u'])))
     df=pd.DataFrame(dict(stage=stage,task=t,unit=v['u'],end=v['end'],target=v['y'],prediction=pred));prediction_rows.append(df)
   pd.DataFrame(records).to_csv(out/'evaluation.csv',index=False);pd.concat(prediction_rows).to_csv(out/'predictions.csv',index=False)
-  files={str(p.relative_to(out)):sha(p) for p in out.rglob('*') if p.is_file() and p.name!='complete.json' and '.lock' not in p.parts}
+  files={p.relative_to(out).as_posix():sha(p) for p in out.rglob('*') if p.is_file() and p.name!='complete.json' and '.lock' not in p.parts}
   save(out/'complete.json',dict(passed=True,method=method,fold=fold,seed=seed,inner=inner,files=files))
  finally:
   (lock/'owner.json').unlink(missing_ok=True);lock.rmdir()

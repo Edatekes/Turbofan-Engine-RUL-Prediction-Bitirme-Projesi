@@ -11,3 +11,5 @@
 *.joblib binary
 09_surekli_ogrenme/** -text
 10_cnn_lstm_hibrit/** -text
+sürekli_ögrenme2/** -text
+rul_runtime.py -text

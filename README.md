@@ -8,16 +8,26 @@ Tabloları, grafikleri ve sonuç defterlerini incelemek için eğitim gerekmez. 
 
 ## Kurulum ve veriyi hazırlama
 
-Komutları depo kökünden çalıştırın. CPU ortamı için 64 bit Python 3.12 kullanın. Linux'ta aşağıdaki kurulumla başlayın.
+Komutları depo kökünden çalıştırın. CPU ortamı için 64 bit Python 3.12 kullanın. Windows 10/11 üzerinde WSL gerekmez. Uzun çıktı yolları için depoyu kısa bir dizine açın (örneğin `C:\RUL`).
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python 01_veri_yukleme/download_data.py
+**Windows PowerShell** ile kurulum ve kontrol
+
+```powershell
+$env:PYTHONUTF8 = "1"
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe 01_veri_yukleme/download_data.py
+.\.venv\Scripts\python.exe -m pytest -q -rs
 ```
 
-**Windows 10/11** üzerinde Git for Windows ile gelen Git Bash'i açın. Windows Python kullanılır. WSL gerekmez. Aşağıdaki bloğu Linux kurulumunun yerine çalıştırın. Yeni bir terminal açtığınızda UTF-8 ayarını ve ortam etkinleştirme komutunu tekrarlayın.
+Devamındaki Bash komutları ve döngüleri için Windows'ta Git for Windows ile gelen Git Bash'i açın. PowerShell'de kurulum yaptıysanız her yeni Git Bash oturumunda mevcut ortamı etkinleştirin.
+
+```bash
+export PYTHONUTF8=1
+source .venv/Scripts/activate
+```
+
+**Doğrudan Git Bash ile kurulum** için aşağıdaki bloğu kullanın. Linux'ta `py -3.12` yerine `python3.12`, etkinleştirme için `source .venv/bin/activate` kullanın.
 
 ```bash
 export PYTHONUTF8=1
