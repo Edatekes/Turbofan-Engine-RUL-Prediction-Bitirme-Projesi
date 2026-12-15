@@ -1,5 +1,7 @@
 # 2. Veriyi tanıma, EDA ve ön işleme
 
+**FD002 ayrıntılı notebook’unu çalıştırmadan önce** [ham veriyi indirin](../README.md#kurulum-ve-veriyi-hazırlama). Ardından `02_eda_ve_on_isleme` klasöründe sırasıyla `python scripts/fd002/eda.py` ve `python scripts/fd002/prepare.py` komutlarını çalıştırın. İkinci komut tamamlanınca [notebook’u](notebooks/fd002/01_eda_and_preprocessing.ipynb) baştan çalıştırabilirsiniz. Kayıtlı grafik ve tabloları incelemek için bu adımlar gerekmez.
+
 ## İnceleme sırası
 
 1. **Veri kalitesi ve ömürler.** Dört eğitim kümesi aynı kodla incelenir. Satır ve motor sayıları, eksik değerler, çevrim sürekliliği, motor ömürleri, sabit sensörler ve sensör yörüngeleri çıkarılır. [Ortak EDA kodu](src/cmapss_eda.py)

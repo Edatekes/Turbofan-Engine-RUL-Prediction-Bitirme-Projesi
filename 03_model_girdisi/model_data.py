@@ -40,6 +40,25 @@ def make_windows(frame, features):
                 unit_number=np.concatenate(engines), end_cycle=np.concatenate(endpoints))
 
 
+def read_preprocessing(path, subset):
+    try:
+        return json.loads(path.read_text())
+    except FileNotFoundError as error:
+        if subset == "FD001":
+            raise FileNotFoundError(
+                f"FD001 motor bölmelerini içeren {path} dosyasını depodan geri yükleyin."
+            ) from error
+        if subset == "FD002":
+            script = "scripts/fd002/prepare.py"
+        else:
+            script = f"scripts/fd003_fd004/prepare.py --subset {subset}"
+        raise FileNotFoundError(
+            f"{subset} için {path.name} bulunamadı. Ham veriyi indirdikten sonra "
+            f"depo kökünde şu komutu çalıştırın.\npython 02_eda_ve_on_isleme/{script}\n"
+            f"Eksik dosya: {path}"
+        ) from error
+
+
 def load_fold(subset, outer, inner=None):
     """Use an inner split for selection, or the outer refit split for assessment."""
     if subset not in PROFILES or outer not in range(1, 6) or (inner is not None and inner not in range(1, 4)):
@@ -49,7 +68,7 @@ def load_fold(subset, outer, inner=None):
     results = ANALYSIS / "results"
     prep = results / subset.lower() / "preprocessing"
     path = results / "fd001_folds.json" if subset == "FD001" else prep / "folds.json"
-    folds = json.loads(path.read_text())["folds"]
+    folds = read_preprocessing(path, subset)["folds"]
     outer_split = folds[outer - 1]
     split = outer_split if inner is None else outer_split["inner_folds"][inner - 1]
     raw = load_data(subset=subset, split="train", auto_download=False)
@@ -66,7 +85,7 @@ def load_fold(subset, outer, inner=None):
             frame[features] = scaler.transform(frame[features].to_numpy(np.float32))
     else:
         stage = "outer_refit" if inner is None else f"inner_{inner}"
-        state = json.loads((prep / method / f"outer_{outer}" / stage / "preprocessor.json").read_text())
+        state = read_preprocessing(prep / method / f"outer_{outer}" / stage / "preprocessor.json", subset)
         digest = hashlib.sha256(train[COLUMN_NAMES].to_numpy(float).tobytes()).hexdigest()
         if set(state["fitted_engines"]) != train_ids or state["fitted_input_sha256"] != digest:
             raise ValueError("Ön işlemci bu eğitim motorlarına ait değil.")

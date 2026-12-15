@@ -37,6 +37,8 @@ Motorlar pencereleme öncesinde ayrılır. Her iç bölmede dönüşüm yalnızc
 
 FD002, FD003 ve FD004 için kayıtlı dönüşümün eğitim motorları ve ham eğitim satırlarının SHA-256 değeri kontrol edilir. Hedef dönüşümü ve kayıp ağırlıkları her modelin eğitim kodunda tanımlanır.
 
+**Ön koşul** — [Ham veriyi indirdikten](../README.md#kurulum-ve-veriyi-hazırlama) sonra kullanacağınız kümenin ön işlemesini tamamlayın. Aşağıdaki FD002 örneği için depo kökünde `python 02_eda_ve_on_isleme/scripts/fd002/prepare.py` komutunu çalıştırın. `dogrula.py` dört kümeyi de kontrol eder. Bu komuttan önce [dört kümenin hazırlık adımlarını](../02_eda_ve_on_isleme/README.md#yeniden-üretim) tamamlayın.
+
 Depo kökünden örnek bir iç bölmenin boyutlarını görüntüleyin.
 
 ```sh
