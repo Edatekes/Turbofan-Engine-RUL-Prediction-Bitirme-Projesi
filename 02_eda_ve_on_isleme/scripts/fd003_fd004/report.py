@@ -41,7 +41,7 @@ def integrity(subset,split):
     return record,engine
 
 
-def main(subset):
+def main(subset, *, rebuild_notebook=False):
     sub=subset.lower();out=ROOT/f'results/{sub}/eda';report=ROOT/f'reports/{sub}';report.mkdir(parents=True,exist_ok=True)
     train=load_subset(subset);test=load_subset(subset,'test',labels=False)
     checks=[];engines=[]
@@ -133,11 +133,24 @@ def main(subset):
     (report/'eda.md').write_text('\n\n'.join(lines)+'\n')
     (report/'report_ready_tables.md').write_text(f'# {subset} — rapora aktarılabilir özet tablolar\n\n'+ '\n\n'.join([md(compact),md(lengths),md(conditions),md(transition_summary),md(table),md(shift)])+'\n')
     save_json(out/'integrity_verification.json',dict(passed=True,checks=checks,source_order_preserved=True,smoothing_applied=False))
+    dest = ROOT / 'notebooks' / sub / '01_eda_preprocessing.ipynb'
+    if rebuild_notebook or not dest.exists():
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        write_notebook(subset, sub, dest)
+    print(subset,compact.to_string(index=False),flush=True)
+
+
+def write_notebook(subset, sub, dest):
     # Notebook is an output viewer, no training or global EDA fits exported to CV.
     nb=nbformat.v4.new_notebook();nb.metadata.kernelspec={'display_name':'Python 3','language':'python','name':'python3'}
     nb.cells=[nbformat.v4.new_markdown_cell(f'# {subset} — EDA ve veri bütünlüğü\nAşağıdaki tablolar ve grafikler doğrulanmış rapor çıktılarıdır. Model eğitimi yapılmaz.'),nbformat.v4.new_code_cell(f"from pathlib import Path\nimport pandas as pd\nfrom IPython.display import display, Image\nROOT=Path.cwd()\nwhile not (ROOT/'src/data_loader.py').exists():\n    if ROOT==ROOT.parent: raise RuntimeError('Repository root not found')\n    ROOT=ROOT.parent\nOUT=ROOT/'results/{sub}/eda'\nfor name in ['data_integrity','lifetime_summary','condition_counts','transition_summary','sensor_summary_for_report']:\n    print(name)\n    display(pd.read_csv(OUT/f'{{name}}.csv'))"),nbformat.v4.new_code_cell("for p in sorted(OUT.glob('*.png')):\n    display(Image(filename=str(p)))")]
-    dest=ROOT/f'notebooks/{sub}/01_eda_preprocessing.ipynb';dest.parent.mkdir(parents=True,exist_ok=True);nbformat.write(nb,dest)
-    print(subset,compact.to_string(index=False),flush=True)
+    nbformat.write(nb, dest)
 
-if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--subset',required=True,choices=['FD003','FD004']);main(p.parse_args().subset)
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--subset', required=True, choices=['FD003', 'FD004'])
+    parser.add_argument('--rebuild-notebook', action='store_true',
+                        help='Mevcut notebook ve kayıtlı çıktılarını yeni bir şablonla değiştirir.')
+    args = parser.parse_args()
+    main(args.subset, rebuild_notebook=args.rebuild_notebook)

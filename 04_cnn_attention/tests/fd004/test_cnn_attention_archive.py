@@ -1,9 +1,8 @@
-import pytest
 import ast,importlib.util,json,hashlib
 from pathlib import Path
 import numpy as np
 import pandas as pd
-R=Path(__file__).resolve().parents[2];P=R/'experiments/fd004/cnn_attention_4model';O=R/'results/fd004/cnn_attention_4model'
+R=Path(__file__).resolve().parents[2];P=R/'experiments/fd004/cnn_attention_4model'
 def test_archived_training_source_matches_manifest():
     manifest=json.loads((P/'package_manifest.json').read_text())['files']
     for n,h in manifest.items():
@@ -26,12 +25,8 @@ def test_protocol_and_preprocessing_are_fd004_only():
         assert (len(fold['training_engines']),len(fold['validation_engines'])) in [(199,50),(200,49)]
         assert not set(fold['training_engines'])&set(fold['validation_engines'])
 
-def test_all_final_predictions_and_condition_metrics():
-    local = R / "runs" / P.parent.name / P.name
-    source = local if local.is_dir() else O
-    if source == O and not any((O / f).exists() for f in ("outer_predictions.csv", "training_complete.json")) and not any(O.glob("seed_[0-9]*")):
-        pytest.skip("Ayrıntılı dış tahminler yerel CNN eğitimi tamamlandığında denetlenir.")
-    v=json.loads((source/'verification.json').read_text());assert v['passed'] and v['refits']==100
+def test_all_final_predictions_and_condition_metrics(completed_cnn_archive):
+    source = completed_cnn_archive(R, P.parent.name)
     p=pd.read_csv(source/'outer_predictions.csv');scores=pd.read_csv(source/'condition_seed_scores.csv')
     assert p.groupby(['architecture','seed']).size().eq(10403).all()
     assert p.groupby(['architecture','seed']).unit_number.nunique().eq(249).all()

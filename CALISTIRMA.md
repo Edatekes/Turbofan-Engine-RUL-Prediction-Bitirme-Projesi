@@ -4,6 +4,8 @@
 
 Yeniden üretim için ayrı bir çalışma kopyası kullanın. Özellikle sürekli öğrenmede rapor komutları mevcut özetleri yerel sonuçlarla günceller. Farklı koşuların çıktılarını birleştirmeyin. Ortam ve donanım değişirse süreler, ağırlıklar ve sayısal sonuçlar değişebilir.
 
+FD003 ve FD004 için `02_eda_ve_on_isleme/scripts/fd003_fd004/report.py` mevcut notebook dosyasını korur. Dosya yoksa oluşturur. Kaydedilmiş çıktıları silip şablonu baştan oluşturmak için rapor komutuna `--rebuild-notebook` ekleyin.
+
 ## Bağımsız modeller
 
 - [CNN ve sürekli öğrenme için FD001 başlangıcı](04_cnn_attention/scripts/cnn_attention/README.md)
@@ -119,7 +121,7 @@ Pytest tüm `test_*.py` dosyalarını tarar. Hibritlerin `scripts/test_inference
 
 GRU ve SVR birim testleri küçük sentetik örnekler kullanır. Deney verisi üzerinde kısa eğitim ve kesintiden devam testlerini ayrıca çalıştırmak için `--run-fit-checks` seçeneği gerekir. Normal kontrol komutu deney eğitimi başlatmaz.
 
-Tam CNN arşivi olmadan üç ayrıntılı kontrol `SKIPPED` olarak görünür. FD001 kontrolü iki eğitim paketindeki 700 ağırlık kaydını gerektirir. FD002 ve FD004 dış tahminleri ve koşul skorları ilgili yerel eğitim tamamlandığında denetlenir. Sürekli öğrenmede başlangıç ağırlığı gerektiren testler de yerel FD001 CNN koşusu oluşana kadar bekler. Eksik veya bozuk bir kaydın doğrulaması başarısız olur.
+Tam CNN arşivi olmadan üç ayrıntılı kontrol `SKIPPED` olarak görünür. FD001 kontrolü iki eğitim paketindeki 700 ağırlık kaydını gerektirir. FD002 ve FD004 dış tahminleri ve koşul skorları ilgili yerel eğitim tamamlandığında denetlenir. Yalnızca ön kontrol yapılmışsa veya eğitim henüz bitmemişse bu iki denetim atlanır. Tamamlanma kaydı varken eksik sonuçlar ya da nihai çıktı varken eksik tamamlanma kaydı hata verir. Sürekli öğrenmede başlangıç ağırlığı gerektiren testler de yerel FD001 CNN koşusu oluşana kadar bekler. Eksik veya bozuk bir kaydın doğrulaması başarısız olur.
 
 CNN doğrulaması kayıtlı ağırlıkları yükler, eğitim motorlarıyla ölçekleyicileri yeniden hesaplar ve dış tahminleri karşılaştırır. Farklı işlemcilerde kayan nokta hesapları için mutlak tolerans tahminlerde 0,001 çevrim, metriklerde 0,0001 çevrimdir. Ayrıntılar `repository_audit/` dizinine yazılır.
 
