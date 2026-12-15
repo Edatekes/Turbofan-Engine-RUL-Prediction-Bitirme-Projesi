@@ -34,7 +34,9 @@ def read(path):
 
 
 def save(path, value):
-    path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+    )
 
 
 def sha(path):
@@ -63,7 +65,9 @@ def verify():
         seeds = [None] if family in CLASSIC else SEEDS
         grid = set(itertools.product(range(1, 6), seeds))
         check(
-            len(rows) == len(grid) and {(r["fold"], r.get("seed")) for r in rows} == grid, str(file)
+            len(rows) == len(grid)
+            and {(r["fold"], r.get("seed")) for r in rows} == grid,
+            str(file),
         )
         folds = read(ROOT / FAMILIES[family] / "config" / f"{ds}.json")["folds"]
         population = set(range(1, {"fd001": 100, "fd002": 260, "fd004": 249}[ds] + 1))
@@ -71,7 +75,11 @@ def verify():
         for i, fold in enumerate(folds, 1):
             a, b = (set(fold[k]) for k in ("training_engines", "validation_engines"))
             check(
-                fold["fold"] == i and not a & b and a | b == population and not held & b, str(file)
+                fold["fold"] == i
+                and not a & b
+                and a | b == population
+                and not held & b,
+                str(file),
             )
             held.update(b)
         check(held == population and len(folds) == 5, str(file))
@@ -100,7 +108,11 @@ def report(base, recs, classic):
         else ["engine_rmse", "engine_mae", "window_rmse", "window_mae"]
     )
     scores.to_csv(base / "scores.csv", index=False)
-    grouped = scores if classic else scores.groupby(["scope", "seed"])[keys].mean().reset_index()
+    grouped = (
+        scores
+        if classic
+        else scores.groupby(["scope", "seed"])[keys].mean().reset_index()
+    )
     if not classic:
         grouped.to_csv(base / "seed_scores.csv", index=False)
     stats = ["mean", "std"] if grouped.groupby("scope").size().min() > 1 else ["mean"]
@@ -114,9 +126,13 @@ def main():
     if not __debug__:
         raise SystemExit("Python -O desteklenmiyor.")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["list", "verify", "train", "test", "all", "smoke"])
+    parser.add_argument(
+        "action", choices=["list", "verify", "train", "test", "all", "smoke"]
+    )
     parser.add_argument("family", choices=FAMILIES, nargs="?")
-    parser.add_argument("dataset", type=str.lower, choices=["fd001", "fd002", "fd004"], nargs="?")
+    parser.add_argument(
+        "dataset", type=str.lower, choices=["fd001", "fd002", "fd004"], nargs="?"
+    )
     parser.add_argument("architecture", nargs="?")
     parser.add_argument("--fold", type=int, choices=range(1, 6))
     parser.add_argument("--seed", type=int, choices=SEEDS)
@@ -154,11 +170,16 @@ def main():
     rows = [
         r
         for r in read(path)
-        if (not args.fold or args.fold == r["fold"]) and (not args.seed or args.seed == r["seed"])
+        if (not args.fold or args.fold == r["fold"])
+        and (not args.seed or args.seed == r["seed"])
     ]
     family = ROOT / FAMILIES[key]
     config = read(family / "config" / f"{ds}.json")
-    sys.path[:0] = [str(family / "scripts"), str(family / "src" / ds), str(family / "src")]
+    sys.path[:0] = [
+        str(family / "scripts"),
+        str(family / "src" / ds),
+        str(family / "src"),
+    ]
     from data_loader import DEFAULT_DATA_DIR, FILE_SHA256
 
     for kind in ["train"] if args.action == "train" else ["train", "test", "RUL"]:
@@ -167,23 +188,52 @@ def main():
             parser.error("Önce python download_data.py çalıştırın.")
         check(sha(file) == FILE_SHA256[file.name], str(file))
     engine = importlib.import_module("refit")
-    if (ROOT / "runs").is_symlink():
-        raise ValueError("runs klasörü sembolik bağ olamaz.")
+    from run_safety import experiment_lock, local_path
+
     base = ROOT / "runs" / ("smoke" if smoke else "full") / key / ds / arch
+    local_path(ROOT / "runs", base)
+    try:
+        with experiment_lock(base):
+            execute(args, base, engine, key, ds, arch, rows, config, smoke, classic)
+    except (OSError, RuntimeError, ValueError) as exc:
+        raise SystemExit(str(exc)) from exc
+    print("Tamamlandı:", base)
+
+
+def execute(args, base, engine, key, ds, arch, rows, config, smoke, classic):
+    from checkpoints import validate
+    from run_safety import local_path, staged_results
+
     run_id = sha(ROOT / "manifest.json")
-    output = []
-    cache = {}
+    jobs = []
+    missing = []
     for row in rows:
         fold = config["folds"][row["fold"] - 1]
-        folder = base / f"fold_{row['fold']}" / (f"seed_{row['seed']}" if not classic else "model")
-        check(folder.resolve().is_relative_to(ROOT / "runs"), "Geçersiz çıktı yolu")
-        identity = dict(
-            family=key, dataset=ds, architecture=arch, selection=row, smoke=smoke, package=run_id
+        folder = (
+            base
+            / f"fold_{row['fold']}"
+            / (f"seed_{row['seed']}" if not classic else "model")
         )
-        print(key, ds, arch, folder.relative_to(base), flush=True)
+        local_path(base, folder)
+        identity = dict(
+            family=key,
+            dataset=ds,
+            architecture=arch,
+            selection=row,
+            smoke=smoke,
+            package=run_id,
+        )
+        jobs.append((row, fold, folder, identity))
         if not folder.exists():
-            if args.action == "test":
-                parser.error(f"Eğitim eksik: {folder}")
+            missing.append(folder)
+    if args.action == "test" and missing:
+        raise SystemExit("Eğitim eksik:\n" + "\n".join(map(str, missing)))
+
+    # Complete and validate all selected fits before touching any test output.
+    cache = {}
+    for row, fold, folder, identity in jobs:
+        print(key, ds, arch, folder.relative_to(base), flush=True)
+        if folder in missing:
             folder.parent.mkdir(parents=True, exist_ok=True)
             with tempfile.TemporaryDirectory(dir=folder.parent) as tmp:
                 work = Path(tmp) / "model"
@@ -191,31 +241,39 @@ def main():
                 engine.train(key, ds, arch, row, fold, config, work, smoke, cache)
                 files = {f.name: sha(f) for f in work.iterdir() if f.is_file()}
                 save(work / "complete.json", dict(identity=identity, files=files))
+                validate(work, identity, config, fold["training_engines"])
                 work.rename(folder)
-        done = read(folder / "complete.json")
-        expected = "model.joblib" if classic else "weights.pt"
-        check(
-            expected in done["files"]
-            and done["identity"] == identity
-            and all(sha(folder / n) == h for n, h in done["files"].items()),
-            f"Kayıt uyuşmuyor: {folder}",
-        )
-        if args.action == "train":
-            continue
-        df, scores = engine.evaluate(key, ds, arch, row, config, folder)
-        result = folder / "official_test"
-        result.mkdir(exist_ok=True)
-        df.to_csv(result / "predictions.csv.gz", index=False)
-        save(result / "metrics.json", scores)
-        for item in scores:
-            output.append(dict(fold=row["fold"], seed=row.get("seed"), **item))
-    if output:
-        target = base / "official_test"
+        else:
+            validate(folder, identity, config, fold["training_engines"])
+    if args.action == "train":
+        return
+
+    cache.clear()
+    output = []
+    with staged_results(base) as stage:
+        for row, fold, folder, identity in jobs:
+            df, scores = engine.evaluate(key, ds, arch, row, config, folder)
+            check(
+                len(scores) == 2
+                and {item["scope"] for item in scores} == {"official_last", "stride5"},
+                f"Eksik test kapsamı: {folder}",
+            )
+            result = stage / folder.relative_to(base) / "official_test"
+            result.mkdir(parents=True)
+            df.to_csv(result / "predictions.csv.gz", index=False)
+            save(result / "metrics.json", scores)
+            output.extend(
+                dict(fold=row["fold"], seed=row.get("seed"), **item) for item in scores
+            )
+        target = stage / "official_test"
         if args.fold or args.seed:
-            target = base / "partial" / f"fold_{args.fold or 'all'}_seed_{args.seed or 'all'}"
-        target.mkdir(parents=True, exist_ok=True)
+            target = (
+                stage
+                / "partial"
+                / f"fold_{args.fold or 'all'}_seed_{args.seed or 'all'}"
+            )
+        target.mkdir(parents=True)
         report(target, output, classic)
-    print("Tamamlandı:", base)
 
 
 if __name__ == "__main__":

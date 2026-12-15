@@ -65,8 +65,23 @@ python run.py all svr fd001 --fold 1
 
 - Filtre yoksa beş dış katın tamamı, sinir ağlarında her kat için beş seed (101, 211, 307, 1001, 2030) çalışır. `--fold` 1 ile 5 arasındadır. SVR ve Gradient Boosting için `--seed` kullanılmaz.
 - `smoke` varsayılan olarak birinci katı ve varsa 101 seed'ini kullanır. Ağlar bir epoch eğitilir. Klasik modellerde her 40 eğitim penceresinden biri kullanılır. Bu mod çalışabilirlik kontrolüdür. Skorlarını deney sonuçları olarak raporlamayın.
-- Tekrar çalıştırıldığında kimliği ve dosya özetleri doğrulanan tamamlanmış modeller yeniden kullanılır. Kesilen model baştan eğitilir. Aynı çıktı konumuna eşzamanlı iki işlem başlatmayın. Eğitimleri yeniden sıfırdan yapmak için boş bir çalışma kopyası kullanın.
-- Eğitim ve testleri aynı paket sürümünde çalıştırın. Yalnızca kendi ürettiğiniz güvenilir model dosyalarını yükleyin.
+- Tekrar çalıştırıldığında kimliği ve dosya özetleri doğrulanan tamamlanmış modeller yeniden kullanılır. Kesilen model baştan eğitilir. Eğitimleri yeniden sıfırdan yapmak için boş bir çalışma kopyası kullanın.
+- Yalnızca güvenilir yerel model dosyalarını yükleyin. Bu sürüm, önceki sürümde aynı eğitim kodu ve parametrelerle tamamlanmış kayıtları da tanır. Bilinmeyen paket kimlikleri reddedilir.
+
+## Çalışma kilidi ve sonuçların korunması
+
+Aynı aile, veri kümesi, mimari ve çalışma modu için aynı anda tek komut çalışır. Farklı fold veya seed seçmek bu kilidi ayırmaz. Farklı mimariler ve `smoke` ile `full` birbirinden bağımsızdır. Windows ve Linux süreç kapandığında kilidi bırakır. Diskte kalan `.writer.lock` dosyasını silmeyin.
+
+`test` önce seçilen tüm kayıtları kontrol eder. Eksik veya bozuk kayıt varsa yeni test sonucu yazmaz. Tek bir kaydı sınamak için `--fold` ve gerekiyorsa `--seed` belirtin. `all` eksik modelleri tamamlar ve her modeli doğrular. Resmî testler tüm seçili modeller hazır olduğunda başlar. Bozuk bir eğitim kaydının üzerine otomatik olarak yazılmaz.
+
+Tahminler, metrikler ve özetler önce geçici dizinde oluşturulur. Yazma hatasında önceki dosyalar geri yüklenir. Dosyalar değiştirilirken işlem zorla kapatılırsa aynı deneyin bir sonraki komutu yarım kalan değişiklikleri geri alır. Bu durumda `.publication.json` ve `.stage-*` dizinlerini koruyun. Excel gibi bir uygulama dosyayı açık tutuyorsa kapatın ve aynı komutu tekrarlayın. Özetleri komut başarıyla tamamlandıktan sonra okuyun.
+
+Veri veya eğitim gerektirmeyen kontrolleri bu klasörde çalıştırabilirsiniz.
+
+```bash
+python run.py verify
+python -m unittest -v test_preflight test_run_safety
+```
 
 ## Çıktılar ve değerlendirme
 
