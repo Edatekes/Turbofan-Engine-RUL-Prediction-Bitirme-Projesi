@@ -35,7 +35,7 @@ python run.py smoke cnn fd001 cnn_self_attention_last
 
 `verify` çevrimdışı çalışır. Dosya bütünlüğü, motor bölmeleri, 905 seçim kaydı ve varsa epoch medyanlarını kontrol eder. `list` her deneyin komut argümanlarını ve kayıt sayısını gösterir. Son sütundaki sayıyı komuta eklemeyin.
 
-İndirme sırası NASA, Zenodo ve GitHub üzerindeki arşiv kopyasıdır. Betik arşivin ve 12 ham dosyanın SHA-256 değerlerini doğrular. İnternet yoksa [doğru arşivi](DATA_LICENSE.md) açmadan `data/raw/CMAPSSData.zip` konumuna koyup aynı komutu çalıştırın. Her model gerekli ön işlemeyi kendisi yapar. Eğitimde yalnızca ilgili eğitim motorlarının verisiyle ölçekleme öğrenilir.
+Betik önce NASA’yı, gerekirse Zenodo’yu dener. Betik arşivin ve 12 ham dosyanın SHA-256 değerlerini doğrular. İki kaynağa da erişilemiyorsa [doğru arşivi](DATA_LICENSE.md) açmadan `data/raw/CMAPSSData.zip` konumuna koyup aynı komutu çalıştırın. Her model gerekli ön işlemeyi kendisi yapar. Eğitimde yalnızca ilgili eğitim motorlarının verisiyle ölçekleme öğrenilir.
 
 ## Model seçimi
 

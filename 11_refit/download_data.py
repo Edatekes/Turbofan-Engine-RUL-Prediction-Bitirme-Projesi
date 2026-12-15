@@ -11,7 +11,6 @@ NASA = "https://data.nasa.gov/docs/legacy/CMAPSSData.zip"
 
 DATA = loader.DEFAULT_DATA_DIR
 ARCHIVE = DATA.parent / "CMAPSSData.zip"
-MIRROR = "https://raw.githubusercontent.com/HugoReijm/PredictiveMaintenance/HEAD/data/raw/C-MAPSS/CMAPSSData.zip"
 
 
 def check(path, expected):
@@ -26,7 +25,7 @@ def fetch():
         return
     with tempfile.TemporaryDirectory(dir=DATA.parent) as temp:
         partial = Path(temp) / "CMAPSSData.zip"
-        for url in (NASA, loader.DATA_URL, MIRROR):
+        for url in (NASA, loader.DATA_URL):
             print(f"İndiriliyor: {url}", flush=True)
             try:
                 request = urllib.request.Request(

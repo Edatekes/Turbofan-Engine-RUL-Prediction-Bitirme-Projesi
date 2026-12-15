@@ -106,7 +106,7 @@
     "06_cnn_lstm_hibrit/src/fd002/sirali.py": "36d1ac0b80ed6bf7120254426e38fd1279ad533e9c759cf16373068578bd679a",
     "06_cnn_lstm_hibrit/src/fit.py": "f1ceaec67f9e02686dc951afd8a0ba922ad8c176d9a366a79915bbdf054f653e",
     "check_refit.py": "69f0979567b1f23185607f4fb4a57c5a173a67ad39329dd76dad61dc75580056",
-    "download_data.py": "dbe95d6ef43555e5c45de7476d3e1aa10cac229a5d44f55685088e8c551b6fd8",
+    "download_data.py": "a6f3f60208c731766e8f38f94c83013e5ff5b930d9ac4eddd9ad10b0ab93ac20",
     "reference_scores.json": "1a76080e7f07a34135f2fd31db768463e275857c3a341af5e822cbc1e32b1aae",
     "requirements.txt": "cb6ed406ce3b90d2fb00a8affd8de29f3b9943b0d341e6c98de7bd5349df7722",
     "run.py": "a1d4f044cf2dd7caa9763b184a8dd48b6d1f15bd34e796e23e6f0efadda643bc",

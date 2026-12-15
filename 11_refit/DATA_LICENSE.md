@@ -12,5 +12,3 @@ Simülasyonun akademik kaynağı A. Saxena, K. Goebel, D. Simon ve N. Eklund (20
 - Veri kaydındaki lisans yazılım için ayrıca bir lisans vermez. Bu belge proje koduna lisans atamaz.
 
 Doğrulanan `CMAPSSData.zip` SHA-256 değeri `74bef434a34db25c7bf72e668ea4cd52afe5f2cf8e44367c55a82bfd91a5a34f`. [Dosya bazında özetler](shared/cmapss_checksums.json).
-
-İlk iki kaynağa erişilemediğinde [üçüncü arşiv kopyası](https://github.com/HugoReijm/PredictiveMaintenance/tree/HEAD/data/raw/C-MAPSS) denenir. İndirilen arşiv yalnızca yukarıdaki SHA-256 değeriyle eşleşirse kullanılır.
