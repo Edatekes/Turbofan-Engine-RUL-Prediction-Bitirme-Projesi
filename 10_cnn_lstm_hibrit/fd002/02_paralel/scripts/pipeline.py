@@ -18,7 +18,11 @@ class Tee:
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('action',choices=['preflight','run','verify','report','status','unlock','export','final-test'])
-    p.add_argument('--out',required=True);p.add_argument('--confirm-old-runtime-stopped',action='store_true');args=p.parse_args()
+    p.add_argument('--out',required=True);p.add_argument('--confirm-old-runtime-stopped',action='store_true')
+    p.add_argument('--rebuild-notebook', action='store_true')
+    args=p.parse_args()
+    if args.rebuild_notebook and args.action != 'report':
+        p.error('--rebuild-notebook yalnız report ile kullanılabilir.')
     out=Path(args.out).resolve();out.mkdir(parents=True,exist_ok=True)
     if args.action=='status':
         for f in ['progress.json','.run_lock/owner.json','training_complete.json','verification.json']:
@@ -54,7 +58,7 @@ def main():
                 save(out/'progress.json',dict(stage='complete',updated_unix=time.time()))
             elif args.action=='final-test':test_inference(out,device,lock)
             elif args.action=='verify':verify(out,device)
-            elif args.action=='report':report(out)
+            elif args.action=='report':report(out, rebuild_notebook=args.rebuild_notebook)
         except BaseException:
             traceback.print_exc();raise
         finally:sys.stdout,sys.stderr=stdout,stderr

@@ -6,7 +6,11 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-def report(out):
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
+from notebook_io import publish_notebook
+
+
+def report(out, *, rebuild_notebook=False):
     out=Path(out);assert json.loads((out/'verification.json').read_text())['passed']
     selected=json.loads((out/'selected_models.json').read_text())
     frames=[];epoch_rows=[];diagnostics=[];refitrows=[]
@@ -75,5 +79,5 @@ def report(out):
     cells=[dict(cell_type='markdown',metadata={},source=['# FD001 sirali sonuçları\n','Bu notebook sonuç klasöründe açılır; eğitim başlatmaz.']),
            dict(cell_type='code',metadata={},execution_count=None,outputs=[],source=["from pathlib import Path\nimport pandas as pd\nfrom IPython.display import display, Image\np=Path.cwd()\nif not (p/'summary.json').exists(): p=p.parent\ndisplay(pd.read_csv(p/'overfitting_summary.csv'))\ndisplay(pd.read_csv(p/'seed_scores.csv'))\n"]),
            dict(cell_type='code',metadata={},execution_count=None,outputs=[],source=["for f in sorted(p.glob('learning_curves_*.png')):\n    display(Image(filename=str(f)))\n"])]
-    save(out/'RESULTS.ipynb',dict(cells=cells,metadata={'kernelspec':{'name':'python3','display_name':'Python 3','language':'python'}},nbformat=4,nbformat_minor=4))
+    publish_notebook(out/'RESULTS.ipynb',dict(cells=cells,metadata={'kernelspec':{'name':'python3','display_name':'Python 3','language':'python'}},nbformat=4,nbformat_minor=4), rebuild=rebuild_notebook)
     print(table.to_string(index=False),flush=True)

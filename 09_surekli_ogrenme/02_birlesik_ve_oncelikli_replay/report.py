@@ -2,11 +2,15 @@ import os
 os.environ['MPLBACKEND']='Agg'
 os.environ.setdefault('MPLCONFIGDIR','/tmp/cl-remaining-mpl')
 from pathlib import Path
-import json,sys
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from notebook_io import publish_notebook, rebuild_requested
+
+import json
 import numpy as np,pandas as pd,matplotlib.pyplot as plt
 R=Path(__file__).resolve().parent;sys.path.insert(0,str(R/'src'));import engine as e
 
-def main():
+def main(*, rebuild_notebook=False):
  assert json.loads((R/'verification.json').read_text())['passed'];out=R/'reports';out.mkdir(exist_ok=True);rows=[];allmat=[];cost=[]
  for method in e.CFG['methods']:
   for fold in range(1,6):
@@ -33,7 +37,16 @@ def main():
   s=summary.loc[method];lines.append('|'+method+'|'+'|'.join(f'{s[(k,"mean")]:.3f} ± {s[(k,"std")]:.3f}' for k in ['final_rmse','forgetting','bwt','fwt'])+'|')
  lines+=['','Her seed için beş dış fold skoru ortalanır; ± beş seedin örnek standart sapmasıdır. 25 fold/seed bağımsız örnek sayılmamıştır. RMSE motor dengeli ve gerçek çevrim birimindedir. Görevler eşit ağırlıklıdır. FWT yalnız görev zinciri tamamlandıktan sonra başlangıç ve önceki görev checkpointlerinden hesaplanmıştır.','', '## Yorumlama sınırları','', 'Sabit FD001 scalerları çok koşullu görevlerde büyük standartlaştırılmış girdiler üretebilir. Bu, CL yönteminin etkisi ile dağılım değişiminin birlikte değerlendirildiği bir deneydir; koşul bazlı normalizasyon kullanılmamıştır. Eski validation görevleri iç eğitimde checkpoint seçimi için kullanılabildiğinden offline validation-assisted CL olarak raporlanır.','', 'Replay depolaması motor dengelidir. CL04 global uniform örnekleme ve motor ağırlıkları kullanır. CL06/CL07 önce motoru uniform, sonra motor içi pencereyi öncelikle seçer; ikinci motor ağırlığı veya importance correction uygulanmaz. Son kısa batchte replay sayısı current/3 oranına yuvarlanır; loss ağırlıkları 0.75/0.25 kalır. Replay epoch başına daha fazla optimizer adımı yapar. Fisher diagonal empirical, örnek bazlı Gaussian NLL gradyanlarının karelerinden hesaplanır; batch gradyanı karesi değildir.','', 'Resmî test eğitim, scaler, Fisher, buffer veya model seçimine dahil edilmemiştir. Ayrı resmî test raporu yalnız bütün eğitim/doğrulama tamamlandıktan sonra üretilir. Önceki statik araştırmada aynı veri kümelerinin sonuçları görüldüğünden mimari seçimi bağımsız değildir.']
  (out/'REPORT.md').write_text('\n'.join(lines)+'\n')
- cells=[dict(cell_type='markdown',metadata={},source=['# Continual learning results\nNo training is executed here.']),dict(cell_type='code',execution_count=None,metadata={},outputs=[],source=["import pandas as pd\nfrom IPython.display import display, Image\ndisplay(pd.read_csv('seed_scores.csv'))\ndisplay(pd.read_csv('costs.csv'))\n"])]
- (out/'RESULTS.ipynb').write_text(json.dumps(dict(cells=cells,metadata={'kernelspec':{'name':'python3','display_name':'Python 3'}},nbformat=4,nbformat_minor=4),indent=2))
+ import nbformat
+ cells = [
+  nbformat.v4.new_markdown_cell('# Continual learning results\nNo training is executed here.'),
+  nbformat.v4.new_code_cell("import pandas as pd\nfrom IPython.display import display, Image\ndisplay(pd.read_csv('seed_scores.csv'))\ndisplay(pd.read_csv('costs.csv'))\n"),
+  nbformat.v4.new_code_cell("display(pd.read_csv('six_method_seed_scores.csv'))\ndisplay(pd.read_csv('six_method_final_task_rmse.csv'))\n"),
+  nbformat.v4.new_code_cell("display(Image(filename='CL04_ewc_uniform_replay_rmse_matrix.png'))\n"),
+  nbformat.v4.new_code_cell("display(Image(filename='CL06_residual_priority_replay_rmse_matrix.png'))\n"),
+  nbformat.v4.new_code_cell("display(Image(filename='CL07_forgetting_priority_replay_rmse_matrix.png'))\n"),
+ ]
+ notebook = nbformat.v4.new_notebook(cells=cells, metadata={"kernelspec": {"name":"python3", "display_name":"Python 3", "language":"python"}})
+ publish_notebook(out/'RESULTS.ipynb', notebook, rebuild=rebuild_notebook)
  print(summary.to_string())
-if __name__=='__main__':main()
+if __name__=='__main__':main(rebuild_notebook=rebuild_requested())

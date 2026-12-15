@@ -35,7 +35,7 @@ def selections():
     protocol = read(CNN / "protocol.json")
     require(protocol["config"] == cfg and cfg["official_test_used"] is False, "deney ayarları")
     manifest = PACKAGE / "package_manifest.json"
-    require(protocol["package_sha256"] in {sha(manifest), read(manifest)["previous_package_sha256"]}, "paket")
+    require(protocol["package_sha256"] in {sha(manifest), read(manifest)["pre_report_package_sha256"], read(manifest)["previous_package_sha256"]}, "paket")
     for name, expected in read(manifest)["files"].items():
         if name.startswith(("src/", "config/", "scripts/")):
             require(sha(PACKAGE/name) == expected, name)

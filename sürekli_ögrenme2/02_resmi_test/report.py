@@ -1,12 +1,13 @@
 """Verify saved official predictions and report without fitting/selection."""
 from evaluate import *
+from notebook_io import publish_notebook, rebuild_requested
 from rul_runtime import portable_path
 os.environ.setdefault('MPLCONFIGDIR','/tmp/cl-official-mpl')
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-def main():
+def main(*, rebuild_notebook=False):
  rows=[];conds=[];provenance=[];audits=[];pairs=0
  raw_cache={t:np.loadtxt(source(t,"test")) for t in range(1,5)}
  label_cache={t:np.loadtxt(source(t,"RUL")) for t in range(1,5)}
@@ -111,6 +112,6 @@ def main():
    text.append('| '+method+' | '+' | '.join(f'{vals.get(c,float("nan")):.3f}' for c in range(1,7))+' |')
  (report/'REPORT.md').write_text('\n'.join(text)+'\n')
  nb={'nbformat':4,'nbformat_minor':5,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}},'cells':[{'cell_type':'markdown','metadata':{},'source':['# Resmî test sonuçları\nBu notebook yalnız mevcut sonuçları okur; eğitim yapmaz.']},{'cell_type':'code','execution_count':None,'metadata':{},'outputs':[],'source':['from pathlib import Path\nimport pandas as pd\nfrom IPython.display import display, Markdown, Image\nr = Path("reports")\ndisplay(Markdown((r/"REPORT.md").read_text()))\ndisplay(pd.read_csv(r/"summary.csv"))\ndisplay(Image(filename=str(r/"official_last_progression.png")))']} ]}
- save(HERE/'RESULTS.ipynb',nb)
+ publish_notebook(HERE/'RESULTS.ipynb', nb, rebuild=rebuild_notebook)
  print(summary[(summary.stage==4)&(summary.scope=='official_last')].to_string(index=False))
-if __name__=='__main__':main()
+if __name__=='__main__':main(rebuild_notebook=rebuild_requested())

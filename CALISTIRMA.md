@@ -4,7 +4,15 @@
 
 Yeniden üretim için ayrı bir çalışma kopyası kullanın. Özellikle sürekli öğrenmede rapor komutları mevcut özetleri yerel sonuçlarla günceller. Farklı koşuların çıktılarını birleştirmeyin. Ortam ve donanım değişirse süreler, ağırlıklar ve sayısal sonuçlar değişebilir.
 
-FD003 ve FD004 için `02_eda_ve_on_isleme/scripts/fd003_fd004/report.py` mevcut notebook dosyasını korur. Dosya yoksa oluşturur. Kaydedilmiş çıktıları silip şablonu baştan oluşturmak için rapor komutuna `--rebuild-notebook` ekleyin.
+## Notebook dosyalarını koruma
+
+Rapor betikleri mevcut notebook'u değiştirmez. Eksikse sonuçları gösteren bir notebook oluşturur. EDA çalıştırıcısı mevcut defterleri bellekte çalıştırır. Değişiklikleri deftere yazmak için ilgili rapor komutuna `--rebuild-notebook` ekleyin. Bu seçenekte mevcut dosya aynı dizindeki `.notebook-backups/` klasörüne benzersiz bir adla yedeklenir. Yedekler yereldir. Önceki deftere dönmek için yedek kopyayı eski adıyla geri yükleyin.
+
+```bash
+python 09_surekli_ogrenme/01_temel_yontemler/report.py --rebuild-notebook
+```
+
+Bu örnek tamamlanmış yerel eğitim kayıtlarını gerektirir. Rapor oluşturma eğitim başlatmaz. CNN, LSTM ve hibrit eğitim betiklerinde bu seçenek yalnızca `report` adımıyla kullanılabilir. Raporlar CSV, görsel ve Markdown çıktılarını yenileyebildiği için yerel deneylerde ayrı çalışma kopyası kullanın. Yeni paket sürümünde eski ön kontrol kaydı geçerli olmayabilir. Tamamlanmış deneylerin raporları için yeniden eğitim gerekmez.
 
 ## Bağımsız modeller
 
@@ -51,6 +59,16 @@ for adim in preflight run verify final-test; do
 done
 cd ..
 ```
+
+FD001 karşılaştırmasını depo kökünden çalıştırın.
+
+```bash
+python 10_cnn_lstm_hibrit/report_comparison.py
+```
+
+Yerel mimari klasörü yoksa betik dört yayımlanmış deneyin seçim, iç doğrulama ve resmî test kayıtlarını kullanır. Herhangi bir yerel mimari klasörü varsa dördünün de `10_cnn_lstm_hibrit/runs/fd001/` altında tamamlanmış olmasını bekler. Eksik yerel kayıtları yayımlanmış dosyalarla tamamlamaz. Kaynağı doğrudan seçmek için `--source published` veya `--source local` ekleyin.
+
+Çıktılar seçilen kaynağa göre `10_cnn_lstm_hibrit/runs/fd001/comparison_published/` veya `comparison_local/` içine yazılır. [Yayımlanmış FD001 raporu](10_cnn_lstm_hibrit/fd001/REPORT.md) ve karşılaştırma defteri korunur.
 
 FD002'nin dört mimarisi için de yukarıdaki döngüyü ilgili klasör adıyla tamamlayın. Her mimari için betik yolundaki ve `--out` içindeki adı birlikte değiştirin. Ardından depo kökünden karşılaştırmayı çalıştırın.
 

@@ -1,12 +1,13 @@
 """Verify saved official predictions and report without fitting/selection."""
 from evaluate import *
+from notebook_io import publish_notebook, rebuild_requested
 from rul_runtime import portable_path
 os.environ.setdefault('MPLCONFIGDIR','/tmp/cl-official-mpl')
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-def main():
+def main(*, rebuild_notebook=False):
  rows=[];conds=[];provenance=[];audits=[];pairs=0
  raw_cache={t:np.loadtxt(source(t,"test")) for t in range(1,5)}
  label_cache={t:np.loadtxt(source(t,"RUL")) for t in range(1,5)}
@@ -115,6 +116,6 @@ def main():
  text.append("\n## Bulguların kısa yorumu\n\n- Replay içeren yöntemler FD001 ve FD003'te sade fine-tuning'e göre daha düşük son hata ve daha az unutma gösteriyor.\n- Son gözlem kapsamında CL06'nın FD001/FD003 ortalama RMSE'si 13.997/14.904; CL03'ün 14.075/14.913. Bu küçük farklar tohum değişkenliği yanında kesin üstünlük kanıtı değildir.\n- CL07 son gözlemde FD002/FD004'te en düşük ortalamaya sahip olsa da stride5'te CL03'ten daha kötü. Tek bir yöntem bütün değerlendirme kapsamlarında üstün değil.\n- FD002/FD004 son gözlem RMSE'si tüm yöntemlerde yaklaşık 43–45 çevrim. Replay unutmayı sınırlasa da bu kümelerdeki öğrenme sorununu çözmüş görünmüyor. Dondurulmuş FD001 normalizasyonu olası bir etkendir; bu test tek başına nedenselliği kanıtlamaz.\n- Fold modelleri aynı resmî test motorlarında değerlendirilmiştir; 25 skor 25 bağımsız test kümesi değildir. Verilen standart sapma tohumlar arası değişkenliktir, güven aralığı değildir.\n")
  (report/'REPORT.md').write_text('\n'.join(text)+'\n')
  nb={'nbformat':4,'nbformat_minor':5,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}},'cells':[{'cell_type':'markdown','metadata':{},'source':['# Resmî test sonuçları\nBu notebook yalnız mevcut sonuçları okur; eğitim yapmaz.']},{'cell_type':'code','execution_count':None,'metadata':{},'outputs':[],'source':['from pathlib import Path\nimport pandas as pd\nfrom IPython.display import display, Markdown, Image\nr = Path("reports")\ndisplay(Markdown((r/"REPORT.md").read_text()))\ndisplay(pd.read_csv(r/"summary.csv"))\ndisplay(Image(filename=str(r/"official_last_progression.png")))']} ]}
- save(HERE/'RESULTS.ipynb',nb)
+ publish_notebook(HERE/'RESULTS.ipynb', nb, rebuild=rebuild_notebook)
  print(summary[(summary.stage==4)&(summary.scope=='official_last')].to_string(index=False))
-if __name__=='__main__':main()
+if __name__=='__main__':main(rebuild_notebook=rebuild_requested())

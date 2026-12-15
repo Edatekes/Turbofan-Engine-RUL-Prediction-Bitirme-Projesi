@@ -1,11 +1,15 @@
 import os
 os.environ['MPLBACKEND']='Agg'
 from pathlib import Path
-import json,sys
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from notebook_io import publish_notebook, rebuild_requested
+
+import json
 import numpy as np,pandas as pd,matplotlib.pyplot as plt
 R=Path(__file__).resolve().parent;sys.path.insert(0,str(R/'src'));import engine as e
 
-def main():
+def main(*, rebuild_notebook=False):
  assert json.loads((R/'verification.json').read_text())['passed'];out=R/'reports';out.mkdir(exist_ok=True);rows=[];allmat=[];cost=[]
  for method in e.CFG['methods']:
   for fold in range(1,6):
@@ -32,7 +36,12 @@ def main():
   s=summary.loc[method];lines.append('|'+method+'|'+'|'.join(f'{s[(k,"mean")]:.3f} ± {s[(k,"std")]:.3f}' for k in ['final_rmse','forgetting','bwt','fwt'])+'|')
  lines+=['','Her seed için beş dış fold skoru ortalanır; ± beş seedin örnek standart sapmasıdır. 25 fold/seed bağımsız örnek sayılmamıştır. RMSE motor dengeli ve gerçek çevrim birimindedir. Görevler eşit ağırlıklıdır. FWT yalnız görev zinciri tamamlandıktan sonra başlangıç ve önceki görev checkpointlerinden hesaplanmıştır.','', '## Yorumlama sınırları','', 'FD002 ve FD004 için altı koşul, FD003 için tek bir sensör dönüşümü kullanılır. FWT hesabında sonraki görevin eğitim motorlarından elde edilen dönüşüm kullanılır. Dolayısıyla FWT görev verisine hiç erişmeden yapılan aktarımı ölçmez. Eski validation görevleri iç eğitimde checkpoint seçimi için kullanılabildiğinden offline validation-assisted CL olarak raporlanır.','', 'Replay depolaması motor dengelidir; CL03 buffer genelinde uniform örnekler ve buffer motor sayılarına göre global MSE ağırlıkları uygular. Son kısa batchte replay sayısı current/3 oranına yuvarlanır; loss ağırlıkları 0.75/0.25 kalır. Replay epoch başına daha fazla optimizer adımı yapar. Fisher diagonal empirical, örnek bazlı Gaussian NLL gradyanlarının karelerinden hesaplanır; batch gradyanı karesi değildir.','', 'Resmî test eğitim, scaler, Fisher, buffer veya model seçimine dahil edilmemiştir. Ayrı resmî test raporu yalnız bütün eğitim/doğrulama tamamlandıktan sonra üretilir. Önceki statik araştırmada aynı veri kümelerinin sonuçları görüldüğünden mimari seçimi bağımsız değildir.']
  (out/'REPORT.md').write_text('\n'.join(lines)+'\n')
- cells=[dict(cell_type='markdown',metadata={},source=['# Continual learning results\nNo training is executed here.']),dict(cell_type='code',execution_count=None,metadata={},outputs=[],source=["import pandas as pd\nfrom IPython.display import display, Image\ndisplay(pd.read_csv('seed_scores.csv'))\ndisplay(pd.read_csv('costs.csv'))\n"])]
- (out/'RESULTS.ipynb').write_text(json.dumps(dict(cells=cells,metadata={'kernelspec':{'name':'python3','display_name':'Python 3'}},nbformat=4,nbformat_minor=4),indent=2))
+ import nbformat
+ cells = [
+  nbformat.v4.new_markdown_cell('# Continual learning results\nNo training is executed here.'),
+  nbformat.v4.new_code_cell("import pandas as pd\nfrom IPython.display import display, Image\ndisplay(pd.read_csv('seed_scores.csv'))\ndisplay(pd.read_csv('costs.csv'))\n"),
+ ]
+ notebook = nbformat.v4.new_notebook(cells=cells, metadata={"kernelspec": {"name":"python3", "display_name":"Python 3", "language":"python"}})
+ publish_notebook(out/'RESULTS.ipynb', notebook, rebuild=rebuild_notebook)
  print(summary.to_string())
-if __name__=='__main__':main()
+if __name__=='__main__':main(rebuild_notebook=rebuild_requested())

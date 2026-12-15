@@ -37,7 +37,7 @@ def test_delivery(dataset, name, refits):
     assert audit["checkpoints_reloaded"] == refits * 7
     protocol = json.loads((output / "protocol.json").read_bytes())
     manifest = (package / "package_manifest.json").read_bytes()
-    accepted = {hashlib.sha256(manifest).hexdigest()}
+    accepted = {json.loads(manifest)["pre_report_package_sha256"], hashlib.sha256(manifest).hexdigest()}
     if dataset == "fd001":
         accepted.add(json.loads(manifest)["previous_package_sha256"])
     assert protocol["package_sha256"] in accepted

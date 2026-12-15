@@ -7,13 +7,14 @@
     "src/model.py": "f80dbdec743100139fa76e50d40713ffe0b3ec39b9bc7dfac8fe7c0903ddc687",
     "src/common.py": "da3f90554aaa701cd461b06848f9339868d535b5d5107ae606d2beaaec8a3bea",
     "scripts/condition_report.py": "3a0662a368ad2171d49463f3dd82e9b6c0b15d62928a112cd2dabbd26ad9a956",
-    "scripts/report.py": "8036073b2df368e32a15ac590ccf1e33e0b5604fbb9feb186e848fa25e794b21",
-    "scripts/pipeline.py": "1f8fc203765a918f4a3c23d33ad6a539cc4eb9d9f77f41e325c8a7d33a1ec483",
+    "scripts/report.py": "480d9cbacb67295b56d8bc18f749b4097d8eb857a0bfaa44794ecd9cabcac691",
+    "scripts/pipeline.py": "7e94f388e5a45786e49e0c960d9973291dee5604ef3221c9cacbd21af8ba4373",
     "scripts/preflight.py": "b2a65ae447c215d6e1f28a831faf41e41fa1117bbc27a3e66548ed5f03e82776",
     "scripts/verify.py": "8057351a7279e7edee4e3ef0fd3d739b24e535c3e1488b69afc52d43a1a18665",
     "config/experiment.json": "4706e514795929778d1391b64e9b0295a311135c7f0302661396daad5a7058d3",
     "config/folds.json": "3ddf89955e78e221002fa40904af42330c7c39694e9df14fcc7ee0097ae2e726",
     "config/model_shapes.json": "523784842bf33d4eb3487b464061d904493fb14352cf0b58100187821c454817"
   },
-  "previous_package_sha256": "26659fc2cb834f31c45e2c8d5699a2fa3131df6c9e04d425153cfcbd92b33b68"
+  "previous_package_sha256": "26659fc2cb834f31c45e2c8d5699a2fa3131df6c9e04d425153cfcbd92b33b68",
+  "pre_report_package_sha256": "5d9e2fc45bbfe559d469a2c6046728e5364f70396f9c77368864d36b8580bde9"
 }

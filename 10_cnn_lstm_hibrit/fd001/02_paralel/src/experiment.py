@@ -113,7 +113,7 @@ def setup(out,device):
         recorded = json.loads(p.read_text())
         manifest = json.loads((ROOT/'package_manifest.json').read_text())
         # Allow only the exact prior package identities for this architecture.
-        previous = {manifest[k] for k in ('previous_package_sha256', 'training_package_sha256') if k in manifest}
+        previous = {manifest[k] for k in ('previous_package_sha256', 'training_package_sha256', 'pre_report_package_sha256') if k in manifest}
         if recorded['package_sha256'] in previous:
             protocol['package_sha256'] = recorded['package_sha256']
         assert recorded == protocol, 'Protokol veya ortam değişti. Yeni çıktı klasörü kullanın.'

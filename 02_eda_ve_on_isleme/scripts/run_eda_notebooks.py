@@ -1,9 +1,12 @@
-"""Execute and save all five EDA notebooks in fresh kernels, in order."""
+"""Execute all five EDA notebooks, saving only on explicit request."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from notebook_io import publish_notebook, rebuild_requested
+
 import hashlib
 import json
 import os
-import sys
 from importlib.metadata import version
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +21,7 @@ from nbclient import NotebookClient
 
 
 def main():
+    rebuild = rebuild_requested()
     records = []
     for path in sorted((ROOT / 'notebooks').glob('0[1-5]_eda*.ipynb')):
         nb = nbformat.read(path, as_version=4)
@@ -29,7 +33,7 @@ def main():
         assert not any(out.output_type == 'error' for cell in cells for out in cell.outputs)
         images = sum('image/png' in out.get('data', {}) for cell in cells for out in cell.outputs)
         assert images > 0, f'No embedded charts: {path.name}'
-        nbformat.write(nb, path)
+        publish_notebook(path, nb, rebuild=rebuild)
         record = {'notebook': path.name, 'code_cells': len(cells),
                   'embedded_png_outputs': images, 'status': 'passed'}
         records.append(record)

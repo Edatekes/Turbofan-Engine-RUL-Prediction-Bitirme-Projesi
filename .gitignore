@@ -26,3 +26,4 @@ __pycache__/
 **/cache/
 **/seed_*/
 **/fold_*/
+**/.notebook-backups/

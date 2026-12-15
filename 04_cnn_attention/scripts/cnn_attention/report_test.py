@@ -3,13 +3,17 @@ import os
 os.environ['MPLBACKEND']='Agg';os.environ.setdefault('MPLCONFIGDIR','/tmp/cnn-test-mpl')
 import argparse,json
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from notebook_io import publish_notebook, add_rebuild_option
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 R=Path(__file__).resolve().parents[2]
 from layout import format_markdown, ARCHS, result_dir, report_dir
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--dataset',required=True,choices=['fd001','fd002','fd004']);a=ap.parse_args();out=report_dir(a.dataset);rows=[]
+ ap=argparse.ArgumentParser();ap.add_argument('--dataset',required=True,choices=['fd001','fd002','fd004']);add_rebuild_option(ap);a=ap.parse_args();out=report_dir(a.dataset);rows=[]
  for arch in ARCHS:
   d=result_dir(a.dataset,arch);v=json.loads((d/'verification.json').read_text());assert v['passed'] and v['new_training_runs']==0
   pred=pd.read_csv(d/'predictions.csv');scores=pd.read_csv(d/'model_scores.csv')
@@ -55,7 +59,7 @@ def main():
  (out/'OFFICIAL_TEST_REPORT.md').write_text(format_markdown(lines))
  last=table[table.scope=='official_last'];fig,ax=plt.subplots(figsize=(9,4));ax.bar(range(4),last.rmse_mean,yerr=last.rmse_std,capsize=4);ax.set_xticks(range(4),['Flatten','SA + Flatten','SA + Pooling','SA + Last']);ax.set(ylabel='Official-last engine RMSE (cycles)',title=a.dataset.upper()+' — existing trained models');fig.tight_layout();fig.savefig(out/'official_test_comparison.png',dpi=140);plt.close(fig)
  cells=[{'cell_type':'markdown','metadata':{},'source':['# Official test results\n','No training is started.']},{'cell_type':'code','metadata':{},'execution_count':None,'outputs':[],'source':["import pandas as pd\nfrom IPython.display import display, Image\ndisplay(pd.read_csv('official_test_comparison.csv'))\ndisplay(Image(filename='official_test_comparison.png'))"]}]
- (out/'OFFICIAL_TEST_RESULTS.ipynb').write_text(json.dumps(dict(cells=cells,metadata={'kernelspec':{'name':'python3','display_name':'Python 3'}},nbformat=4,nbformat_minor=4),indent=2)+'\n')
+ publish_notebook(out/'OFFICIAL_TEST_RESULTS.ipynb', dict(cells=cells,metadata={'kernelspec':{'name':'python3','display_name':'Python 3'}},nbformat=4,nbformat_minor=4), rebuild=a.rebuild_notebook)
  (out/'official_test_report_verification.json').write_text(json.dumps(dict(passed=True,dataset=a.dataset,models=100,persisted_prediction_metrics_recomputed=True,condition_metrics_recomputed=a.dataset!='fd001',metric_tolerance_cycles=1e-5,seed_aggregates_verified=True),indent=2)+'\n')
  print(table.to_string(index=False))
 if __name__=='__main__':main()

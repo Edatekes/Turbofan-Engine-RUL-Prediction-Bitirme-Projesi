@@ -1,11 +1,11 @@
 {
   "files": {
     "src/common.py": "cc6515c268b65833815feac4ec8e6be95f9791dea0b8e584330f7befd897a556",
-    "src/experiment.py": "ec998a57eb8247e7b4408a575f99c87274f6e33d7ef5fec4b6c227291ffc3556",
+    "src/experiment.py": "521ff88ced233bf520542350af55c492d1a23367fd4af40e55ef7907577a25bd",
     "src/model.py": "4ed73fef42b89c6c1b18e02010689f815b2a196d4f2edaca70c25990de062170",
-    "scripts/pipeline.py": "b505bcefe41f334514c0be1511e87a1c3c372ad4b1345ad0ae87a949ec01c2d1",
+    "scripts/pipeline.py": "e24225b9196f472bb5133a1163d8e60f419b5952b432037c1aaecc575c7037c6",
     "scripts/preflight.py": "9f0e82dedd906259553bd745a5408fe928425009b9f3869912153f2acb98e8f4",
-    "scripts/report.py": "2df7a798b3fb3270b007443a2b3cb15b7af23d0209c7abbe3da1b5a8b5399332",
+    "scripts/report.py": "0d7c5f60f65df434fa96f7c9ef1df9f202f669b05936677a759a9618285897b2",
     "scripts/test_inference.py": "413532cffd9335397ac0092650b1cc1c95a5d4cade808e7a94e21e4eddbed8f4",
     "scripts/verify.py": "73245f1c79567ba20fec9aabaaff167f6adcbf31510bcf5bb2a1504d95495a57",
     "tests/test_protocol.py": "523365d017e4474e87cac5d01aad442f2e982c0f33ae34d8846cef037aee7e56",
@@ -15,5 +15,6 @@
     "data/test_FD001.txt": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851",
     "data/train_FD001.txt": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8"
   },
-  "previous_package_sha256": "93fb799186020c57ef3b9e302e5e5763fb1b231f334e659c8a50217ee8e714e7"
+  "previous_package_sha256": "93fb799186020c57ef3b9e302e5e5763fb1b231f334e659c8a50217ee8e714e7",
+  "pre_report_package_sha256": "f9dab94fdcce5fbf51e664de87bdfd5283177c2a020b0535f132c2e947a89f5b"
 }

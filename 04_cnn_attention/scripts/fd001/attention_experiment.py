@@ -26,11 +26,17 @@ def source_check(name):
     assert {'src/model.py','src/experiment.py','src/common.py','config/fd001_folds.json'}<=set(checked)
     return package,manifest,checked
 
+def package_ids(package, current):
+    manifest = json.loads((package/'package_manifest.json').read_bytes())
+    return {current, manifest['pre_report_package_sha256']} | {
+        manifest[k] for k in ['previous_package_sha256'] if k in manifest
+    }
+
 def check_import(name):
     package,manifest,checked=source_check(name);out=ROOT/'results/fd001'/name
     protocol=json.loads((out/'protocol.json').read_text())
     assert protocol['source_sha256']=='963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8'
-    assert protocol['package_sha256'] in {digest(package/'package_manifest.json'),manifest['previous_package_sha256']}
+    assert protocol['package_sha256'] in package_ids(package, digest(package/'package_manifest.json'))
     assert protocol['folds_sha256']==digest(package/'config/fd001_folds.json')
     inventory=json.loads((package/'provenance/imported_results_sha256.json').read_text())
     for relative,want in inventory.items():assert digest(out/relative)==want,f'Imported artifact changed: {relative}'
@@ -60,15 +66,18 @@ def verify(name,out,e):
     package=ROOT/'experiments/fd001'/name
     protocol=json.loads((out/'protocol.json').read_text())
     assert e.CONFIG==protocol['config']
-    assert protocol['package_sha256'] in {e.validate_package(),json.loads((package/'package_manifest.json').read_bytes())['previous_package_sha256']}
+    assert protocol['package_sha256'] in package_ids(package, e.validate_package())
     assert protocol['folds_sha256']==digest(package/'config/fd001_folds.json')
     sys.path.insert(0, str(ROOT / "scripts"))
     from cnn_attention.verification import verify_run
     verify_run(out, e)
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['check','verify','preflight','run']);p.add_argument('--experiment',choices=NAMES,required=True);p.add_argument('--out',type=Path)
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['check','verify','preflight','run','report']);p.add_argument('--experiment',choices=NAMES,required=True);p.add_argument('--out',type=Path)
+    p.add_argument('--rebuild-notebook', action='store_true')
     args=p.parse_args()
+    if args.rebuild_notebook and args.action != 'report':
+        p.error('--rebuild-notebook yalnız report ile kullanılabilir.')
     if args.action=='check':print(json.dumps(check_import(args.experiment),indent=2));return
     package,e=modules(args.experiment)
     default=ROOT/'results/fd001'/args.experiment
@@ -80,7 +89,10 @@ def main():
         p.error('Yeni eğitim için --out data/runs/... kullanın; arşiv sonuçlarına eğitim yazılmaz.')
     device=e.configure('cpu')
     with e.RunLock(out) as lock:
-        if args.action=='preflight':
+        if args.action=='report':
+            from report import report
+            report(out, rebuild_notebook=args.rebuild_notebook)
+        elif args.action=='preflight':
             from preflight import preflight
             preflight(out,device)
         else:
