@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
+RUNS = ROOT.parent / "runs" / "fd002"
 DATA = ROOT.parents[1] / "01_veri_yukleme"
 RAW = DATA / "data/raw/CMAPSSData"
 MODELS = {
@@ -38,7 +39,7 @@ def test_endpoints():
 
 
 def summarize(folder, expected):
-    out = ROOT / folder / "results"
+    out = RUNS / folder
     test = out / "official_test"
     checked = read_json(out / "verification.json")
     assert checked["passed"] and checked["refits"] == 25
@@ -69,9 +70,15 @@ def summarize(folder, expected):
 
 
 def main():
+    for folder in MODELS:
+        for name in ("verification.json", "seed_scores.csv", "official_test/verification.json",
+                     "official_test/test_predictions.csv", "official_test/test_model_scores.csv"):
+            path = RUNS / folder / name
+            if not path.is_file():
+                raise SystemExit(f"{folder} için eğitim ve resmî testi tamamlayın. Eksik dosya: {path}")
     expected = test_endpoints()
     table = pd.DataFrame([summarize(folder, expected) for folder in MODELS])
-    table.to_csv(ROOT / "comparison.csv", index=False)
+    table.to_csv(RUNS / "comparison.csv", index=False)
     lines = ["# FD002 hibrit model karşılaştırması", "",
              "Hatalar çevrim cinsindendir. Resmî son gözlemde 259 motorun her biri için tek tahmin değerlendirilir. Her tohumda beş dış modelin skorları ortalanır. Tabloda beş tohumun ortalaması ve örnek standart sapması gösterilir.", "",
              "| Mimari | Dış RMSE | Dış MAE | Son gözlem RMSE | Son gözlem MAE |",
@@ -79,9 +86,9 @@ def main():
     for folder, row in zip(MODELS, table.to_dict("records")):
         values = [f"{row[k]:.3f} ± {row[k+'_std']:.3f}".replace(".", ",")
                   for k in ("outer_rmse", "outer_mae", "official_last_rmse", "official_last_mae")]
-        lines.append("| " + " | ".join([f"[{row['model']}]({folder}/results/official_test/)", *values]) + " |")
+        lines.append("| " + " | ".join([f"[{row['model']}]({folder}/official_test/)", *values]) + " |")
     lines.extend(["", "[Beş çevrim aralıklı değerlendirme dahil tüm skorlar](comparison.csv)."])
-    (ROOT / "COMPARISON.md").write_text("\n".join(lines) + "\n")
+    (RUNS / "COMPARISON.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

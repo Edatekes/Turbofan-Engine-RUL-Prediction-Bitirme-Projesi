@@ -6,7 +6,7 @@ import numpy as np
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 
-protocol = Path(__file__).resolve().parents[3] / "sürekli_ögrenme2/01_temel_yontemler/config/protocol.json"
+protocol = Path(__file__).resolve().parent / "config/protocol.json"
 COLS = np.array(json.loads(protocol.read_text(encoding="utf-8"))["sensors"]) + 4
 
 

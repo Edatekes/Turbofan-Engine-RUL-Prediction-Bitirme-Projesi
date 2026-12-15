@@ -1,9 +1,18 @@
+import pytest
 import ast,importlib.util,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 spec=importlib.util.spec_from_file_location('adapter',ROOT/'scripts/fd001/attention_experiment.py');adapter=importlib.util.module_from_spec(spec);spec.loader.exec_module(adapter)
 
+def test_fd001_sources():
+    for name in adapter.NAMES:
+        adapter.source_check(name)
+
+
 def test_imports_complete_and_unchanged():
+    archives = [ROOT / "results/fd001" / name for name in adapter.NAMES]
+    if not any((p / "training_complete.json").exists() or any(p.glob("seed_[0-9]*")) for p in archives):
+        pytest.skip("FD001 tam eğitim arşivi teslim paketine dahil değil.")
     assert adapter.check_import('cnn_attention_comparison')['checkpoints']==525
     assert adapter.check_import('cnn_self_attention_last')['checkpoints']==175
 

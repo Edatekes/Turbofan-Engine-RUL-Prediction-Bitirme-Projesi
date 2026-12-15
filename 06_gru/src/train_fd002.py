@@ -1,8 +1,9 @@
 import os
 os.environ.setdefault('OMP_NUM_THREADS','1')
-import argparse,copy,json,random,time,fcntl,platform
+import argparse,copy,json,random,time,platform
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
+from gru_lock import process_lock
 import numpy as np
 import pandas as pd
 import torch
@@ -162,8 +163,7 @@ def summarize():
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--workers',type=int,default=4);args=parser.parse_args()
     OUT.mkdir(parents=True,exist_ok=True)
-    with (OUT/'run.lock').open('w') as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    with process_lock(OUT / "run.lock"):
         prepare();tasks=[(f,s) for s in SEEDS for f in range(1,6)]
         with ProcessPoolExecutor(max_workers=args.workers) as pool:list(pool.map(run_inner,tasks))
         save(OUT/'inner_selection_complete.json',dict(selections=25,outer_evaluation_started=False))

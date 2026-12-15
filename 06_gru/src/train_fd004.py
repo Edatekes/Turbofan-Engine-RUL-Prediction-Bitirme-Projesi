@@ -1,9 +1,9 @@
 """FD004 nested GRU training using the multi-condition GRU fitting protocol."""
 import argparse
-import fcntl
 import json
 import platform
 from concurrent.futures import ProcessPoolExecutor
+from gru_lock import process_lock
 
 import numpy as np
 import pandas as pd
@@ -91,8 +91,7 @@ if __name__ == "__main__":
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    with (OUT / "run.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with process_lock(OUT / "run.lock"):
         configure_worker()
         prepare()
         tasks = [(f, s) for s in gru.SEEDS for f in range(1, 6)]

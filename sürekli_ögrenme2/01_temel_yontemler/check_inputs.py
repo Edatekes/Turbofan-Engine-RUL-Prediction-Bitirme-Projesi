@@ -1,6 +1,7 @@
 """Training-only split and transformation checks, without any optimizer steps."""
 from pathlib import Path
-import sys,json
+import sys
+from fd002_reference import fit_condition
 import numpy as np
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root/'src'))
@@ -21,14 +22,7 @@ def main():
     if t==1:continue
     sc=e.fit_inputs(t,r,a)
     if t==2:
-     ref=root.parents[1]/'09_surekli_ogrenme/04_fd002_normalizasyon/results'/f'fold_{f}/seed_101/inner_{i}/condition_scaler.json'
-     if ref.is_file():
-      saved=json.loads(ref.read_text())
-     else:
-      # Check against the training-only FD002 diagnostic without running its optimizer.
-      sys.path.insert(0,str(root.parents[1]/'09_surekli_ogrenme/04_fd002_normalizasyon/src'))
-      from experiment import fit_condition
-      saved=fit_condition(r,a)
+     saved=fit_condition(r,a)
      assert saved['training_engines']==sorted(a)
      for k in ['centers','op_mean','op_scale']:np.testing.assert_allclose(sc[k],saved[k],rtol=0,atol=1e-10)
     z=r[np.isin(r[:,0],a)]

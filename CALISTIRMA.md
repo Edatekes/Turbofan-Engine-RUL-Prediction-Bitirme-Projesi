@@ -1,6 +1,6 @@
 # Deneyleri yeniden çalıştırma
 
-Önce [kurulum ve veri hazırlığını](README.md) tamamlayın. Her kod bloğu depo kökünde başlar. Bash kullanın ve hata alınırsa sonraki adıma geçmeyin. Python'un doğrulama kontrollerini kapatan `-O` seçeneğini kullanmayın. Eğitimler uzun sürebilir. Bazı `preflight` komutları da kısa eğitim yapar. Yalnızca sonuçları okumak için [genel tabloyu](GENEL_SONUCLAR.md) açın.
+Önce [kurulum ve veri hazırlığını](README.md) tamamlayın. Her kod bloğu depo kökünde başlar. Linux’ta Bash, Windows’ta Git Bash kullanın ve hata alınırsa sonraki adıma geçmeyin. Python'un doğrulama kontrollerini kapatan `-O` seçeneğini kullanmayın. Eğitimler uzun sürebilir. Bazı `preflight` komutları da kısa eğitim yapar. Yalnızca sonuçları okumak için [genel tabloyu](GENEL_SONUCLAR.md) açın.
 
 Yeniden üretim için ayrı bir çalışma kopyası kullanın. Özellikle sürekli öğrenmede rapor komutları mevcut özetleri yerel sonuçlarla günceller. Farklı koşuların çıktılarını birleştirmeyin. Ortam ve donanım değişirse süreler, ağırlıklar ve sayısal sonuçlar değişebilir.
 
@@ -49,6 +49,14 @@ for adim in preflight run verify final-test; do
 done
 cd ..
 ```
+
+FD002'nin dört mimarisi için de yukarıdaki döngüyü ilgili klasör adıyla tamamlayın. Her mimari için betik yolundaki ve `--out` içindeki adı birlikte değiştirin. Ardından depo kökünden karşılaştırmayı çalıştırın.
+
+```bash
+python 10_cnn_lstm_hibrit/fd002/compare.py
+```
+
+Betik `10_cnn_lstm_hibrit/runs/fd002/` içindeki dört yerel koşunun tahminlerini denetler. Aynı dizinde `comparison.csv` ve `COMPARISON.md` üretir. [Yayımlanmış karşılaştırma](10_cnn_lstm_hibrit/fd002/COMPARISON.md) korunur.
 
 <a id="surekli"></a>
 ## Sürekli öğrenme
@@ -101,13 +109,16 @@ cd ..
 
 ## Doğrulama kapsamı
 
-Veriyi hazırladıktan sonra aşağıdaki komutlarla veri işleme, test pencereleri ve GRU girdi kontrollerini çalıştırabilirsiniz. Bunlar deney eğitimini başlatmaz.
+[Veriyi indirdikten](README.md) sonra depo kökünden teslim kontrollerini çalıştırın.
 
 ```bash
-python -m pytest -q 02_eda_ve_on_isleme/tests
-python -m pytest -q 04_cnn_attention/scripts/cnn_attention/tests 05_lstm_attention/scripts/lstm_attention/tests 06_gru/tests
+python -m pytest -q -rs
 ```
 
-Depodaki bazı testler tam eğitim arşivinin dosya özetlerini denetler. Örneğin `04_cnn_attention/tests/` altındaki arşiv kontrolleri için teslimde bulunmayan ara kayıtlar gerekir. Bazı sürekli öğrenme testleri de kısa eğitim çalıştırır. Bu yüzden depo genelinde tek bir pytest çağrısı yerine ilgili aşamanın kontrollerini kullanın.
+[Varsayılan test grubu](pytest.ini) veri işleme, CNN kaynak ve sonuç bütünlüğü, CNN ve LSTM test pencereleri, GRU ve dosya kilidi kontrollerini kapsar. GRU testleri küçük sentetik örneklerle ağırlık güncelleme ve devam etme davranışını sınar. Deney modelleri yeniden eğitilmez.
+
+Tam CNN arşivi olmadan üç ayrıntılı kontrol `SKIPPED` olarak görünür. FD001 kontrolü iki özgün eğitim paketindeki 700 ağırlık kaydını gerektirir. FD002 ve FD004 için dış tahminler ve koşul skorları, ilgili yerel eğitim `04_cnn_attention/runs/fd00X/cnn_attention_4model/` altında tamamlandığında denetlenir. Başlatılmış ancak eksik bırakılmış bir koşunun dosyaları eksikse kontrol hata verir.
+
+Deney paketlerinin kendi testlerini ilgili klasörü belirterek ayrı Python süreçlerinde çalıştırın. Bu paketlerde aynı adlı modüller bulunur. Bazı testler eğitim kayıtları ister veya kısa eğitim çalıştırır.
 
 Deney paketlerindeki sabit dosya özetleri ve protokol kayıtları yayımlanan sonuçların izini tutar. Yeni bir yerel eğitimde başlangıç adayı, her dış bölme ve tohum için o eğitimde üretilen `selected_models.json` dosyasından okunur. Sabit bir öğrenme oranına göre klasör seçilmez.

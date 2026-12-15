@@ -8,11 +8,21 @@ Tabloları, grafikleri ve sonuç defterlerini incelemek için eğitim gerekmez. 
 
 ## Kurulum ve veriyi hazırlama
 
-Komutları depo kökünden çalıştırın. Python 3.12 ve Linux için CPU ortamı kullanılır. Windows'ta tüm komutları aynı ortamda çalıştırmak için WSL kullanabilirsiniz.
+Komutları depo kökünden çalıştırın. CPU ortamı için 64 bit Python 3.12 kullanın. Linux'ta aşağıdaki kurulumla başlayın.
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
+python -m pip install -r requirements.txt
+python 01_veri_yukleme/download_data.py
+```
+
+**Windows 10/11** üzerinde Git for Windows ile gelen Git Bash'i açın. Windows Python kullanılır. WSL gerekmez. Aşağıdaki bloğu Linux kurulumunun yerine çalıştırın. Yeni bir terminal açtığınızda UTF-8 ayarını ve ortam etkinleştirme komutunu tekrarlayın.
+
+```bash
+export PYTHONUTF8=1
+py -3.12 -m venv .venv
+source .venv/Scripts/activate
 python -m pip install -r requirements.txt
 python 01_veri_yukleme/download_data.py
 ```
