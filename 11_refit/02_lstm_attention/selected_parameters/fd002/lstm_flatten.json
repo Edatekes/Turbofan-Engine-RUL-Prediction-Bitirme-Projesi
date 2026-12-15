@@ -1,0 +1,327 @@
+[
+  {
+    "seed": 101,
+    "fold": 1,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 14,
+    "best_epochs": [
+      8,
+      14,
+      14
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 2,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 12,
+    "best_epochs": [
+      12,
+      13,
+      11
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 3,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 9,
+    "best_epochs": [
+      8,
+      20,
+      9
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 4,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 10,
+    "best_epochs": [
+      14,
+      10,
+      9
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 5,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 15,
+    "best_epochs": [
+      17,
+      15,
+      13
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 1,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 11,
+    "best_epochs": [
+      7,
+      12,
+      11
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 2,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 9,
+    "best_epochs": [
+      9,
+      8,
+      15
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 3,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 10,
+    "best_epochs": [
+      10,
+      14,
+      10
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 4,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 10,
+    "best_epochs": [
+      11,
+      7,
+      10
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 5,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 11,
+    "best_epochs": [
+      11,
+      14,
+      11
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 1,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 13,
+    "best_epochs": [
+      12,
+      20,
+      13
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 2,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 14,
+    "best_epochs": [
+      14,
+      21,
+      7
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 3,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 12,
+    "best_epochs": [
+      10,
+      20,
+      12
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 4,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 11,
+    "best_epochs": [
+      9,
+      11,
+      15
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 5,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 13,
+    "best_epochs": [
+      13,
+      15,
+      12
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 1,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 12,
+    "best_epochs": [
+      8,
+      13,
+      12
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 2,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 15,
+    "best_epochs": [
+      16,
+      15,
+      13
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 3,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 10,
+    "best_epochs": [
+      10,
+      16,
+      7
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 4,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 12,
+    "best_epochs": [
+      10,
+      12,
+      12
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 5,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 14,
+    "best_epochs": [
+      14,
+      10,
+      14
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 1,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 11,
+    "best_epochs": [
+      12,
+      11,
+      8
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 2,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 7,
+    "best_epochs": [
+      7,
+      14,
+      7
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 3,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 12,
+    "best_epochs": [
+      8,
+      14,
+      12
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 4,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 8,
+    "best_epochs": [
+      8,
+      6,
+      12
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 5,
+    "architecture": "lstm_flatten",
+    "lr": 0.003,
+    "id": "lstm_flatten__lr_0.003",
+    "refit_epochs": 11,
+    "best_epochs": [
+      16,
+      11,
+      9
+    ]
+  }
+]

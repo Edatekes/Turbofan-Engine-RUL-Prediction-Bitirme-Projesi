@@ -1,0 +1,377 @@
+[
+  {
+    "seed": 101,
+    "fold": 1,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 88,
+    "best_epochs": [
+      50,
+      88,
+      93
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 2,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 65,
+    "best_epochs": [
+      42,
+      80,
+      65
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 3,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 81,
+    "best_epochs": [
+      84,
+      68,
+      81
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 4,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 82,
+    "best_epochs": [
+      82,
+      85,
+      71
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 5,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_32__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 32,
+    "refit_epochs": 68,
+    "best_epochs": [
+      68,
+      30,
+      75
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 1,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 96,
+    "best_epochs": [
+      82,
+      100,
+      96
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 2,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 84,
+    "best_epochs": [
+      38,
+      100,
+      84
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 3,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_32__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 32,
+    "refit_epochs": 100,
+    "best_epochs": [
+      100,
+      90,
+      100
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 4,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 100,
+    "best_epochs": [
+      100,
+      100,
+      77
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 5,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_32__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 32,
+    "refit_epochs": 98,
+    "best_epochs": [
+      98,
+      35,
+      100
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 1,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 64,
+    "best_epochs": [
+      64,
+      56,
+      85
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 2,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 64,
+    "best_epochs": [
+      41,
+      64,
+      83
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 3,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 70,
+    "best_epochs": [
+      91,
+      62,
+      70
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 4,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 87,
+    "best_epochs": [
+      100,
+      87,
+      61
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 5,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 73,
+    "best_epochs": [
+      75,
+      37,
+      73
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 1,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 91,
+    "best_epochs": [
+      63,
+      96,
+      91
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 2,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 70,
+    "best_epochs": [
+      39,
+      70,
+      90
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 3,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 86,
+    "best_epochs": [
+      76,
+      86,
+      100
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 4,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 100,
+    "best_epochs": [
+      100,
+      100,
+      73
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 5,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_32__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 32,
+    "refit_epochs": 83,
+    "best_epochs": [
+      83,
+      39,
+      86
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 1,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 100,
+    "best_epochs": [
+      69,
+      100,
+      100
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 2,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 93,
+    "best_epochs": [
+      45,
+      93,
+      100
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 3,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 91,
+    "best_epochs": [
+      76,
+      91,
+      100
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 4,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 100,
+    "best_epochs": [
+      100,
+      100,
+      81
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 5,
+    "architecture": "paralel_frm",
+    "lr": 0.001,
+    "id": "paralel_frm__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 100,
+    "best_epochs": [
+      100,
+      77,
+      100
+    ]
+  }
+]

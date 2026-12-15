@@ -1,0 +1,377 @@
+[
+  {
+    "seed": 101,
+    "fold": 1,
+    "recipe": {
+      "width": 16,
+      "dropout": 0.3,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 43,
+    "inner_best_epochs": [
+      38,
+      61,
+      43
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 2,
+    "recipe": {
+      "width": 16,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 44,
+    "inner_best_epochs": [
+      40,
+      44,
+      48
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 3,
+    "recipe": {
+      "width": 16,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 43,
+    "inner_best_epochs": [
+      38,
+      45,
+      43
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 4,
+    "recipe": {
+      "width": 16,
+      "dropout": 0.3,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 45,
+    "inner_best_epochs": [
+      45,
+      42,
+      50
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 5,
+    "recipe": {
+      "width": 16,
+      "dropout": 0.3,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 44,
+    "inner_best_epochs": [
+      44,
+      63,
+      37
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 1,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 22,
+    "inner_best_epochs": [
+      22,
+      22,
+      19
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 2,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 23,
+    "inner_best_epochs": [
+      18,
+      23,
+      23
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 3,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 19,
+    "inner_best_epochs": [
+      18,
+      19,
+      27
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 4,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 23,
+    "inner_best_epochs": [
+      23,
+      19,
+      24
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 5,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 23,
+    "inner_best_epochs": [
+      25,
+      23,
+      17
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 1,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 28,
+    "inner_best_epochs": [
+      24,
+      31,
+      28
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 2,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 27,
+    "inner_best_epochs": [
+      24,
+      27,
+      27
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 3,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 27,
+    "inner_best_epochs": [
+      24,
+      27,
+      33
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 4,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 22,
+    "inner_best_epochs": [
+      22,
+      21,
+      24
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 5,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 26,
+    "inner_best_epochs": [
+      24,
+      38,
+      26
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 1,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 24,
+    "inner_best_epochs": [
+      24,
+      28,
+      18
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 2,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.3,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 26,
+    "inner_best_epochs": [
+      20,
+      31,
+      26
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 3,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 20,
+    "inner_best_epochs": [
+      20,
+      20,
+      28
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 4,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 21,
+    "inner_best_epochs": [
+      21,
+      21,
+      25
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 5,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 25,
+    "inner_best_epochs": [
+      29,
+      24,
+      25
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 1,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 25,
+    "inner_best_epochs": [
+      25,
+      27,
+      21
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 2,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 21,
+    "inner_best_epochs": [
+      16,
+      31,
+      21
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 3,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 25,
+    "inner_best_epochs": [
+      19,
+      25,
+      26
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 4,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 24,
+    "inner_best_epochs": [
+      23,
+      24,
+      28
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 5,
+    "recipe": {
+      "width": 32,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "refit_epochs": 27,
+    "inner_best_epochs": [
+      27,
+      41,
+      20
+    ]
+  }
+]

@@ -1,0 +1,327 @@
+[
+  {
+    "seed": 101,
+    "fold": 1,
+    "architecture": "cnn_flatten",
+    "lr": 0.0001,
+    "id": "cnn_flatten__lr_0.0001",
+    "refit_epochs": 84,
+    "best_epochs": [
+      60,
+      88,
+      84
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 2,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 15,
+    "best_epochs": [
+      17,
+      15,
+      6
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 3,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 14,
+    "best_epochs": [
+      20,
+      9,
+      14
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 4,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 14,
+    "best_epochs": [
+      14,
+      14,
+      18
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 5,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 18,
+    "best_epochs": [
+      23,
+      9,
+      18
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 1,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 16,
+    "best_epochs": [
+      14,
+      16,
+      21
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 2,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 23,
+    "best_epochs": [
+      10,
+      23,
+      23
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 3,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 17,
+    "best_epochs": [
+      17,
+      24,
+      16
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 4,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 18,
+    "best_epochs": [
+      20,
+      18,
+      18
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 5,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 17,
+    "best_epochs": [
+      17,
+      19,
+      17
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 1,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 15,
+    "best_epochs": [
+      5,
+      15,
+      19
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 2,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 16,
+    "best_epochs": [
+      23,
+      16,
+      15
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 3,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 17,
+    "best_epochs": [
+      12,
+      22,
+      17
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 4,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 19,
+    "best_epochs": [
+      16,
+      21,
+      19
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 5,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 14,
+    "best_epochs": [
+      17,
+      14,
+      11
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 1,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 14,
+    "best_epochs": [
+      15,
+      13,
+      14
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 2,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 12,
+    "best_epochs": [
+      12,
+      17,
+      12
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 3,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 17,
+    "best_epochs": [
+      17,
+      18,
+      10
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 4,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 11,
+    "best_epochs": [
+      11,
+      11,
+      20
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 5,
+    "architecture": "cnn_flatten",
+    "lr": 0.0001,
+    "id": "cnn_flatten__lr_0.0001",
+    "refit_epochs": 97,
+    "best_epochs": [
+      97,
+      96,
+      100
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 1,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 12,
+    "best_epochs": [
+      11,
+      25,
+      12
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 2,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 14,
+    "best_epochs": [
+      17,
+      13,
+      14
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 3,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 14,
+    "best_epochs": [
+      14,
+      14,
+      17
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 4,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 15,
+    "best_epochs": [
+      12,
+      15,
+      23
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 5,
+    "architecture": "cnn_flatten",
+    "lr": 0.003,
+    "id": "cnn_flatten__lr_0.003",
+    "refit_epochs": 19,
+    "best_epochs": [
+      20,
+      14,
+      19
+    ]
+  }
+]

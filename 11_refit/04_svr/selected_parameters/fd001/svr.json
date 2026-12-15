@@ -1,0 +1,37 @@
+[
+  {
+    "fold": 1,
+    "parameters": {
+      "C": 10.0,
+      "epsilon": 5.0
+    }
+  },
+  {
+    "fold": 2,
+    "parameters": {
+      "C": 10.0,
+      "epsilon": 5.0
+    }
+  },
+  {
+    "fold": 3,
+    "parameters": {
+      "C": 10.0,
+      "epsilon": 5.0
+    }
+  },
+  {
+    "fold": 4,
+    "parameters": {
+      "C": 100.0,
+      "epsilon": 5.0
+    }
+  },
+  {
+    "fold": 5,
+    "parameters": {
+      "C": 10.0,
+      "epsilon": 1.0
+    }
+  }
+]

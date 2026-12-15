@@ -1,0 +1,377 @@
+[
+  {
+    "seed": 101,
+    "fold": 1,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 66,
+    "best_epochs": [
+      26,
+      66,
+      69
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 2,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_32__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 32,
+    "refit_epochs": 48,
+    "best_epochs": [
+      18,
+      93,
+      48
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 3,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 51,
+    "best_epochs": [
+      52,
+      47,
+      51
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 4,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_32__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 32,
+    "refit_epochs": 78,
+    "best_epochs": [
+      91,
+      78,
+      45
+    ]
+  },
+  {
+    "seed": 101,
+    "fold": 5,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_32__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 32,
+    "refit_epochs": 64,
+    "best_epochs": [
+      64,
+      16,
+      75
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 1,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_32__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 32,
+    "refit_epochs": 100,
+    "best_epochs": [
+      55,
+      100,
+      100
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 2,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 82,
+    "best_epochs": [
+      20,
+      100,
+      82
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 3,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_32__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 32,
+    "refit_epochs": 92,
+    "best_epochs": [
+      100,
+      76,
+      92
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 4,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 99,
+    "best_epochs": [
+      100,
+      99,
+      48
+    ]
+  },
+  {
+    "seed": 211,
+    "fold": 5,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_32__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 32,
+    "refit_epochs": 97,
+    "best_epochs": [
+      97,
+      18,
+      100
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 1,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 35,
+    "best_epochs": [
+      35,
+      31,
+      47
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 2,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 37,
+    "best_epochs": [
+      22,
+      37,
+      51
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 3,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 50,
+    "best_epochs": [
+      54,
+      42,
+      50
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 4,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 55,
+    "best_epochs": [
+      83,
+      55,
+      40
+    ]
+  },
+  {
+    "seed": 307,
+    "fold": 5,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 46,
+    "best_epochs": [
+      47,
+      19,
+      46
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 1,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 61,
+    "best_epochs": [
+      47,
+      69,
+      61
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 2,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_32__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 32,
+    "refit_epochs": 28,
+    "best_epochs": [
+      23,
+      28,
+      62
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 3,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 66,
+    "best_epochs": [
+      66,
+      54,
+      91
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 4,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 75,
+    "best_epochs": [
+      84,
+      75,
+      50
+    ]
+  },
+  {
+    "seed": 1001,
+    "fold": 5,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 71,
+    "best_epochs": [
+      71,
+      18,
+      72
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 1,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 73,
+    "best_epochs": [
+      45,
+      95,
+      73
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 2,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 65,
+    "best_epochs": [
+      31,
+      93,
+      65
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 3,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 71,
+    "best_epochs": [
+      73,
+      59,
+      71
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 4,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 67,
+    "best_epochs": [
+      92,
+      67,
+      60
+    ]
+  },
+  {
+    "seed": 2030,
+    "fold": 5,
+    "architecture": "paralel",
+    "lr": 0.001,
+    "id": "paralel__h_16__lr_0.001__wd_1e-05",
+    "weight_decay": 1e-05,
+    "hidden": 16,
+    "refit_epochs": 71,
+    "best_epochs": [
+      71,
+      43,
+      93
+    ]
+  }
+]
