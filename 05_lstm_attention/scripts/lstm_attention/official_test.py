@@ -27,6 +27,9 @@ def windows(raw,labels,values,conditions):
     return np.stack(xs),pd.DataFrame(rows)
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--dataset',choices=['fd001','fd002','fd004'],required=True);ap.add_argument('--architecture',choices=ARCHS,required=True);ap.add_argument('--out',type=Path,help='Test sonuçlarının yazılacağı klasör');ap.add_argument('--training-dir',type=Path,help='Tamamlanmış eğitimin sonuç klasörü');a=ap.parse_args()
+    dest = (a.out or REPO / "runs" / "test" / a.dataset / a.architecture).resolve()
+    if dest.is_relative_to(REPO.parent) and not dest.is_relative_to(REPO / "runs"):
+        ap.error("Depo içindeki test çıktıları yalnızca bu modelin runs/ klasörüne yazılabilir.")
     package=REPO/'experiments'/a.dataset/'lstm_attention_163216'/a.architecture
     out=a.training_dir or REPO/'results'/a.dataset/'lstm_attention_163216'/a.architecture
     sys.path.insert(0,str(package/'src'))
@@ -56,7 +59,7 @@ def main():
     assert raw.shape==({'fd001':13096,'fd002':33991,'fd004':41214}[a.dataset],26) and labels.shape==(n,)
     assert np.isfinite(raw).all() and np.isfinite(labels).all() and (labels>=0).all()
     assert np.array_equal(np.unique(raw[:,0]),np.arange(1,n+1))
-    dest=a.out or REPO/'runs'/a.dataset/a.architecture/'official_test';dest.mkdir(parents=True,exist_ok=True)
+    dest.mkdir(parents=True,exist_ok=True)
     frames=[];metrics=[];provenance=[];conds=[]
     selected=json.loads((out/'selected_models.json').read_text());assert len(selected)==25
     with e.RunLock(dest):

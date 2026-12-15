@@ -21,16 +21,17 @@ Sensörler: 2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,20,21. Onaylanmış FD002 seç
 
 ## Tam eğitimden sonra resmî test
 
-Kayıtlı sonuçlar doğrudan kullanılabilir. Yeni eğitimlerde eğitim klasörünü `--training-dir` ile belirtin. Her deneyin `verification.json` dosyası başarılı olmalıdır. Aşağıdaki komutlar mevcut dış-fold checkpointlerini kullanır; yeni eğitim yapmaz:
+Bu komutlar yukarıdaki eğitim dizinini kullanır. Her deneyin `verification.json` dosyası başarılı olmalıdır. Aşağıdaki komutlar mevcut dış-fold checkpointlerini kullanır; yeni eğitim yapmaz:
 
 ```bash
 for model in lstm_flatten lstm_self_attention_flatten lstm_self_attention_pooling lstm_self_attention_last; do
-  python scripts/lstm_attention/official_test.py --dataset fd002 --architecture "$model"
+  python scripts/lstm_attention/official_test.py --dataset fd002 --architecture "$model" --training-dir "runs/fd002/lstm_attention_163216/$model" --out "runs/test/fd002/$model"
 done
 python scripts/lstm_attention/report_test.py --dataset fd002
-python scripts/lstm_attention/report_project.py
 ```
 
 Test kaynakları `../01_veri_yukleme/data/raw/CMAPSSData/test_FD002.txt` ve aynı klasördeki `RUL_FD002.txt` dosyalarıdır. Dosya SHA256 kayıtları test doğrulama dosyasında bulunur. `official_last` motor başına son gözlem tahminini, `stride5` bütün uygun 40,45,50,... bitişli pencereleri raporlar. Kısa geçmişlerin doldurulma yöntemi test raporunda açıklanmıştır. Her modelin koşul bazlı eğitim/test tabloları, grafikler ve sonuç notebookları kendi sonuç klasöründedir.
 
 Aktif LSTM ayarları her deneyin `config/experiment.json` ve `config/model_shapes.json` dosyalarındadır.
+
+Yerel karşılaştırmalar `runs/local_reports/` altında ayrı klasörlere yazılır. [Üç kümenin genel raporu](../../../README.md#yerel-sonuçları-karşılaştırma) için her kümede yalnızca bir eğitim dizini düzeni kullanın.

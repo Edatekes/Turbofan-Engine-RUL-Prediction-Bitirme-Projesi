@@ -9,7 +9,7 @@ import pandas as pd
 import torch
 import matplotlib.pyplot as plt
 REPO=Path(__file__).resolve().parents[2]
-from layout import format_markdown, ARCHS, experiment_name, training_dir, result_dir
+from layout import format_markdown, ARCHS, experiment_name, training_dir
 def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def windows(raw,labels,values,conditions):
     xs=[];rows=[]
@@ -29,6 +29,9 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('--dataset',choices=['fd001','fd002','fd004'],required=True);ap.add_argument('--architecture',choices=ARCHS,required=True);ap.add_argument('--out',type=Path,help='Bu mimarinin test çıktıları için dizin')
     ap.add_argument('--training-dir',type=Path,help='Yerel CNN eğitiminin doğrulanmış çıktı klasörü')
     a=ap.parse_args()
+    dest = (a.out or REPO / "runs" / "test" / a.dataset / a.architecture).resolve()
+    if dest.is_relative_to(REPO.parent) and not dest.is_relative_to(REPO / "runs"):
+        ap.error("Depo içindeki test çıktıları yalnızca bu modelin runs/ klasörüne yazılabilir.")
     import importlib.util
     archive_name=experiment_name(a.dataset,a.architecture);out=a.training_dir or training_dir(a.dataset,a.architecture)
     spec=importlib.util.spec_from_file_location('archive_adapter',REPO/'scripts'/a.dataset/'attention_experiment.py')
@@ -60,7 +63,7 @@ def main():
     assert raw.shape==({'fd001':13096,'fd002':33991,'fd004':41214}[a.dataset],26) and labels.shape==(n,)
     assert np.isfinite(raw).all() and np.isfinite(labels).all() and (labels>=0).all()
     assert np.array_equal(np.unique(raw[:,0]),np.arange(1,n+1))
-    dest=a.out or result_dir(a.dataset,a.architecture);dest.mkdir(parents=True,exist_ok=True)
+    dest.mkdir(parents=True,exist_ok=True)
     frames=[];metrics=[];provenance=[];conds=[]
     selected=[v for v in json.loads((out/'selected_models.json').read_text()) if v['architecture']==a.architecture];assert len(selected)==25
     assert {(v['seed'],v['fold']) for v in selected}=={(seed,fold) for seed in [101,211,307,1001,2030] for fold in range(1,6)}

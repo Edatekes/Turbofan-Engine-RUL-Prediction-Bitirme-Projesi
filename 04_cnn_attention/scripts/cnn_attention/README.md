@@ -25,3 +25,26 @@ Diğer CNN deneyleri için yukarıdaki iki eğitim komutunda küme, deney adı v
 | fd002, fd004 | cnn_attention_4model | Yukarıdaki dört mimari |
 
 Yerel eğitim için `run` doğrulamayı da yapar. Sonradan yalnızca yeniden denetlemek için aynı parametrelerle `verify` kullanın. `check` ve eğitim dizini verilmeden yapılan test eksiksiz eğitim arşivi bekler. Bu depoda özet sonuçlar bulunur.
+
+## Yerel sonuçları karşılaştırma
+
+Bir kümenin dört mimarisi için resmî testleri tamamlayın. Her mimarinin test çıktısını
+`04_cnn_attention/runs/test/<küme>/<mimari>/` altında tutun. Tek küme için örnek komut aşağıdadır.
+FD002 ve FD004 için küme adını değiştirin.
+
+```bash
+python 04_cnn_attention/scripts/cnn_attention/report_test.py --dataset fd001
+```
+
+Üç kümenin tüm eğitimleri ve testleri tamamlandığında genel karşılaştırmayı oluşturun.
+
+```bash
+python 04_cnn_attention/scripts/cnn_attention/report_project.py
+```
+
+Her çalıştırma `04_cnn_attention/runs/local_reports/` altında model ailesi, kapsam, UTC tarihi,
+saat ve benzersiz kimlik içeren yeni bir klasör oluşturur. Komut, rapor yolunu ekrana yazar.
+Tek küme için `OFFICIAL_TEST_REPORT.md`, üç küme için `YEREL_KARSILASTIRMA.md`
+dosyasını açın. CSV tabloları ve ayrıntılı grafikler aynı rapor klasöründedir.
+Genel rapor eğitim kayıtlarıyla ağırlıkları ve ölçekleyicileri de doğrular.
+Eksik girdilerde işlem durur. Yayımlanmış sonuçlar ve önceki raporlar korunur.

@@ -31,11 +31,13 @@ Dört eğitim/doğrulama ve koşul raporu tamamlandıktan sonra mevcut25checkpoi
 
 ```bash
 for model in lstm_flatten lstm_self_attention_flatten lstm_self_attention_pooling lstm_self_attention_last; do
-  python scripts/lstm_attention/official_test.py --dataset fd004 --architecture "$model"
+  python scripts/lstm_attention/official_test.py --dataset fd004 --architecture "$model" --training-dir "runs/fd004/lstm_attention_163216/$model" --out "runs/test/fd004/$model"
 done
 python scripts/lstm_attention/report_test.py --dataset fd004
 ```
 
 `official_last`: motor başına son gözlem tahmini; kısa geçmişler ilk gözlem sola tekrarlanarak40a doldurulur. `stride5`:40,45,50,... bitişli pencereler;40tan kısa motorlar bu skorda bulunmaz. Resmî son RUL dosyası kullanılır; ara hedef=son RUL+gözlem uzunluğu−pencere bitişi, ardından cap125. Kayıtlı scalerlarla ters standardizasyon yapılır.
 
-Her seedde beş modelin ayrı skorları ortalanır; sonra beş seed ortalaması/örnek standart sapması verilir. Ensemble tahmin skoru değildir. Sonuçlar `results/fd004/lstm_attention_163216/<mimari>/` altındadır; resmî test kendi `official_test/` klasöründedir. FD001, FD002 ve önceki CNN deneyleri korunur.
+Her seedde beş modelin ayrı skorları ortalanır; sonra beş seed ortalaması/örnek standart sapması verilir. Ensemble tahmin skoru değildir. Yerel testler `runs/test/fd004/<mimari>/` altında saklanır.
+
+Yerel karşılaştırmalar `runs/local_reports/` altında ayrı klasörlere yazılır. [Üç kümenin genel raporu](../../../README.md#yerel-sonuçları-karşılaştırma) için her kümede yalnızca bir eğitim dizini düzeni kullanın.
