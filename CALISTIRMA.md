@@ -1,5 +1,7 @@
 # Deneyleri yeniden çalıştırma
 
+Bu kılavuz tam eğitim içindir. Hiperparametre aramasını atlamak için [refit kılavuzunu](11_refit/README.md) izleyin. Refit komutlarını `11_refit/` klasöründe çalıştırın. Ana projenin `pytest` kontrolü refit klasörünü kapsamaz. Refit dosyalarını ve seçim kayıtlarını eğitim başlatmadan doğrulamak için bu klasörde `python run.py verify` komutunu çalıştırın.
+
 Önce [kurulum ve veri hazırlığını](README.md) tamamlayın. Her kod bloğu depo kökünde başlar. Linux’ta Bash, Windows’ta Git Bash kullanın ve hata alınırsa sonraki adıma geçmeyin. Python'un doğrulama kontrollerini kapatan `-O` seçeneğini kullanmayın. Eğitimler uzun sürebilir. Bazı `preflight` komutları da kısa eğitim yapar. Yalnızca sonuçları okumak için [genel tabloyu](GENEL_SONUCLAR.md) açın.
 
 Yeniden üretim için ayrı bir çalışma kopyası kullanın. Özellikle sürekli öğrenmede rapor komutları mevcut özetleri yerel sonuçlarla günceller. Farklı koşuların çıktılarını birleştirmeyin. Ortam ve donanım değişirse süreler, ağırlıklar ve sayısal sonuçlar değişebilir.

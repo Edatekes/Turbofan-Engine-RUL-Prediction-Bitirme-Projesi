@@ -6,6 +6,15 @@ Bir uçak motorunun sensör geçmişinden kalan çalışma süresini çevrim cin
 
 Tabloları, grafikleri ve sonuç defterlerini incelemek için eğitim gerekmez. Depoda kaynak kodu, deney ayarları, motor bölmeleri ve seçilmiş sonuçlar bulunur. Ham veri, eğitilmiş modeller, ara kayıtlar ve model başına tahmin dosyaları yerelde oluşturulur. Sonuç tabloları tek başına tahmin üretmek için yeterli değildir.
 
+## Çalıştırma seçenekleri
+
+| Yöntem | Eğitim ve resmî test |
+|---|---|
+| [Tam eğitim](CALISTIRMA.md) | Hiperparametre aramasını ve model seçimini tekrarlayın, ardından modelleri eğitip resmî test verisiyle değerlendirin. |
+| [Refit](11_refit/README.md) | Arama aşamasını atlayın. Her dış kat için önceden seçilmiş ayarlarla yeni bir model eğitip resmî test verisiyle değerlendirin. |
+
+Sürekli öğrenme deneyleri yalnızca tam eğitim kapsamında çalıştırılır.
+
 ## Kurulum ve veriyi hazırlama
 
 Komutları depo kökünden çalıştırın. CPU ortamı için 64 bit Python 3.12 kullanın. Windows 10/11 üzerinde WSL gerekmez. Uzun çıktı yolları için depoyu kısa bir dizine açın (örneğin `C:\RUL`).

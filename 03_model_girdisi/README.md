@@ -16,6 +16,8 @@ Her pencere tek bir motorun zaman sırasındaki 40 çevrimini içerir. Hedef, pe
 
 Eğitim adımı 5 olduğunda pencere sonları 40, 45, 50… şeklinde ilerler. Adım 1 olduğunda 40, 41, 42… şeklinde ilerler. SVR ve Gradient Boosting bu nedenle aynı motor geçmişinden daha fazla eğitim örneği üretir. Bu iki model her pencereyi en eski çevrimden en yeniye doğru tek bir vektöre dönüştürür. [Genel sonuçlar](../GENEL_SONUCLAR.md) her resmî test motorunun son gözlemindeki hatayı gösterir.
 
+**FD001’de aday pencereler ve eğitim adımı.** CNN, LSTM, GRU ve CNN–LSTM için önce her çevrimde 40 çevrimlik bir aday pencere oluşturulur. Bazı yapılandırmalarda görülen `stride: 1` bu aşamayı belirtir. Eğitim için her motorda yalnızca 40, 45, 50… çevrimlerinde biten pencereler seçilir. Bu nedenle tabloda eğitim adımı 5’tir.
+
 ## Sensör sırası ve ölçekleme
 
 | Bağımsız deneyler | Sensör numaraları, girdi sırasıyla |
