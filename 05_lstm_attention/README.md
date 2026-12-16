@@ -1,10 +1,31 @@
 # LSTM ve dikkat mekanizmaları
 
-[Veri hazırlığından](../README.md) sonra bu klasörde çalışın. Örnek FD001 ve LSTM Flatten içindir.
+[Veri hazırlığından](../README.md) sonra komutları etkin Python ortamında `05_lstm_attention/` klasöründen çalıştırın. Örnek FD001 ve LSTM Flatten içindir. [Hazır sonuçları](../GENEL_SONUCLAR.md) okumak için eğitim gerekmez.
+
+## Eğitim
+
+`preflight` kısa eğitim denemeleri yapar. `run` tam eğitimin ardından aynı çıktı dizininde doğrulama yapar ve rapor üretir. Eğitim tamamlandıysa bu bloğu atlayın.
 
 ```bash
 python experiments/fd001/lstm_attention_163216/lstm_flatten/scripts/pipeline.py preflight --out runs/fd001/lstm_flatten
 python experiments/fd001/lstm_attention_163216/lstm_flatten/scripts/pipeline.py run --out runs/fd001/lstm_flatten
+```
+
+## Tamamlanmış eğitimi yeniden doğrulama
+
+`verify` kayıtlı modelleri ve ölçekleyicileri denetler, dış değerlendirme tahminlerini kontrol eder. Eğitim başlatmaz. `run` başarıyla tamamlandıysa bu adım isteğe bağlıdır.
+
+```bash
+python experiments/fd001/lstm_attention_163216/lstm_flatten/scripts/pipeline.py verify --out runs/fd001/lstm_flatten
+```
+
+Hem `verify --out` hem de resmî testteki `--training-dir` için eğitimde kullandığınız dizini verin. Alt deney kılavuzlarındaki uzun yolu kullandıysanız örneğin `runs/fd001/lstm_attention_163216/lstm_flatten` dizinini iki komutta da kullanın. Aynı deneyi iki farklı dizine kaydetmeyin.
+
+## Resmî test
+
+Doğrulama başarılı olduktan sonra aşağıdaki komut 25 dış modelle tahmin üretir. Yeniden eğitim yapmaz. Testte `--out` ayrı bir sonuç klasörüdür.
+
+```bash
 python scripts/lstm_attention/official_test.py --dataset fd001 --architecture lstm_flatten --training-dir runs/fd001/lstm_flatten --out runs/test/fd001/lstm_flatten
 ```
 
