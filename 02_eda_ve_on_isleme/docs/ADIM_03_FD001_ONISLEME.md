@@ -1,68 +1,49 @@
 # Adım 3 — FD001 sensör seçimi ve veri hazırlama
 
-Bu aşama, EDA sonrasında kullanıcının onayladığı 14 sensörlü FD001 tablosunu
-hazırlar. Ölçekleme, veri bölme, pencereleme veya model eğitimi yapmaz.
+Bu adım, keşifsel veri analizinden (EDA) sonra FD001 eğitim verisinden 14 sensörlü bir tablo oluşturur. Her satır, bir motorun tek bir çevrimindeki ölçümlerini ve o çevrimde kalan faydalı ömrünü (RUL) içerir.
 
-## Sabitlenen seçim
+## Sensör seçimi
 
-Model özellikleri, sırasıyla:
+FD001 eğitim verisinde 1, 5, 10, 16, 18 ve 19 numaralı sensörler sabit değer aldığı için çıkarıldı. Yalnızca iki farklı değer alan 6 numaralı sensör de deney kapsamı dışında bırakıldı. Bu çalışmada 14 ve 15 sensörlü modeller karşılaştırılmadığı için sensör 6’nın tahmin başarısına katkısı hakkında genel bir çıkarım yapılamaz. Üç çalışma ayarı sütunu model girdisine dahil edilmedi.
+
+Model girdisindeki sensör sırası aşağıdaki gibidir.
 
 ```text
 sensor_2, sensor_3, sensor_4, sensor_7, sensor_8, sensor_9, sensor_11,
 sensor_12, sensor_13, sensor_14, sensor_15, sensor_17, sensor_20, sensor_21
 ```
 
-FD001'de sabit sensör 1, 5, 10, 16, 18, 19 çıkarıldı. İki değerli sensör 6 da
-kullanıcının kararıyla çıkarıldı; ayrıca 14–15 sensör karşılaştırması yapılmayacak.
-Bu karar sensör 6'nın her koşulda bilgisiz olduğu iddiası değildir.
-Üç operation setting kolonu model girdisinde bulunmaz.
-
 ## Hazırlanan tablo
 
-`data/processed/fd001/train_FD001_prepared.csv.gz`:
+`02_eda_ve_on_isleme/data/processed/fd001/train_FD001_prepared.csv.gz` dosyası **100 motora ait 20.631 satır ve 17 sütun** içerir.
 
 | Rol | Sütunlar |
 |---|---|
 | Kayıt anahtarları | `unit_number`, `time_in_cycles` |
-| Model girdileri | Yukarıdaki 14 sensör; özgün değerler ve sabit sıra |
-| Hedef | `RUL`; motorun son çevrimi − mevcut çevrim, tavansız |
+| Model girdileri | `FEATURES` listesindeki 14 sensörün özgün değerleri |
+| Hedef | `RUL` (motorun son çevrimi − mevcut çevrim) |
 
-Toplam **17 sütun, 20.631 satır, 100 motor**. Motor/çevrim ve RUL sütunları
-modelin özellikleri değildir. İleride `X` yalnız `FEATURES` listesinden seçilecek;
-tablonun bütün sütunları topluca modele verilmeyecek.
+Motor kimliği, çevrim numarası ve hedef, modelin girdi özellikleri arasında yer almaz. Bu aşamada RUL’a üst sınır uygulanmaz. Ham RUL değerleri 0–361 çevrim arasındadır.
 
-Ham RUL, EDA ile aynı doğrulanmış fonksiyonla hesaplanır. RUL aralığı 0–361'dir.
-Motorlar ayrılmadan bu hedefin hesaplanması, tamamlanmış eğitim motorunun kendi
-ömründen etiket üretmektir; scaler veya başka bir model ön işlemesi öğrenilmez.
-Resmî test geçmişlerine bu hesap uygulanmaz; bu komut yalnız FD001 train okur.
+Betik yalnızca `train_FD001.txt` dosyasını okur. EDA ile aynı fonksiyonu kullanarak her eğitim motorunun etiketlerini kendi tamamlanmış çalışma geçmişinden hesaplar. Bu işlem motorlar ayrılmadan yapılır ve veriden herhangi bir ölçekleme parametresi öğrenilmez. Resmî test verileri bu hesaplamaya girmez.
 
 ## Çalıştırma ve kontroller
 
-Veri yükleme adımı hazırken repo kökünde:
+[Kurulumu ve veri indirme adımını](../../README.md) tamamlayın. Etkin Python ortamında depo kökünden çalıştırın.
 
 ```bash
-source .venv/bin/activate
-python src/fd001_preprocessing.py
-python -m pytest tests/test_fd001_preprocessing.py -q
+python 02_eda_ve_on_isleme/src/fd001_preprocessing.py
+python -m pytest 02_eda_ve_on_isleme/tests/test_fd001_preprocessing.py -q
 ```
 
-Bu adımın üretim kodu yalnız temel `requirements.txt` bağımlılıklarını kullanır.
-Test için EDA aşamasındaki `pytest` kurulumu kullanılabilir. Eksik ham dosya,
-yanlış SHA-256 veya bozuk veri yapısı hata verir; burada otomatik indirme yapılmaz.
+Gerekli paketler [requirements.txt](../../requirements.txt) dosyasında listelenir. Betik otomatik indirme yapmaz. Ham dosya eksikse, SHA-256 değeri uyuşmazsa veya veri yapısı geçersizse işlem durur.
 
-Kod, seçilmiş sensörleri ve anahtarları ham girdiyle birebir karşılaştırır.
-Kaydedilen tablo tekrar okunup tam eşitlik doğrulanır. Motor başına son RUL'nin
-sıfır ve her çevrimde bir azalma olduğu kontrol edilir. CSV kayan nokta değerlerini
-koruyacak biçimde yazılır ve `float_precision='round_trip'` ile doğrulanır.
-Sabit gzip zamanı aynı girdide aynı çıktı hash'ini üretir.
+- Kayıt anahtarları ve sensör değerleri ham veriyle birebir karşılaştırılır.
+- Her motor için RUL’un her çevrimde bir azaldığı ve son çevrimde sıfıra ulaştığı doğrulanır.
+- CSV dosyası `float_precision='round_trip'` ile yeniden okunur ve tablonun tam eşitliği sınanır. Tekrarlanabilirlik için gzip zaman damgası sabitlenir.
 
-Sonuçlar: `reports/fd001_preprocessing.json`. Tablo `data/` altında olduğundan
-Git'e eklenmez; kod ve doğrulama raporu saklanır. Komut yeniden çalıştırıldığında
-bu adımın üretilmiş tablo/raporu yenilenir, ham veri değişmez.
+Hazırlanan tablo yerelde tutulur ve Git’e eklenmez. Betik her çalıştırıldığında üretilen tabloyu ve `02_eda_ve_on_isleme/reports/fd001_preprocessing.json` doğrulama raporunu yeniler. Ham veri değişmez.
 
-## Bu adımda yapılmayanlar
+## Kapsam
 
-Scaler fit veya transform; 5-fold ayrımı; hedef tavanı; pencere oluşturma;
-yumuşatma; aykırı değer kırpma; satır silme; ek özellik; model eğitimi yoktur.
-Bunlardan scaler/cross-validation, RUL tavanı ve pencere uzunluğu modelleme
-adımında ele alınacaktır. FD002–FD004 için hazırlık yapılmadı.
+Bu betik yalnızca FD001’i hazırlar. Satır silme, yumuşatma, aykırı değer kırpma, ek özellik üretme veya model eğitimi yapmaz. Beş dış bölmenin oluşturulması, ölçekleme, RUL üst sınırı ve pencereleme ayrı adımlardır. Ayrıntılar [model girdileri belgesinde](../../03_model_girdisi/README.md) açıklanır.

@@ -1,17 +1,38 @@
-# FD002 — dört CNN okuma yöntemi
+# FD002 — Dört CNN mimarisinin karşılaştırılması
 
-Kaynaklar eğitimde kullanılan halleriyle korunur. Orijinal package_manifest.json kaynak paket kimliğidir; Colab notebook'u, yükleme hücreleri ve yinelenen hamveri taşınmadığından manifestteki her dosyanın bu arşivde bulunduğu iddia edilmez. Depo giriş betiği ilgili kaynak/config dosyalarını ve ortak hamveriyi doğrular.
+Bu deneyde CNN + Flatten, CNN + Self-Attention + Flatten, CNN + Self-Attention + Attention Pooling ve CNN + Self-Attention + son zaman konumu karşılaştırılır. Model seçimi iç doğrulama sonuçlarına dayanır. Dış değerlendirme skorlarıyla yeniden seçim yapılmaz.
 
-04_cnn_attention klasöründe:
+[Çapraz doğrulama raporu](../../../reports/fd002/cnn_attention_4model.md) · [Resmî test sonuçları](../../../results/fd002/cnn_attention_4model/official_test/OFFICIAL_TEST_REPORT.md)
+
+## Yerel eğitim
+
+[Kurulum ve veri hazırlığını](../../../../README.md) tamamlayın. Tüm komutları depo kökünden çalıştırın. Giriş betiği kaynak kodunu, deney ayarlarını ve `01_veri_yukleme/data/raw/CMAPSSData/train_FD002.txt` dosyasını doğrular. `package_manifest.json` özgün deney paketini tanımlar. Ham veriler ve ayrıntılı eğitim kayıtları yerelde oluşturulur.
+
+Önce `preflight` ile kısa eğitim ve kesinti sonrası devam kontrollerini çalıştırın. Ardından `run` tam eğitimi, doğrulamayı ve raporlamayı yürütür. Çıktılar `04_cnn_attention/runs/fd002_cnn4/` altında tutulur. Hazır sonuçların bulunduğu `results/` klasörünü çıktı dizini olarak kullanmayın.
+
 ```bash
-python scripts/fd002/attention_experiment.py check --experiment cnn_attention_4model
-python scripts/fd002/attention_experiment.py verify --experiment cnn_attention_4model
+python 04_cnn_attention/scripts/fd002/attention_experiment.py preflight --experiment cnn_attention_4model --out 04_cnn_attention/runs/fd002_cnn4
+python 04_cnn_attention/scripts/fd002/attention_experiment.py run --experiment cnn_attention_4model --out 04_cnn_attention/runs/fd002_cnn4
 ```
-Yeni eğitim için farklı çıktı dizini kullanın:
-```bash
-python scripts/fd002/attention_experiment.py preflight --experiment cnn_attention_4model --out data/runs/fd002_cnn4
-python scripts/fd002/attention_experiment.py run --experiment cnn_attention_4model --out data/runs/fd002_cnn4
-```
-Model, kayıp, erken durdurma ve seçim kodu değişmeden çalışır. Hamveri, ortak ../01_veri_yukleme/data/raw/CMAPSSData/train_FD002.txt yolundan alınır. Dış skora göre yeniden seçim yapılmaz. Nihai rapor reports/fd002/cnn_attention_4model.md yolundadır.
 
-İç eğitim gruplarını iki süreçte yürütmek için önce yukarıdaki `preflight` komutuna `--out runs/fd002_cnn4` verin. Ardından `python experiments/fd002/cnn_attention_4model/provenance/parallel_execution.py` çalıştırın.
+### İsteğe bağlı paralel eğitim
+
+İç eğitim gruplarını iki süreçte yürütmek için aynı `preflight` adımından sonra tam eğitimi aşağıdaki betikle başlatın. Betik doğrudan `04_cnn_attention/runs/fd002_cnn4/` dizinini kullanır. Bu yolu seçerseniz yukarıdaki `run` komutunu ayrıca çalıştırmayın.
+
+```bash
+python 04_cnn_attention/experiments/fd002/cnn_attention_4model/provenance/parallel_execution.py
+```
+
+## Tamamlanmış eğitimi doğrulama
+
+Aşağıdaki komut yalnızca **tamamlanmış yerel eğitim** için kullanılır. Yeni eğitim başlatmaz. `--out` eğitimde kullanılan dizini göstermelidir.
+
+```bash
+python 04_cnn_attention/scripts/fd002/attention_experiment.py verify --experiment cnn_attention_4model --out 04_cnn_attention/runs/fd002_cnn4
+```
+
+`check` ve `--out` verilmeden çalıştırılan `verify`, `results/` altında tam eğitim arşivi arar. Depodaki özetler bu arşivin tüm dosyalarını içermez.
+
+## Resmî test
+
+[Resmî test ve karşılaştırma kılavuzunu](../../../scripts/cnn_attention/README.md) izleyin. Dört mimariyi ayrı ayrı test edin. Her biri için `--dataset fd002` ve `--training-dir 04_cnn_attention/runs/fd002_cnn4` kullanın. Test çıktıları için `04_cnn_attention/runs/test/fd002/` altında her mimariye ayrı bir klasör verin.
