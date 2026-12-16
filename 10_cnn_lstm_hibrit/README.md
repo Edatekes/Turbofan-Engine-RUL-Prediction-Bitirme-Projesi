@@ -4,6 +4,17 @@
 
 Hazır sonuçları incelemek için eğitim gerekmez. Yerel deney için [veri hazırlığını](../README.md) tamamlayın ve aşağıdaki komutları etkin Python ortamında `10_cnn_lstm_hibrit/` klasöründen çalıştırın.
 
+## Mimariye göre hazır sonuçlar
+
+| Mimari | FD001 | FD002 |
+| --- | --- | --- |
+| Sıralı | [Dış doğrulama](fd001/01_sirali/results/reports/sirali.md) · [Resmî test](fd001/01_sirali/results/official_test/report.md) | [Dış doğrulama](fd002/01_sirali/results/reports/sirali.md) · [Resmî test](fd002/01_sirali/results/official_test/report.md) |
+| Paralel | [Dış doğrulama](fd001/02_paralel/results/reports/paralel.md) · [Resmî test](fd001/02_paralel/results/official_test/report.md) | [Dış doğrulama](fd002/02_paralel/results/reports/paralel.md) · [Resmî test](fd002/02_paralel/results/official_test/report.md) |
+| Paralel + FRM | [Dış doğrulama](fd001/03_paralel_frm/results/reports/paralel_frm.md) · [Resmî test](fd001/03_paralel_frm/results/official_test/report.md) | [Dış doğrulama](fd002/03_paralel_frm/results/reports/paralel_frm.md) · [Resmî test](fd002/03_paralel_frm/results/official_test/report.md) |
+| Paralel + CBAM | [Dış doğrulama](fd001/04_paralel_cbam/results/reports/paralel_cbam.md) · [Resmî test](fd001/04_paralel_cbam/results/official_test/report.md) | [Dış doğrulama](fd002/04_paralel_cbam/results/reports/paralel_cbam.md) · [Resmî test](fd002/04_paralel_cbam/results/official_test/report.md) |
+
+## Deney betikleri
+
 | Mimari | FD001 betikleri | FD002 betikleri |
 |---|---|---|
 | Sıralı | [01_sirali](fd001/01_sirali/scripts/) | [01_sirali](fd002/01_sirali/scripts/) |

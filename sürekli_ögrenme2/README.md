@@ -4,6 +4,14 @@
 
 CL01, CL02 ve CL03 yöntemleri FD001 → FD002 → FD003 → FD004 sırasını izler. FD001’in 14 sensörü ve hedef ölçekleyicisi sabittir. Her görevin sensör ölçekleyicisi ilgili bölmenin eğitim motorlarından öğrenilir. FD002 ve FD004’te ölçekleme çalışma koşuluna göre yapılır.
 
+## Yöntemler ve hazır sonuçlar
+
+| Bölüm | Kapsam | Hazır sonuçlar |
+| --- | --- | --- |
+| [Temel yöntemler](01_temel_yontemler/) | CL01 ardışık ince ayar, CL02 çevrimiçi EWC, CL03 eşit olasılıklı replay | [Dış doğrulama](01_temel_yontemler/reports/REPORT.md) · [Notebook](01_temel_yontemler/reports/RESULTS.ipynb) |
+| [Resmî test](02_resmi_test/) | Her aşamada görülen görevlerde son gözlem ve beş çevrim aralıklı pencere değerlendirmesi | [Test raporu](02_resmi_test/reports/REPORT.md) · [Notebook](02_resmi_test/RESULTS.ipynb) |
+| [Ölçekleme karşılaştırması](02_resmi_test/compare.py) | Aynı üç yöntemde sabit ve göreve özgü sensör ölçekleme | [Eşleşmiş sonuçlar](02_resmi_test/reports/COMPARISON.md) |
+
 ## Başlangıç ve girdi kontrolü
 
 Hazır raporlar eğitim gerektirmez. Yerel deney için [veri hazırlığını](../README.md) ve [FD001 CNN Self-Attention Last eğitimini](../04_cnn_attention/scripts/cnn_attention/README.md) tamamlayın. Birinci sürekli öğrenme deneyinde kullandığınız FD001 kayıtları hazırsa aynı kayıtları kullanın. Yarım kalan zincirin başlangıç kayıtlarını değiştirmeyin.

@@ -4,6 +4,17 @@ Bu klasör tek başına taşınabilir. Python bağımlılıkları kurulduktan ve
 
 Her deney, daha önce iç doğrulamada seçilmiş ayarlarla **dış katın eğitim motorlarında yeni bir model** eğitir. Hiperparametre araması ve epoch seçimi tekrarlanmaz. Beş dış katın her biri kendi eğitim motorlarını ve kendi ölçekleyicisini kullanır. Tüm motorları birleştirerek tek model eğitilmez. Sürekli öğrenme deneyleri kapsam dışındadır.
 
+## Seçilmiş hiperparametreler
+
+| Model kılavuzu | FD001 | FD002 | FD004 |
+| --- | --- | --- | --- |
+| [CNN](01_cnn_attention/README.md) | [FD001](01_cnn_attention/selected_parameters/fd001/) | [FD002](01_cnn_attention/selected_parameters/fd002/) | [FD004](01_cnn_attention/selected_parameters/fd004/) |
+| [LSTM](02_lstm_attention/README.md) | [FD001](02_lstm_attention/selected_parameters/fd001/) | [FD002](02_lstm_attention/selected_parameters/fd002/) | [FD004](02_lstm_attention/selected_parameters/fd004/) |
+| [GRU](03_gru/README.md) | [FD001](03_gru/selected_parameters/fd001/) | [FD002](03_gru/selected_parameters/fd002/) | [FD004](03_gru/selected_parameters/fd004/) |
+| [SVR](04_svr/README.md) | [FD001](04_svr/selected_parameters/fd001/) | [FD002](04_svr/selected_parameters/fd002/) | [FD004](04_svr/selected_parameters/fd004/) |
+| [Gradient Boosting](05_gradient_boosting/README.md) | [FD001](05_gradient_boosting/selected_parameters/fd001/) | [FD002](05_gradient_boosting/selected_parameters/fd002/) | [FD004](05_gradient_boosting/selected_parameters/fd004/) |
+| [CNN–LSTM](06_cnn_lstm_hibrit/README.md) | [FD001](06_cnn_lstm_hibrit/selected_parameters/fd001/) | [FD002](06_cnn_lstm_hibrit/selected_parameters/fd002/) | Kapsam dışı |
+
 ## Kurulum
 
 Komutları bu README'nin bulunduğu dizinde, 64 bit Python 3.12 ile çalıştırın. Windows'ta kısa bir klasör yolu kullanın. CPU kurulumu için Linux veya Windows x86-64 önerilir.

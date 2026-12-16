@@ -4,6 +4,14 @@
 
 Her zincir FD001 → FD002 → FD003 → FD004 sırasını izler. Dört görevde de FD001’in 14 sensörü ve ilgili FD001 eğitim bölmesinde öğrenilen sensör ve hedef ölçekleyicileri kullanılır.
 
+## Yöntemler ve hazır sonuçlar
+
+| Bölüm | Kapsam | Hazır sonuçlar |
+| --- | --- | --- |
+| [Temel yöntemler](01_temel_yontemler/) | CL01 ardışık ince ayar, CL02 çevrimiçi EWC, CL03 eşit olasılıklı replay | [Dış doğrulama](01_temel_yontemler/reports/REPORT.md) · [Notebook](01_temel_yontemler/reports/RESULTS.ipynb) |
+| [Birleşik ve öncelikli replay](02_birlesik_ve_oncelikli_replay/) | CL04 EWC ve eşit olasılıklı replay, CL06 hata önceliği, CL07 unutma önceliği | [Dış doğrulama](02_birlesik_ve_oncelikli_replay/reports/REPORT.md) · [Altı yöntemin karşılaştırması](02_birlesik_ve_oncelikli_replay/reports/SIX_METHOD_COMPARISON.md) |
+| [Resmî test](03_resmi_test/) | Her aşamada görülen görevlerde son gözlem ve beş çevrim aralıklı pencere değerlendirmesi | [Test raporu](03_resmi_test/reports/REPORT.md) · [Notebook](03_resmi_test/RESULTS.ipynb) |
+
 ## Başlangıç kayıtları
 
 Hazır raporları okumak için eğitim gerekmez. Yerel deney için [veriyi hazırlayın](../README.md) ve [FD001 CNN Self-Attention Last eğitimini](../04_cnn_attention/scripts/cnn_attention/README.md) tamamlayın. İki sürekli öğrenme deneyinde de aynı başlangıç kayıtlarını kullanabilirsiniz.

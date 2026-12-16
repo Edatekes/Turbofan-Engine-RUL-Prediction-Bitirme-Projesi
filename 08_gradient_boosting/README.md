@@ -2,6 +2,16 @@
 
 [Veriyi hazırlayın](../README.md#kurulum-ve-veriyi-hazırlama). [Hazır sonuçları](../GENEL_SONUCLAR.md) incelemek için eğitim gerekmez.
 
+## Deneyler ve hazır sonuçlar
+
+| Küme | Deney kodu | Dış doğrulama | Resmî test |
+| --- | --- | --- | --- |
+| FD001 | [Eğitim](src/fd001_gradient_boosting.py) · [Doğrulama](scripts/verify.py) | [Bölme bazında](results/fold_metrics.csv) | [Test özeti](results/fd001/official_test/summary.csv) |
+| FD002 | [Eğitim](src/train_subset.py) · [Doğrulama](scripts/verify.py) | [Bölme bazında](results/fd002/fold_metrics.csv) | [Test özeti](results/fd002/official_test/summary.csv) |
+| FD004 | [Eğitim](src/train_subset.py) · [Doğrulama](scripts/verify.py) | [Bölme bazında](results/fd004/fold_metrics.csv) | [Test özeti](results/fd004/official_test/summary.csv) |
+
+[Üç kümenin karşılaştırması](results/COMPARISON.md)
+
 ## Yerel çalıştırma
 
 Aşağıdaki komutları `08_gradient_boosting/` klasöründe çalıştırın. Her kümenin ilk komutu eğitim başlatır. Eğitim tamamlandıysa o satırı atlayın. Eğitim doğrulamasında kayıtları üreten kod sürümünü kullanın.

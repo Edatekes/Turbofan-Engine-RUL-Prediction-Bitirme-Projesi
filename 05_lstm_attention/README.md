@@ -2,6 +2,14 @@
 
 [Veri hazırlığından](../README.md) sonra komutları etkin Python ortamında `05_lstm_attention/` klasöründen çalıştırın. Örnek FD001 ve LSTM Flatten içindir. [Hazır sonuçları](../GENEL_SONUCLAR.md) okumak için eğitim gerekmez.
 
+## Deneyler ve hazır sonuçlar
+
+| Küme | Deney kodu | Dış doğrulama | Resmî test |
+| --- | --- | --- | --- |
+| FD001 | [Dört mimari](experiments/fd001/lstm_attention_163216/) | [Karşılaştırma](results/fd001/lstm_attention_163216/REPORT.md) | [Test raporu](results/fd001/lstm_attention_163216/OFFICIAL_TEST_REPORT.md) |
+| FD002 | [Dört mimari](experiments/fd002/lstm_attention_163216/) | [Karşılaştırma](results/fd002/lstm_attention_163216/REPORT.md) | [Test raporu](results/fd002/lstm_attention_163216/OFFICIAL_TEST_REPORT.md) |
+| FD004 | [Dört mimari](experiments/fd004/lstm_attention_163216/) | [Karşılaştırma](results/fd004/lstm_attention_163216/REPORT.md) | [Test raporu](results/fd004/lstm_attention_163216/OFFICIAL_TEST_REPORT.md) |
+
 ## Eğitim
 
 `preflight` kısa eğitim denemeleri yapar. `run` tam eğitimin ardından aynı çıktı dizininde doğrulama yapar ve rapor üretir. Eğitim tamamlandıysa bu bloğu atlayın.

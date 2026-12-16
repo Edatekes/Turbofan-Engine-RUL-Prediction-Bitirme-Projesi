@@ -2,6 +2,16 @@
 
 [Veriyi hazırlayın](../README.md#kurulum-ve-veriyi-hazırlama). [Hazır sonuçları](../GENEL_SONUCLAR.md) incelemek için eğitim gerekmez.
 
+## Deneyler ve hazır sonuçlar
+
+| Küme | Deney kodu | Dış doğrulama | Resmî test |
+| --- | --- | --- | --- |
+| FD001 | [Eğitim](src/train_fd001.py) · [Doğrulama](scripts/verify_fd001.py) | [Tohum bazında](results/fd001/seed_scores.csv) | [Test özeti](results/fd001/official_test/summary.csv) |
+| FD002 | [Eğitim](src/train_fd002.py) · [Doğrulama](scripts/verify_fd002.py) | [Tohum bazında](results/fd002/seed_scores.csv) | [Test özeti](results/fd002/official_test/summary.csv) |
+| FD004 | [Eğitim](src/train_fd004.py) · [Doğrulama](scripts/verify_fd004.py) | [Tohum bazında](results/fd004/seed_scores.csv) | [Test özeti](results/fd004/official_test/summary.csv) |
+
+[Üç kümenin karşılaştırması](results/official_test_comparison.csv)
+
 FD004 eğitim kayıtlarını doğrulamak için her motor bölmesinin ön işleme dosyaları gerekir. Henüz oluşturmadıysanız depo kökünden bir kez çalıştırın.
 
 ```bash
