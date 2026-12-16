@@ -145,7 +145,13 @@ Pytest tüm `test_*.py` dosyalarını tarar. Hibritlerin `scripts/test_inference
 
 GRU ve SVR birim testleri küçük sentetik örnekler kullanır. Deney verisi üzerinde kısa eğitim ve kesintiden devam testlerini ayrıca çalıştırmak için `--run-fit-checks` seçeneği gerekir. Normal kontrol komutu deney eğitimi başlatmaz.
 
-Tam CNN arşivi olmadan üç ayrıntılı kontrol `SKIPPED` olarak görünür. FD001 kontrolü iki eğitim paketindeki 700 ağırlık kaydını gerektirir. FD002 ve FD004 dış tahminleri ve koşul skorları ilgili yerel eğitim tamamlandığında denetlenir. Yalnızca ön kontrol yapılmışsa veya eğitim henüz bitmemişse bu iki denetim atlanır. Tamamlanma kaydı varken eksik sonuçlar ya da nihai çıktı varken eksik tamamlanma kaydı hata verir. Sürekli öğrenmede başlangıç ağırlığı gerektiren testler de yerel FD001 CNN koşusu oluşana kadar bekler. Eksik veya bozuk bir kaydın doğrulaması başarısız olur.
+Temiz kurulumda üç ayrıntılı CNN kontrolü `SKIPPED` olarak görünür. Yalnızca ön kontrol yapılmışsa veya eğitim henüz bitmemişse ilgili eğitim kayıtları denetlenmez.
+
+- **FD001** için pytest, `04_cnn_attention/runs/fd001/` altındaki `cnn_attention_comparison` ve `cnn_self_attention_last` paketlerini ayrı ayrı değerlendirir. Yalnızca bir paket tamamlanmışsa o paketi doğrular. İki paketin toplam 700 ağırlık kaydı yalnızca özgün tam arşiv denetiminde aranır.
+- **FD002 ve FD004** için ilgili yerel eğitim tamamlandığında dış tahminler ve çalışma koşullarına göre hesaplanan skorlar denetlenir.
+- **Sürekli öğrenme** için başlangıç ağırlıklarını kullanan testler, FD001 `cnn_self_attention_last` paketinin eğitim ve doğrulama kayıtlarını gerektirir. Bu testler için diğer FD001 paketini eğitmek gerekmez.
+
+Tamamlanmış bir eğitimin gerekli kayıtları eksik veya bozuksa ya da nihai çıktılar bulunduğu hâlde tamamlanma kaydı yoksa doğrulama hata verir.
 
 CNN doğrulaması kayıtlı ağırlıkları yükler, eğitim motorlarıyla ölçekleyicileri yeniden hesaplar ve dış tahminleri karşılaştırır. Farklı işlemcilerde kayan nokta hesapları için mutlak tolerans tahminlerde 0,001 çevrim, metriklerde 0,0001 çevrimdir. Ayrıntılar `repository_audit/` dizinine yazılır.
 
