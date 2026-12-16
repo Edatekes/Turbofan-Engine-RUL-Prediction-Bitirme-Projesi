@@ -22,7 +22,7 @@ Her hücrede sırasıyla **RMSE / MAE** yer alır. Her iki ölçü de çevrim ci
 | Paralel + FRM | 24,765 / 19,904 | 23,315 / 19,355 | Kapsam dışı |
 | Paralel + CBAM | 25,392 / 20,985 | 23,178 / 19,156 | Kapsam dışı |
 
-FD003 yalnızca aşağıdaki sürekli öğrenme zincirinde yer alır. Dört CNN–LSTM hibritinin bağımsız deney kapsamı FD001 ve FD002’dir.
+FD003 her iki sürekli öğrenme deneyinde de üçüncü görevdir. Dört CNN–LSTM hibritinin bağımsız deney kapsamı FD001 ve FD002’dir.
 
 Tablo ortalama skorları gösterir. Sinir ağlarında önce her eğitim tohumu için beş dış modelin skorları, sonra beş tohumun sonuçları ortalanır. SVR ve Gradient Boosting’de ortalama beş dış model üzerinden alınır. Ayrıntılı raporlardaki ± değerleri de sırasıyla tohumlar veya dış modeller arasındaki örnek standart sapmayı gösterir.
 
@@ -33,6 +33,8 @@ FD002’de dört CNN–LSTM hibriti, CNN, LSTM ve GRU ile aynı 17 sensörü ve 
 [Ayrıntılı CNN sonuçları](04_cnn_attention/reports/cnn_attention_official_tests.md) · [LSTM sonuçları](05_lstm_attention/README.md) · [GRU](06_gru/README.md) · [SVR](07_svr/results/COMPARISON.md) · [Gradient Boosting](08_gradient_boosting/results/COMPARISON.md) · [FD001 hibritleri](10_cnn_lstm_hibrit/fd001/REPORT.md) · [FD002 hibritleri](10_cnn_lstm_hibrit/fd002/COMPARISON.md)
 
 ## Sürekli öğrenme
+
+### Sürekli öğrenme 1 — Sabit FD001 ölçekleyicileri
 
 Altı yöntem aynı FD001 başlangıç modellerinden hareketle FD002, FD003 ve FD004 görevlerini sırayla öğrenir. Aşağıdaki **RMSE / MAE** değerleri, zincirin sonunda her kümenin resmî test motorlarının son gözlemindeki hatayı gösterir. İlk üç sütun, sonraki görevleri öğrendikten sonra önceki görevlerde korunan performansı da yansıtır.
 
@@ -46,3 +48,17 @@ Altı yöntem aynı FD001 başlangıç modellerinden hareketle FD002, FD003 ve F
 | CL07 · Unutmaya göre öncelikli replay | 14,581 / 10,677 | 43,335 / 37,867 | 15,361 / 11,388 | 43,006 / 38,227 |
 
 Örneğin son aşamada FD001 RMSE’si ardışık ince ayarda 15,893, eşit olasılıklı replay ile 14,075 çevrimdir. Aşama bazlı unutma hesabında aynı iki yöntemin FD001 hata artışı sırasıyla 2,003 ve 0,383 çevrimdir. [Resmî test ve unutma tabloları](09_surekli_ogrenme/03_resmi_test/reports/REPORT.md)
+
+### Sürekli öğrenme 2 — Göreve özgü sensör ölçekleme
+
+İlk üç yöntem aynı FD001 başlangıç modelleriyle FD001 → FD002 → FD003 → FD004 sırasını izler. Her görev kendi sensör ölçekleyicisini kullanır. FD001’de öğrenilen hedef ölçekleyicisi dört görev boyunca sabit kalır.
+
+Tablo, FD004 eğitimi tamamlandıktan sonra her kümenin resmî test motorlarının son gözleminde ölçülen **RMSE / MAE** değerlerini çevrim cinsinden gösterir. Her hücre beş dış bölme ve beş tohumla elde edilen 25 zincirin ortalamasıdır.
+
+| Yöntem | FD001 | FD002 | FD003 | FD004 |
+|---|---:|---:|---:|---:|
+| CL01 · Ardışık ince ayar | 15,021 / 11,034 | 15,588 / 11,354 | 14,051 / 10,694 | 16,269 / 12,455 |
+| CL02 · Çevrimiçi EWC | 15,062 / 11,082 | 15,604 / 11,341 | 14,092 / 10,714 | 16,270 / 12,414 |
+| CL03 · Eşit olasılıklı replay | 14,249 / 10,179 | 15,507 / 11,116 | 13,650 / 10,359 | 15,546 / 11,815 |
+
+[Resmî test ve unutma tabloları](sürekli_ögrenme2/02_resmi_test/reports/REPORT.md) · [İki ölçekleme yönteminin karşılaştırması](sürekli_ögrenme2/02_resmi_test/reports/COMPARISON.md)
