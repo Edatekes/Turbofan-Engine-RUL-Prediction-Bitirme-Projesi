@@ -3,8 +3,13 @@ import json,sys,hashlib
 import pandas as pd,numpy as np
 R=Path(__file__).resolve().parent
 assert json.loads((R/'verification.json').read_text())['passed']
-assert json.loads((R/'replay_verification.json').read_text())['passed']
-old=R.parent/'01_temel_yontemler'/'reports';out=R/'reports';out.mkdir(exist_ok=True)
+sys.path.insert(0, str(R.parent))
+from local_reports import local_reports
+
+old = local_reports(R.parent / '01_temel_yontemler')
+out = local_reports(R)
+if not json.loads((out / 'replay_verification.json').read_text())['passed']:
+    raise ValueError('Replay verification failed')
 frames=[pd.read_csv(p/'chain_metrics.csv') for p in [old,out]]
 assert all(len(f)==75 for f in frames)
 table=pd.concat(frames,ignore_index=True);assert not table.duplicated(['method','fold','seed']).any();table.to_csv(out/'six_method_chain_metrics.csv',index=False)
@@ -20,5 +25,5 @@ lines+=['','Önce her seed içinde beş dış fold ortalanır; ± beş seedin ö
 for name,row in last.iterrows():lines.append('|'+name+'|'+'|'.join(f'{row[t]:.3f}' for t in [1,2,3,4])+'|')
 lines+=['','## Karşılaştırmanın sınırları','','CL04 ile CL03 karşılaştırması aynı Uniform Replay yapısına Online EWC eklenmesini inceler. CL06/CL07 motoru eşit, pencereyi motor içinde öncelikli seçer. Bunların CL03 ile farkı hem örnekleme hem öncelik politikasını içerir; yalnız priority etkisi olarak sunulmaz. CL06 ve CL07 arasında ise residual veya sabit referansa göre hata artışı sinyali değişir.','','Bütün replay yöntemlerinin depoladığı ham motor/pencere kayıtları eşleşme denetiminden geçmiştir. Priority örneklerin buffer’a alınmasını veya silinmesini belirlemez. Importance correction yoktur (beta0); priority yöntemlerinde replay loss düz örnek MSE ortalamasıdır, motor dengesi sampler ile sağlanır. Güncel veri motor dengeli MSE kullanmaya devam eder.','','Sabit FD001 scalerları çok koşullu kümelerde büyük standartlaştırılmış değerler üretir; düşük forgetting yeni görevlerin yeterince öğrenildiğini tek başına göstermez. Görev bazlı hatalar ve öğrenme eğrileri birlikte yorumlanmalıdır. Sonuçlara bakılarak ölçekleme veya hiperparametre değiştirilmedi.','','CL04/06/07 için 900 yeni görev eğitimi tamamlandı. 100 Task1 checkpointi yeniden eğitilmeden kullanıldı. EWC/Fisher yalnız CL04’te, öncelik güncellemeleri yalnız CL06/CL07’de uygulanır. Resmî test dosyaları hiçbir aşamada açılmadı.']
 (out/'SIX_METHOD_COMPARISON.md').write_text('\n'.join(lines)+'\n')
-(R/'comparison_provenance.json').write_text(json.dumps(dict(first_phase_metrics_sha256=hashlib.sha256((old/'chain_metrics.csv').read_bytes()).hexdigest(),matched_task1_scores=True,official_test_used=False),indent=2))
+(out/'comparison_provenance.json').write_text(json.dumps(dict(first_phase_metrics_sha256=hashlib.sha256((old/'chain_metrics.csv').read_bytes()).hexdigest(),matched_task1_scores=True,official_test_used=False),indent=2))
 print(summary.to_string())

@@ -4,7 +4,7 @@ Bu kılavuz tam eğitim içindir. Hiperparametre aramasını atlamak için [refi
 
 Önce [kurulum ve veri hazırlığını](README.md) tamamlayın. Her kod bloğu depo kökünde başlar. Linux’ta Bash, Windows’ta Git Bash kullanın ve hata alınırsa sonraki adıma geçmeyin. Python'un doğrulama kontrollerini kapatan `-O` seçeneğini kullanmayın. Eğitimler uzun sürebilir. Bazı `preflight` komutları da kısa eğitim yapar. Yalnızca sonuçları okumak için [genel tabloyu](GENEL_SONUCLAR.md) açın.
 
-Yeniden üretim için ayrı bir çalışma kopyası kullanın. Özellikle sürekli öğrenmede rapor komutları mevcut özetleri yerel sonuçlarla günceller. Farklı koşuların çıktılarını birleştirmeyin. Ortam ve donanım değişirse süreler, ağırlıklar ve sayısal sonuçlar değişebilir.
+Yeniden üretim için ayrı bir çalışma kopyası kullanın. Farklı koşuların çıktılarını birleştirmeyin. Ortam ve donanım değişirse süreler, ağırlıklar ve sayısal sonuçlar değişebilir.
 
 ## Notebook dosyalarını koruma
 
@@ -87,6 +87,10 @@ Betik `10_cnn_lstm_hibrit/runs/fd002/` içindeki dört yerel koşunun tahminleri
 
 FD001 ilk görevdir. Her zincir eşleşen modelden FD002, FD003 ve FD004 ile sırayla devam eder. Resmî test sonuçları model seçimine katılmaz. Sabit ölçekleme ve göreve özgü ölçekleme ayrı dizinlere yazılır.
 
+Her iki deneyde de raporlar, grafikler ve yerel notebook’lar ilgili alt bölümün `runs/local_reports/` klasörüne yazılır. Örneğin ilk deneyin yerel resmî test özeti `09_surekli_ogrenme/03_resmi_test/runs/local_reports/summary.csv` dosyasıdır. Yeniden çalıştırma yerel tabloları ve grafikleri günceller. `--rebuild-notebook` yalnızca yerel notebook’u yedekleyip yeniler. Teslimdeki `reports/` klasörleri ve notebook’lar korunur.
+
+`verify_replay.py` kaydedilmiş örneklemeleri yeniden hesaplar. Tamamlandığında `02_birlesik_ve_oncelikli_replay/runs/local_reports/replay_verification.json` oluşur. Ardından `compare_six.py` iki grubun yerel raporlarını karşılaştırır. İlk iki grubun notebook’larını aşağıdaki tanı ve karşılaştırma komutları bittikten sonra açın.
+
 ### Sabit FD001 ölçekleme
 
 ```bash
@@ -111,7 +115,7 @@ cd ..
 
 ### Göreve özgü sensör ölçekleme
 
-`check_inputs.py` model eğitmeden motor bölmelerini ve dönüşümleri kontrol eder. FD002 ölçeklemesini yalnızca ilgili eğitim motorlarıyla yeniden hesaplayarak doğrular. Son satırdaki karşılaştırma betiği sabit ölçekleme deneyinin rapor tablosunu okur. İki yerel koşuyu karşılaştırmak için önce yukarıdaki altı yöntemin raporunu üretin.
+`check_inputs.py` model eğitmeden motor bölmelerini ve dönüşümleri kontrol eder. FD002 ölçeklemesini yalnızca ilgili eğitim motorlarıyla yeniden hesaplayarak doğrular. Son satırdaki karşılaştırma betiği iki deneyin yerel resmî test tablolarını okur. Önce yukarıdaki altı yöntemin resmî test raporunu üretin.
 
 ```bash
 set -e

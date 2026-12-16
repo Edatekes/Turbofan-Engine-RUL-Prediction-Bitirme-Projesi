@@ -8,9 +8,11 @@ from notebook_io import publish_notebook, rebuild_requested
 import json
 import numpy as np,pandas as pd,matplotlib.pyplot as plt
 R=Path(__file__).resolve().parent;sys.path.insert(0,str(R/'src'));import engine as e
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "09_surekli_ogrenme"))
+from local_reports import local_reports
 
 def main(*, rebuild_notebook=False):
- assert json.loads((R/'verification.json').read_text())['passed'];out=R/'reports';out.mkdir(exist_ok=True);rows=[];allmat=[];cost=[]
+ assert json.loads((R/'verification.json').read_text())['passed'];out=local_reports(R, create=True);rows=[];allmat=[];cost=[]
  for method in e.CFG['methods']:
   for fold in range(1,6):
    for seed in e.CFG['seeds']:

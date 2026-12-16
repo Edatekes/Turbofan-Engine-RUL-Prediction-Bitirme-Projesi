@@ -7,9 +7,10 @@ import numpy as np,pandas as pd,matplotlib.pyplot as plt
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
 R=Path(__file__).resolve().parent;sys.path.insert(0,str(R/'src'));import engine as e
+from local_reports import local_reports
 
 def main():
- assert json.loads((R/'verification.json').read_text())['passed'];out=R/'reports';out.mkdir(exist_ok=True);conditions={};audit=[]
+ assert json.loads((R/'verification.json').read_text())['passed'];out=local_reports(R, create=True);conditions={};audit=[]
  for t in [2,4]:
   rr=e.raw(t)
   for fold in range(1,6):

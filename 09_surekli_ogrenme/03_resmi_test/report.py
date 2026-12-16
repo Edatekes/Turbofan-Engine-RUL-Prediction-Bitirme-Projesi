@@ -1,5 +1,6 @@
 """Verify saved official predictions and report without fitting/selection."""
 from evaluate import *
+from local_reports import local_reports
 from notebook_io import publish_notebook, rebuild_requested
 from rul_runtime import portable_path
 os.environ.setdefault('MPLCONFIGDIR','/tmp/cl-official-mpl')
@@ -65,7 +66,7 @@ def main(*, rebuild_notebook=False):
     a=pd.read_csv(p).prediction.to_numpy()
     if first is None:first=a
     else:assert np.array_equal(first,a), 'Shared Task1 predictions differ'
- df=pd.DataFrame(rows);report=HERE/'reports';report.mkdir(exist_ok=True)
+ df=pd.DataFrame(rows);report=local_reports(HERE, create=True)
  df.to_csv(report/'chain_scores_and_forgetting.csv',index=False)
  metrics=['rmse','mae','forgetting_rmse','forgetting_mae','bwt_rmse','bwt_mae']
  keys=['method','seed','scope','stage','task']
@@ -82,9 +83,9 @@ def main(*, rebuild_notebook=False):
  for t in range(1,5):
   raw=np.loadtxt(source(t,'test'));labels=np.loadtxt(source(t,'RUL'));lengths=pd.Series(raw[:,0]).value_counts()
   sources[f'FD00{t}']=dict(training_sha256=sha(RAW/f'train_FD00{t}.txt'),fold_manifest_sha256=sha(BASE/f'config/FD00{t}_folds.json'),test_path=source(t,'test').relative_to(REPO).as_posix(),test_sha256=sha(source(t,'test')),label_path=source(t,'RUL').relative_to(REPO).as_posix(),label_sha256=sha(source(t,'RUL')),motors=len(labels),rows=len(raw),shorter_than_40=int((lengths<40).sum()),stride5_windows=int(sum(max(0,(int(n)-40)//5+1) for n in lengths)))
- save(HERE/'data_manifest.json',sources)
- save(HERE/'checkpoint_provenance.json',provenance)
- save(HERE/'verification.json',dict(passed=True,chains=150,stage_checkpoints=600,checkpoint_dataset_evaluations=pairs,metric_rows=len(df),prediction_files=1500,training_performed=False,model_selection_on_test=False,checks=['source checkpoint and scaler SHA256 match training completion','source hashes unchanged after inference','all output SHA256','all prediction metrics independently recomputed','official label alignment and cap','unique engine endpoints and exact window coverage','short-history padding metadata','condition metrics independently recomputed','all 6 methods x 5 folds x 5 seeds x 4 stages present','shared Task1 predictions identical across six methods','condition assignments identical across methods','fold manifests identical across training phases']))
+ save(report/'data_manifest.json',sources)
+ save(report/'checkpoint_provenance.json',provenance)
+ save(report/'verification.json',dict(passed=True,chains=150,stage_checkpoints=600,checkpoint_dataset_evaluations=pairs,metric_rows=len(df),prediction_files=1500,training_performed=False,model_selection_on_test=False,checks=['source checkpoint and scaler SHA256 match training completion','source hashes unchanged after inference','all output SHA256','all prediction metrics independently recomputed','official label alignment and cap','unique engine endpoints and exact window coverage','short-history padding metadata','condition metrics independently recomputed','all 6 methods x 5 folds x 5 seeds x 4 stages present','shared Task1 predictions identical across six methods','condition assignments identical across methods','fold manifests identical across training phases']))
  text=['# Altı sürekli öğrenme yöntemi — resmî test değerlendirmesi','', 'Yeni eğitim yapılmadı. Önceden eğitilmiş dış-fold modelleri ve her zincirin dondurulmuş Task 1 scaler’ları kullanıldı. Her yöntem için 25 zincir, dört görev aşamasında ayrı değerlendirildi. İç-fold modelleri kullanılmadı; test üzerinden ayar/epoch seçilmedi.','', '## Veri ve skor kuralları','', '14 sensör: '+str(SENSORS)+'. Pencere 40, RUL tavanı 125. Tahminler ters standardize edildi; negatif veya 125 üstü tahminler kırpılmadı. FD002/FD004 için koşul normalizasyonu eklenmedi; eğitimdeki FD001 scaler aynen korundu.','', '`official_last`: Her motorun son gözlemine tek tahmin. 40 çevrimden kısa geçmiş ilk normalize gözlemle soldan dolduruldu. `stride5`: 40,45,50,… bitişli pencereler; son pencere bu ızgarada değilse eklenmedi. Kısa motorlar yalnız official_last kapsamındadır.','', 'Her zincirde önce motor içi hata ortalaması, ardından motorlar arasında eşit ağırlık kullanıldı. RMSE, motor MSE ortalamasının kareköküdür. Beş fold skoru tohum içinde ortalandı; tablolarda beş tohum ortalaması ± örnek standart sapma verilir. Bu bir tahmin ensemble skoru değildir.','', '## Veri kapsamı','', '| Küme | Motor | Kısa geçmiş | Stride5 pencere |','|---|---:|---:|---:|']
  for t,v in sources.items():text.append(f"| {t} | {v['motors']} | {v['shorter_than_40']} | {v['stride5_windows']} |")
  for scope in ['official_last','stride5']:
@@ -115,7 +116,7 @@ def main(*, rebuild_notebook=False):
    text.append('| '+method+' | '+' | '.join(f'{vals.get(c,float("nan")):.3f}' for c in range(1,7))+' |')
  text.append("\n## Bulguların kısa yorumu\n\n- Replay içeren yöntemler FD001 ve FD003'te sade fine-tuning'e göre daha düşük son hata ve daha az unutma gösteriyor.\n- Son gözlem kapsamında CL06'nın FD001/FD003 ortalama RMSE'si 13.997/14.904; CL03'ün 14.075/14.913. Bu küçük farklar tohum değişkenliği yanında kesin üstünlük kanıtı değildir.\n- CL07 son gözlemde FD002/FD004'te en düşük ortalamaya sahip olsa da stride5'te CL03'ten daha kötü. Tek bir yöntem bütün değerlendirme kapsamlarında üstün değil.\n- FD002/FD004 son gözlem RMSE'si tüm yöntemlerde yaklaşık 43–45 çevrim. Replay unutmayı sınırlasa da bu kümelerdeki öğrenme sorununu çözmüş görünmüyor. Dondurulmuş FD001 normalizasyonu olası bir etkendir; bu test tek başına nedenselliği kanıtlamaz.\n- Fold modelleri aynı resmî test motorlarında değerlendirilmiştir; 25 skor 25 bağımsız test kümesi değildir. Verilen standart sapma tohumlar arası değişkenliktir, güven aralığı değildir.\n")
  (report/'REPORT.md').write_text('\n'.join(text)+'\n')
- nb={'nbformat':4,'nbformat_minor':5,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}},'cells':[{'cell_type':'markdown','metadata':{},'source':['# Resmî test sonuçları\nBu notebook yalnız mevcut sonuçları okur; eğitim yapmaz.']},{'cell_type':'code','execution_count':None,'metadata':{},'outputs':[],'source':['from pathlib import Path\nimport pandas as pd\nfrom IPython.display import display, Markdown, Image\nr = Path("reports")\ndisplay(Markdown((r/"REPORT.md").read_text()))\ndisplay(pd.read_csv(r/"summary.csv"))\ndisplay(Image(filename=str(r/"official_last_progression.png")))']} ]}
- publish_notebook(HERE/'RESULTS.ipynb', nb, rebuild=rebuild_notebook)
+ nb={'nbformat':4,'nbformat_minor':5,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}},'cells':[{'cell_type':'markdown','metadata':{},'source':['# Resmî test sonuçları\nBu notebook yalnız mevcut sonuçları okur; eğitim yapmaz.']},{'cell_type':'code','execution_count':None,'metadata':{},'outputs':[],'source':['from pathlib import Path\nimport pandas as pd\nfrom IPython.display import display, Markdown, Image\nr = Path(".")\ndisplay(Markdown((r/"REPORT.md").read_text()))\ndisplay(pd.read_csv(r/"summary.csv"))\ndisplay(Image(filename=str(r/"official_last_progression.png")))']} ]}
+ publish_notebook(report/'RESULTS.ipynb', nb, rebuild=rebuild_notebook)
  print(summary[(summary.stage==4)&(summary.scope=='official_last')].to_string(index=False))
 if __name__=='__main__':main(rebuild_notebook=rebuild_requested())

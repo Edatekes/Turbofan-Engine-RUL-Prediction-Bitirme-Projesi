@@ -4,10 +4,13 @@ from pathlib import Path
 import numpy as np,pandas as pd,torch
 R=Path(__file__).resolve().parent;sys.path.insert(0,str(R/'src'));import engine as e
 
+from local_reports import local_reports
+
 def main():
  assert json.loads((R/'verification.json').read_text())['passed'];summaries=[];memory=[];counts_rows=[];verified=0;storage=0
  for method in e.CFG['methods']:
   for fold in range(1,6):
+   print(method, 'fold', fold, 'verified epochs so far', verified, flush=True)
    for seed in e.CFG['seeds']:
     for inner in [1,2,3,0]:
      root=R/'results'/method/f'fold_{fold}'/f'seed_{seed}'/f'inner_{inner}'
@@ -38,6 +41,6 @@ def main():
         info.update(error_mean=float(errors.mean()),priority_signal_mean=float(signal.mean()),priority_signal_max=float(signal.max()),zero_signal_fraction=float((signal==0).mean()))
        summaries.append(info)
       for i,n in enumerate(total):counts_rows.append(dict(method=method,fold=fold,seed=seed,inner=inner,learning_task=task,buffer_task=int(buf['task'][i]),unit=int(buf['u'][i]),end=int(buf['end'][i]),draws=int(n)))
- out=R/'reports';out.mkdir(exist_ok=True);pd.DataFrame(summaries).to_csv(out/'replay_epoch_diagnostics.csv',index=False);[g.to_csv(out/f'replay_actual_window_frequencies_{name}.csv',index=False) for name,g in pd.DataFrame(counts_rows).groupby('method')];pd.DataFrame(memory).to_csv(out/'state_memory.csv',index=False)
- e.save(R/'replay_verification.json',dict(passed=True,epochs_verified=verified,storage_states_matched_to_original_cl03=storage,actual_draw_counts_verified=True,priority_formulas_verified=True,task_start_recomputed_from_selected_checkpoint=True,all_epoch_updates_verified=True,source='actual saved epoch probabilities, errors and counts; RNG independently replayed'))
+ out=local_reports(R, create=True);pd.DataFrame(summaries).to_csv(out/'replay_epoch_diagnostics.csv',index=False);[g.to_csv(out/f'replay_actual_window_frequencies_{name}.csv',index=False) for name,g in pd.DataFrame(counts_rows).groupby('method')];pd.DataFrame(memory).to_csv(out/'state_memory.csv',index=False)
+ e.save(out/'replay_verification.json',dict(passed=True,epochs_verified=verified,storage_states_matched_to_original_cl03=storage,actual_draw_counts_verified=True,priority_formulas_verified=True,task_start_recomputed_from_selected_checkpoint=True,all_epoch_updates_verified=True,source='actual saved epoch probabilities, errors and counts; RNG independently replayed'))
 if __name__=='__main__':main()

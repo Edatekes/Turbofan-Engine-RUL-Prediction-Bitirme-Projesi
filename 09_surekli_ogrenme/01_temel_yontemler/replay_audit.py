@@ -5,6 +5,7 @@ from pathlib import Path
 import sys,json
 import numpy as np,pandas as pd
 R=Path(__file__).resolve().parent;sys.path.insert(0,str(R/'src'));import engine as e
+from local_reports import local_reports
 assert json.loads((R/'verification.json').read_text())['passed']
 rows=[];summary=[];memory=[]
 for method in e.CFG['methods']:
@@ -24,4 +25,4 @@ for method in e.CFG['methods']:
       assert replays==row.replay_exposure
      for j,count in enumerate(counts):rows.append(dict(fold=fold,seed=seed,inner=inner,learning_task=task,buffer_task=int(buf['task'][j]),unit=int(buf['u'][j]),end=int(buf['end'][j]),draws=int(count)))
      summary.append(dict(fold=fold,seed=seed,inner=inner,learning_task=task,unique_replayed=int((counts>0).sum()),total_replayed=int(counts.sum()),never_selected_fraction=float((counts==0).mean()),empirical_frequency_ess=float(counts.sum()**2/(counts.astype(float)**2).sum()),probability_ess=len(counts),source='reconstructed independent replay RNG'))
-out=R/'reports';pd.DataFrame(rows).to_csv(out/'replay_window_frequencies.csv',index=False);pd.DataFrame(summary).to_csv(out/'replay_frequency_summary.csv',index=False);pd.DataFrame(memory).to_csv(out/'state_memory.csv',index=False)
+out=local_reports(R, create=True);pd.DataFrame(rows).to_csv(out/'replay_window_frequencies.csv',index=False);pd.DataFrame(summary).to_csv(out/'replay_frequency_summary.csv',index=False);pd.DataFrame(memory).to_csv(out/'state_memory.csv',index=False)
