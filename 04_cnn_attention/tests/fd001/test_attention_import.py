@@ -1,3 +1,5 @@
+import numpy as np
+import pandas as pd
 import pytest
 import ast,importlib.util,json
 from pathlib import Path
@@ -9,12 +11,54 @@ def test_fd001_sources():
         adapter.source_check(name)
 
 
-def test_imports_complete_and_unchanged():
+def check_local_predictions(source, config):
+    predictions = pd.read_csv(source / "outer_predictions.csv")
+    scores = pd.read_csv(source / "seed_scores.csv")
+    keys = ["architecture", "seed"]
+    expected = {(c["architecture"], seed) for c in config["candidates"]
+                for seed in config["seeds"]}
+    assert not predictions.duplicated(keys + ["unit_number", "end_cycle"]).any()
+    assert not scores.duplicated(keys).any()
+    assert set(scores.set_index(keys).index) == expected
+    assert np.isfinite(predictions[["prediction", "target"]]).all().all()
+    groups = predictions.groupby(keys)
+    assert set(groups.groups) == expected
+    for row in scores.itertuples():
+        group = groups.get_group((row.architecture, row.seed))
+        assert len(group) == 3386 and group.unit_number.nunique() == 100
+        error = group.prediction - group.target
+        mse = error.pow(2).groupby(group.unit_number).mean()
+        mae = error.abs().groupby(group.unit_number).mean()
+        np.testing.assert_allclose(
+            [np.sqrt(mse.mean()), mae.mean()],
+            [row.engine_rmse, row.engine_mae], rtol=0, atol=1e-4,
+        )
+
+
+def test_imports_complete_and_unchanged(completed_fd001_run):
+    checked = False
+    for name in adapter.NAMES:
+        source = ROOT / "runs" / "fd001" / name
+        if not source.exists():
+            continue
+        config = json.loads((ROOT / "experiments" / "fd001" / name /
+                             "config/experiment.json").read_bytes())
+        architectures = {c["architecture"] for c in config["candidates"]}
+        refits = len(architectures) * len(config["seeds"]) * config["outer_folds"]
+        if completed_fd001_run(source, refits, local=True):
+            check_local_predictions(source, config)
+            checked = True
+
+    # Only the original full archive is subject to the published import hashes.
     archives = [ROOT / "results/fd001" / name for name in adapter.NAMES]
-    if not any((p / "training_complete.json").exists() or any(p.glob("seed_[0-9]*")) for p in archives):
-        pytest.skip("FD001 tam eğitim arşivi teslim paketine dahil değil.")
-    assert adapter.check_import('cnn_attention_comparison')['checkpoints']==525
-    assert adapter.check_import('cnn_self_attention_last')['checkpoints']==175
+    if any((p / "training_complete.json").exists() or any(p.glob("seed_[0-9]*"))
+           for p in archives):
+        assert adapter.check_import("cnn_attention_comparison")["checkpoints"] == 525
+        assert adapter.check_import("cnn_self_attention_last")["checkpoints"] == 175
+        checked = True
+    if not checked:
+        pytest.skip("FD001 için tamamlanmış yerel eğitim veya tam arşiv yok.")
+
 
 def test_fd001_and_training_settings():
     a=json.loads((ROOT/'results/fd001/cnn_attention_comparison/protocol.json').read_text())
