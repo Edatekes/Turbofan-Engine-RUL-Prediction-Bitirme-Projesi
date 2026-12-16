@@ -48,7 +48,15 @@ def inputs(dataset, scaler_path=None):
     return np.stack(samples), meta
 
 
+def check_output(out):
+    root = ROOT / "runs"
+    target = out.resolve()
+    if target.is_relative_to(ROOT.parent) and (root.resolve() != root or not target.is_relative_to(root)):
+        raise ValueError(f"Output must be inside {root}: {out}")
+
+
 def evaluate(dataset, model_dir, out):
+    check_output(out)
     frames, rows, artifacts = [], [], []
     for fold in range(1, 6):
         path = model_dir / f'fold_{fold}.joblib'
@@ -82,5 +90,5 @@ if __name__ == '__main__':
     parser.add_argument('--model-dir', type=Path)
     parser.add_argument('--out', type=Path)
     args = parser.parse_args()
-    model_dir = ROOT/'models' if args.dataset == 'FD001' else ROOT/'models'/args.dataset.lower()
+    model_dir = ROOT/'runs/models' if args.dataset == 'FD001' else ROOT/'runs/models'/args.dataset.lower()
     evaluate(args.dataset, args.model_dir or model_dir, args.out or ROOT/'runs'/args.dataset.lower()/'official_test')

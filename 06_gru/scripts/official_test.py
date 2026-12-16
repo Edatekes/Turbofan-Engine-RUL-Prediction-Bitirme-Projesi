@@ -39,7 +39,15 @@ def test_windows(frame, values, labels):
     return np.asarray(windows, dtype=np.float32), meta
 
 
+def check_output(out):
+    root = ROOT / "runs"
+    target = out.resolve()
+    if target.is_relative_to(ROOT.parent) and (root.resolve() != root or not target.is_relative_to(root)):
+        raise ValueError(f"Output must be inside {root}: {out}")
+
+
 def evaluate(dataset, training_dir, out):
+    check_output(out)
     torch.set_num_threads(1)
     raw = load_data(subset=dataset, split="test", auto_download=False).reset_index(drop=True)
     files = [DEFAULT_DATA_DIR / f"{kind}_{dataset}.txt" for kind in ("test", "RUL")]
@@ -108,5 +116,5 @@ if __name__ == "__main__":
     parser.add_argument("--training-dir", type=Path)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    training = args.training_dir or ROOT / "results" / args.dataset.lower()
-    evaluate(args.dataset, training, args.out or ROOT / "runs" / args.dataset.lower() / "official_test")
+    training = args.training_dir or paths.result_dir(args.dataset.lower())
+    evaluate(args.dataset, training, args.out or paths.result_dir(args.dataset.lower()) / "official_test")

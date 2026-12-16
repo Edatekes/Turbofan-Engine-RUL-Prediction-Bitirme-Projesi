@@ -9,13 +9,13 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from paths import EDA
+from paths import EDA, result_dir
 from common import CANDIDATES, SEEDS, digest, predict, save, scores
 from fd003_fd004.pipeline import load_subset, restore, windows
 from model import GRURegressor
 from train_fd002 import select_candidate
 
-OUT = ROOT / "results/fd004"
+OUT = result_dir("fd004")
 
 
 def read(path):
@@ -23,6 +23,8 @@ def read(path):
 
 
 def main():
+    from official_test import check_output
+    check_output(OUT)
     torch.set_num_threads(1)
     protocol = read(OUT / "protocol.json")
     for name, checksum in protocol["source_hashes"].items():

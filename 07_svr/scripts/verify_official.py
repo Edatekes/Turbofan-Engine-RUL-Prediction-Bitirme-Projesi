@@ -5,16 +5,22 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from official_test import ROOT, sensors, preprocessor, DEFAULT_DATA_DIR, FILE_SHA256, file_digest, load_data
+from official_test import check_output, ROOT, sensors, preprocessor, DEFAULT_DATA_DIR, FILE_SHA256, file_digest, load_data
+
+
+def test_hashes(out):
+    files = ('summary.csv', 'provenance.json', 'predictions.csv.gz', 'fold_scores.csv')
+    return {name: file_digest(out / name) for name in files}
 
 
 def verify(dataset, model_dir, out):
+    check_output(out)
     meta = pd.read_csv(out/'predictions.csv.gz', float_precision='round_trip')
     summary = pd.read_csv(out/'summary.csv').set_index('scope')
     table = pd.read_csv(out/'fold_scores.csv').set_index(['scope','fold'])
     record = json.loads((out/'provenance.json').read_text())
     assert record['dataset'] == dataset and record['sensors'] == sensors(dataset)
-    assert len(record['models']) == 5 and list(sorted(meta.fold.unique())) == list(range(1,6))
+    assert sorted(r['fold'] for r in record['models']) == list(range(1,6)) and list(sorted(meta.fold.unique())) == list(range(1,6))
     for name, h in record['test_files'].items():
         assert file_digest(DEFAULT_DATA_DIR/name) == h == FILE_SHA256[name]
     raw = load_data(subset=dataset, split='test', auto_download=False)
@@ -55,7 +61,7 @@ def verify(dataset, model_dir, out):
             assert row.motors == q.unit_number.nunique() and row.windows == len(q)
     for scope,g in table.groupby(level='scope'):
         np.testing.assert_allclose(summary.loc[scope],[g.rmse.mean(),g.rmse.std(),g.mae.mean(),g.mae.std()])
-    (out/'verification.json').write_text(json.dumps(dict(passed=True,models=5,motors=len(truth),prediction_rows=len(meta),
+    (out/'verification.json').write_text(json.dumps(dict(passed=True, test_sha256=test_hashes(out), dataset=dataset, models=5,motors=len(truth),prediction_rows=len(meta),
         final_predictions_reproduced=True,all_endpoints_and_targets_verified=True,metrics_recomputed=True,
         short_final_histories=int((lengths<40).sum())),indent=2)+'\n')
 
@@ -66,5 +72,5 @@ if __name__ == '__main__':
     p.add_argument('--model-dir',type=Path)
     p.add_argument('--out',type=Path)
     a=p.parse_args()
-    folder=ROOT/'models' if a.dataset=='FD001' else ROOT/'models'/a.dataset.lower()
-    verify(a.dataset,a.model_dir or folder,a.out or ROOT/'results'/a.dataset.lower()/'official_test')
+    folder=ROOT/'runs/models' if a.dataset=='FD001' else ROOT/'runs/models'/a.dataset.lower()
+    verify(a.dataset,a.model_dir or folder,a.out or ROOT/'runs'/a.dataset.lower()/'official_test')

@@ -10,6 +10,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from train_fd001 import OUT,ROOT,SEEDS
 from common import save,scores
+from official_test import check_output
+check_output(OUT)
 selected=json.loads((OUT/'selected_models.json').read_text())
 summary=json.loads((OUT/'summary.json').read_text())
 oof=pd.read_csv(OUT/'oof_predictions.csv')

@@ -5,12 +5,19 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from official_test import ROOT, SEEDS, DEFAULT_DATA_DIR, FILE_SHA256, digest, read, save
+from official_test import check_output, paths, ROOT, SEEDS, DEFAULT_DATA_DIR, FILE_SHA256, digest, read, save
+
+
+def test_hashes(out):
+    files = ('summary.csv', 'provenance.json', 'predictions.csv.gz', 'model_scores.csv', 'seed_scores.csv')
+    return {name: digest(out / name) for name in files}
 
 
 def verify(dataset, training, out):
+    check_output(out)
     frame = pd.read_csv(out / "predictions.csv.gz")
     audit = read(out / "provenance.json")
+    assert audit["dataset"] == dataset
     for name, sha in audit["test_files"].items():
         assert sha == digest(DEFAULT_DATA_DIR / name) == FILE_SHA256[name]
     labels = np.loadtxt(DEFAULT_DATA_DIR / f"RUL_{dataset}.txt", dtype=int)
@@ -50,7 +57,7 @@ def verify(dataset, training, out):
     for scope, group in seeds.groupby("scope"):
         np.testing.assert_allclose(summary.loc[scope], [group.engine_rmse.mean(), group.engine_rmse.std(),
                                                        group.engine_mae.mean(), group.engine_mae.std()])
-    save(out / "verification.json", dict(passed=True, dataset=dataset, outer_models=25, motors=len(labels),
+    save(out / "verification.json", dict(passed=True, test_sha256=test_hashes(out), dataset=dataset, outer_models=25, motors=len(labels),
                                           prediction_rows=len(frame), padded_final_motors=int((lengths < 40).sum()),
                                           scopes=["official_last", "stride5"], test_used_for_selection=False))
 
@@ -61,5 +68,5 @@ if __name__ == "__main__":
     p.add_argument("--training-dir", type=Path)
     p.add_argument("--out", type=Path)
     a = p.parse_args()
-    training = a.training_dir or ROOT / "results" / a.dataset.lower()
-    verify(a.dataset, training, a.out or training / "official_test")
+    training = a.training_dir or paths.result_dir(a.dataset.lower())
+    verify(a.dataset, training, a.out or paths.result_dir(a.dataset.lower()) / "official_test")

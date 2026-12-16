@@ -1,9 +1,7 @@
 """Independently reload all inner/refit checkpoints and validate nested selection."""
-import os
 import sys,json
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-os.environ.setdefault('GRU_RUNS',str(Path(__file__).resolve().parents[1]/'results'))
 import numpy as np
 import pandas as pd
 import torch
@@ -27,6 +25,11 @@ def check_files(folder):
     return r,pd.read_csv(folder/'history.csv')
 
 def main():
+    from official_test import check_output
+    check_output(OUT)
+    for name in ('protocol.json', 'selected_models.json', 'summary.json'):
+        if not (OUT / name).is_file():
+            raise FileNotFoundError(OUT / name)
     torch.set_num_threads(1);x,meta,folds=prepare();units=meta.unit_number.to_numpy();y=meta.target.to_numpy()
     raw=load_data(DEFAULT_DATA_DIR,subset='FD001',split='train',auto_download=False)
     count=0;refits=0;all_predictions=[]

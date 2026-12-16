@@ -1,15 +1,15 @@
 """Independent full-data reconstruction, all checkpoint metrics, CV selection."""
-import os
 import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
-os.environ.setdefault('GRU_RUNS',str(Path(__file__).resolve().parents[1]/'results'))
 import train_fd002 as g
 from model import GRURegressor
 from fd002.pipeline import *
 import torch
 
 def main():
+    from official_test import check_output
+    check_output(g.OUT)
     import tempfile
     temp=tempfile.TemporaryDirectory()
     g.CACHE=Path(temp.name)

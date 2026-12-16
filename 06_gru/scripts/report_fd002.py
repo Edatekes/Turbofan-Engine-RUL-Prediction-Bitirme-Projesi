@@ -8,8 +8,12 @@ import numpy as np
 import pandas as pd
 import json
 
-def main():
-    out=g.OUT
+from paths import result_dir
+
+def main(dataset='fd002'):
+    out=result_dir(dataset)
+    from official_test import check_output
+    check_output(out)
     selected=json.loads((out/'selected_models.json').read_text());history=[];diagnostics=[];sels=[]
     for r in selected:
         base=out/f'seed_{r["seed"]}'/f'fold_{r["fold"]}'
@@ -28,15 +32,16 @@ def main():
     hist=pd.concat(history,ignore_index=True);diag=pd.DataFrame(diagnostics);ds=diag[diag.selected]
     hist.to_csv(out/'all_epoch_rmse.csv',index=False);diag.to_csv(out/'all_candidate_diagnostics.csv',index=False)
     ds.to_csv(out/'selected_inner_diagnostics.csv',index=False);pd.DataFrame(sels).to_csv(out/'selection_summary.csv',index=False)
-    # FD001 existing predictions only: no retraining, no altered source results.
-    oldfile=out.parent/'fd001/oof_predictions.csv';old=pd.read_csv(oldfile)
-    old=old[(old.end_cycle-40)%5==0]
-    assert len(old)==3386*5
-    records=[dict(seed=int(seed),**g.scores(v.target.to_numpy(),v.prediction.to_numpy(),v.unit_number.to_numpy())) for seed,v in old.groupby('seed')]
-    oldtable=pd.DataFrame(records);oldtable.to_csv(out/'fd001_gru_rescored_stride5.csv',index=False)
-    new=pd.read_csv(out/'seed_scores.csv');combined=pd.concat([oldtable.assign(dataset='FD001',engines=100,windows=3386),new.assign(dataset='FD002',engines=260,windows=8818)],ignore_index=True)
-    combined.to_csv(out/'dataset_comparison.csv',index=False)
-    g.save(out/'comparison_source_hashes.json',{str(oldfile.relative_to(out.parent)):g.digest(oldfile)})
+    oldfile=out.parent/'fd001/oof_predictions.csv'
+    if dataset == 'fd002' and oldfile.is_file():
+        old=pd.read_csv(oldfile)
+        old=old[(old.end_cycle-40)%5==0]
+        assert len(old)==3386*5
+        records=[dict(seed=int(seed),**g.scores(v.target.to_numpy(),v.prediction.to_numpy(),v.unit_number.to_numpy())) for seed,v in old.groupby('seed')]
+        oldtable=pd.DataFrame(records);oldtable.to_csv(out/'fd001_gru_rescored_stride5.csv',index=False)
+        new=pd.read_csv(out/'seed_scores.csv');combined=pd.concat([oldtable.assign(dataset='FD001',engines=100,windows=3386),new.assign(dataset='FD002',engines=260,windows=8818)],ignore_index=True)
+        combined.to_csv(out/'dataset_comparison.csv',index=False)
+        g.save(out/'comparison_source_hashes.json',{str(oldfile.relative_to(out.parent)):g.digest(oldfile)})
     for seed in g.SEEDS:
         fig,axes=plt.subplots(3,5,figsize=(18,9),sharey=True)
         for fold in range(1,6):
@@ -45,7 +50,7 @@ def main():
             ax.plot(h.epoch,h.training_rmse,label='Train stride5');ax.plot(h.epoch,h.validation_rmse,label='Validation stride5')
             ax.axvline(h.loc[h.validation_rmse.idxmin(),'epoch'],ls='--',color='gray');ax.set_title(f'Outer{fold}/Inner{inner}');ax.set_xlabel('Epoch');ax.grid(alpha=.2)
         axes[0,0].set_ylabel('Engine-balanced RMSE, cycles');axes[0,-1].legend(fontsize=7)
-        fig.suptitle(f'FD002 GRU — selected inner models — seed{seed}');fig.tight_layout();fig.savefig(out/f'learning_curves_{seed}.png',dpi=130);plt.close(fig)
+        fig.suptitle(f'{dataset.upper()} GRU — selected inner models — seed{seed}');fig.tight_layout();fig.savefig(out/f'learning_curves_{seed}.png',dpi=130);plt.close(fig)
     metrics=json.loads((out/'summary.json').read_text())['metrics']
     summary=dict(selected_inner_training_rmse=float(ds.training_rmse.mean()),selected_inner_validation_rmse=float(ds.validation_rmse.mean()),
         selected_gap=float(ds.gap.mean()),selected_best_to_last_degradation=float(ds.degradation.mean()),late_overfit_count=int(ds.late_overfit.sum()),
