@@ -1,5 +1,6 @@
 """Keep independent experiment packages with identical import names isolated."""
 
+import json
 import os
 import subprocess
 import sys
@@ -35,16 +36,37 @@ def pytest_collection_modifyitems(config, items):
                 item.add_marker(
                     pytest.mark.skip(reason="Short training requires --run-fit-checks")
                 )
-        if name in {
-            "test_task1_reuse_and_buffer",
-            "test_resume_equivalence",
-            "test_storage_and_reference_errors",
-            "test_old_method_numerics_unchanged",
-        }:
-            if not TASK1.exists():
-                item.add_marker(
-                    pytest.mark.skip(reason="Local FD001 CNN weights required")
-                )
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_runtest_call(item):
+    """Gate only continual-learning tests that load the local FD001 CNN."""
+    if item.name.split("[")[0] not in {
+        "test_task1_reuse_and_buffer",
+        "test_resume_equivalence",
+        "test_storage_and_reference_errors",
+        "test_old_method_numerics_unchanged",
+    }:
+        return
+
+    marker = TASK1 / "training_complete.json"
+    verification = TASK1 / "verification.json"
+    if not marker.exists():
+        # Preflight and interrupted runs already have a directory and may have weights.
+        if any((TASK1 / name).exists() for name in (
+            "verification.json", "repository_audit/verification.json",
+            "outer_predictions.csv", "seed_scores.csv",
+        )):
+            pytest.fail(f"FD001 tamamlanma kaydı eksik: {marker}")
+        pytest.skip("FD001 CNN Self-Attention Last eğitimi henüz tamamlanmadı.")
+
+    record = json.loads(marker.read_bytes())
+    assert record["inner_attempts"] == 150 and record["refits"] == 25
+    assert record["successful_inner"] + record["failed_inner"] == 150
+    # The training script writes the marker before it verifies the checkpoints.
+    if not verification.exists() and (TASK1 / ".run_lock").is_dir():
+        pytest.skip("FD001 CNN doğrulaması henüz tamamlanmadı.")
+    # task1_dir validates verification.json, the selection and checkpoint hashes.
 
 
 class PackageTests(pytest.File):
