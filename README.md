@@ -83,3 +83,7 @@ Her bölmede önce motorlar ayrılır. Dönüşümler ilgili eğitim motorların
 ## Veri kaynağı ve lisans
 
 C-MAPSS veri seti NASA Ames tarafından yayımlanmıştır (Saxena ve Goebel, 2008). Yedek [Zenodo kaydında](https://doi.org/10.5281/zenodo.15346912) belirtilen CC BY 4.0 lisansı proje kodunu kapsamaz. [Veri kaynağı, atıf ve kullanım koşulları](VERI_KAYNAGI.md).
+
+## Yapay zekâ kullanımı
+
+Bu depodaki kaynak kodların oluşturulması ve geliştirilmesinde OpenAI Codex kullanılmıştır.
