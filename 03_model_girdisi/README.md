@@ -13,7 +13,7 @@ Her pencere tek bir motorun zaman sırasındaki 40 çevrimini içerir. Hedef, pe
 | [Gradient Boosting](../08_gradient_boosting/) | FD001, FD002, FD004 | 40 | 1 | 125 | 560 veya 680 özellik |
 | [CNN–LSTM](../10_cnn_lstm_hibrit/) | FD001, FD002 | 40 | 5 | 125 | 40 × 14 veya 40 × 17 |
 | [Sürekli öğrenme](../09_surekli_ogrenme/) | FD001 → FD002 → FD003 → FD004 | 40 | 5 | 125 | 40 × 14 |
-| [Sürekli öğrenme 2](../sürekli_ögrenme2/01_temel_yontemler/reports/REPORT.md) | FD001 → FD002 → FD003 → FD004 | 40 | 5 | 125 | 40 × 14 |
+| [Sürekli öğrenme 2](../sürekli_ögrenme2/README.md) | FD001 → FD002 → FD003 → FD004 | 40 | 5 | 125 | 40 × 14 |
 
 Eğitim adımı 5 olduğunda pencere sonları 40, 45, 50… şeklinde ilerler. Adım 1 olduğunda 40, 41, 42… şeklinde ilerler. SVR ve Gradient Boosting bu nedenle aynı motor geçmişinden daha fazla eğitim örneği üretir. Bu iki model her pencereyi en eski çevrimden en yeniye doğru tek bir vektöre dönüştürür. [Genel sonuçlar](../GENEL_SONUCLAR.md) her resmî test motorunun son gözlemindeki hatayı gösterir.
 
