@@ -1,6 +1,6 @@
 # C-MAPSS veri kaynağı ve atıf
 
-A. Saxena and K. Goebel (2008). *Turbofan Engine Degradation Simulation Data Set*. NASA Prognostics Data Repository, NASA Ames Research Center, Moffett Field, CA. [NASA PCoE veri deposu, veri seti 6](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/).
+A. Saxena and K. Goebel (2008). *Turbofan Engine Degradation Simulation Data Set*. NASA Prognostics Data Repository, NASA Ames Research Center, Moffett Field, CA.
 
 Simülasyonun akademik kaynağı A. Saxena, K. Goebel, D. Simon ve N. Eklund (2008). *Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation*. International Conference on Prognostics and Health Management. [DOI 10.1109/PHM.2008.4711414](https://doi.org/10.1109/PHM.2008.4711414).
 
