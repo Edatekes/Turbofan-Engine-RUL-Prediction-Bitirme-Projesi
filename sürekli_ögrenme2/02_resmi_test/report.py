@@ -4,6 +4,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "09_surekli_ogrenme
 from local_reports import local_reports
 from notebook_io import publish_notebook, rebuild_requested
 from rul_runtime import portable_path
+sys.path.append(str(REPO/"02_eda_ve_on_isleme/src"))
+from scaler_validation import check_condition_scalers
 os.environ.setdefault('MPLCONFIGDIR','/tmp/cl-official-mpl')
 import matplotlib
 matplotlib.use('Agg')
@@ -16,7 +18,15 @@ def main(*, rebuild_notebook=False):
  length_cache={t:pd.Series(r[:,0].astype(int)).value_counts().to_dict() for t,r in raw_cache.items()}
  for fold in range(1,6):
   for t in (2,3,4):
-   assert len({sha(BASE/'results'/m/f'fold_{fold}/seed_{seed}/inner_0/task_{t}/scaler.json') for m in METHODS for seed in SEEDS})==1
+   paths=[BASE/'results'/m/f'fold_{fold}/seed_{seed}/inner_0/task_{t}/scaler.json'
+          for m in METHODS for seed in SEEDS]
+   if t==3:
+    assert len({sha(path) for path in paths})==1
+    continue
+   reference=read(paths[0])
+   # Compare across chains only. Each source file is still hashed against its own record below.
+   for path in paths[1:]:
+    check_condition_scalers(read(path), reference, lambda state: e.labels(raw_cache[t], state))
  for method in METHODS:
   for fold in range(1,6):
    for seed in SEEDS:

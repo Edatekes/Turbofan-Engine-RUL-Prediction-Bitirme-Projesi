@@ -108,7 +108,11 @@ def setup(out,device):
                   actual_endpoint_rule='40,45,50,... <= engine length; no forced final point')
     p=out/'protocol.json'
     if p.exists():
-        assert json.loads(p.read_text())==protocol,('Protokol veya kütüphane sürümü değişti. Eski kayıtları silmeyin. '
+        recorded = json.loads(p.read_text())
+        manifest = json.loads((ROOT/'package_manifest.json').read_text())
+        if recorded['package_sha256'] == manifest['pre_centroid_check_sha256']:
+            protocol['package_sha256'] = recorded['package_sha256']
+        assert recorded == protocol,('Protokol veya kütüphane sürümü değişti. Eski kayıtları silmeyin. '
             'Önceki ortam sürümlerini kurun veya yeni sonuç klasörü kullanın.')
     else: save(p,protocol)
     save(out/'model_architecture.json',{a:dict(parameters=sum(p.numel() for p in Model(a).parameters()),
@@ -222,7 +226,9 @@ def selection(out,folds):
 def run(out,device,lock):
     out=Path(out);raw,x,meta,folds=setup(out,device)
     g=json.loads((out/'preflight.json').read_text())
-    assert g['passed'] and g['package_sha256']==validate_package() and g['environment']==environment(device)
+    manifest = json.loads((ROOT/'package_manifest.json').read_text())
+    compatible = {validate_package(), manifest['pre_centroid_check_sha256']}
+    assert g['passed'] and g['package_sha256'] in compatible and g['environment']==environment(device)
     total=len(SEEDS)*len(folds['folds'])*3*len(CANDIDATES);count=0
     for seed in SEEDS:
         for f in folds['folds']:

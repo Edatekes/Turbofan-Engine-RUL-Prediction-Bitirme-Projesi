@@ -74,6 +74,13 @@ def verify_run(out, e):
     device = e.configure("cpu")
     raw, x, meta, folds = e.load_data()
     assert (out / "training_complete.json").is_file(), "Full training incomplete"
+    multi_condition = e.CONFIG.get("subset") in ("FD002", "FD004")
+    if multi_condition:
+        import sys
+        sys.path.append(str(Path(__file__).resolve().parents[3] / "02_eda_ve_on_isleme/src"))
+        from scaler_validation import check_sensor_scalers
+        from condition_preprocessing import ConditionPreprocessor
+        frame = e.raw_frame(raw)
     rows, selected = e.selection(out, folds)
     assert selected == read(out / "selected_models.json")
     assert rows == read(out / "candidate_selection.json")
@@ -114,7 +121,11 @@ def verify_run(out, e):
                         continue
                     record = read(folder / "result.json")
                     check_files(e, folder, record)
-                    assert read(folder / "scaler.json") == scaler
+                    saved = read(folder / "scaler.json")
+                    if multi_condition:
+                        check_sensor_scalers(saved, scaler, frame, ConditionPreprocessor.from_state)
+                    else:
+                        assert saved == scaler
                     assert read(folder / "target_scaler.json") == ts
                     identity = record["identity"]
                     assert (

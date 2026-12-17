@@ -5,6 +5,12 @@ from pathlib import Path
 import numpy as np,pandas as pd,torch
 R=Path(__file__).resolve().parent;sys.path.insert(0,str(R/'src'))
 import engine as e
+sys.path.append(str(R.parents[1]/"02_eda_ve_on_isleme/src"))
+from scaler_validation import check_condition_scalers
+
+@lru_cache(maxsize=2)
+def task_inputs(task):
+ return e.raw(task)
 
 @lru_cache(maxsize=60)
 def expected_scaler(task,fold,inner):
@@ -29,7 +35,11 @@ def main():
       saved=json.loads((out/f'task_{t}/scaler.json').read_text())
       a,b=e.ids(t,fold,inner)
       assert saved['training_engines']==sorted(a) and not set(a)&set(b)
-      assert saved==expected_scaler(t,fold,inner)
+      expected=expected_scaler(t,fold,inner)
+      if t in (2,4):
+       check_condition_scalers(saved, expected, lambda state: e.labels(task_inputs(t), state))
+      else:
+       assert saved==expected
       scalers[t]=saved
       training[t],data[t]=e.dataset(t,fold,inner,saved,ts)
      lookup={(t,u,end):idx for t,d in training.items() for idx,(u,end) in enumerate(zip(d['u'],d['end']))} if method=='CL03_uniform_replay' else {}

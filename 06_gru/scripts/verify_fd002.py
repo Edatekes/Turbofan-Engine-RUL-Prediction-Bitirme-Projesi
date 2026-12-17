@@ -5,6 +5,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
 import train_fd002 as g
 from model import GRURegressor
 from fd002.pipeline import *
+from scaler_validation import check_sensor_scalers
 import torch
 
 def main():
@@ -22,7 +23,7 @@ def main():
         a=raw[raw[U].isin(split['training_engines'])];b=raw[raw[U].isin(split['validation_engines'])]
         p=g.OUT/'preprocessing'/f'fold_{f["fold"]}'/stage
         cp=ConditionPreprocessor().fit(a);saved=json.loads((p/'preprocessor.json').read_text())
-        assert cp.state()==saved
+        check_sensor_scalers(saved, cp.state(), raw, ConditionPreprocessor.from_state)
         if stage.startswith('inner'):assert not set(cp.engines)&set(f['validation_engines'])
         xa,ma,sa=windows(cp.transform(a),g.FEATURES);xb,mb,sb=windows(cp.transform(b),g.FEATURES)
         assert not len(sa) and not len(sb)

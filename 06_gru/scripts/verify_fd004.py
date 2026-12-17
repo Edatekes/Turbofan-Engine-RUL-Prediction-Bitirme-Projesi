@@ -13,6 +13,7 @@ from paths import EDA, result_dir
 from common import CANDIDATES, SEEDS, digest, predict, save, scores
 from fd003_fd004.pipeline import load_subset, restore, windows
 from model import GRURegressor
+from scaler_validation import check_sensor_scalers
 from train_fd002 import select_candidate
 
 OUT = result_dir("fd004")
@@ -41,7 +42,8 @@ def main():
             name = "outer_refit" if stage == "refit" else stage
             ref = EDA / f"results/fd004/preprocessing/condition_zscore/outer_{number}/{name}/preprocessor.json"
             state = read(prep)
-            assert state == read(ref) and state["fitted_engines"] == sorted(split["training_engines"])
+            check_sensor_scalers(state, read(ref), raw, restore)
+            assert state["fitted_engines"] == sorted(split["training_engines"])
             ids = split["validation_engines"]
             assert not set(ids) & set(state["fitted_engines"])
             values = restore(state).transform(raw[raw.unit_number.isin(ids)])

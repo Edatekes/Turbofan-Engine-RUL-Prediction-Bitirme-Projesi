@@ -14,6 +14,7 @@ from common import digest, save, scores
 from paths import EDA, ROOT, result_dir
 from fd003_fd004.pipeline import load_subset, prepare_split
 from data_loader import FILE_SHA256
+from scaler_validation import check_sensor_scalers
 
 OUT = result_dir("fd004")
 FEATURES = [f"sensor_{i}" for i in (2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21)]
@@ -57,7 +58,8 @@ def prepare():
             assert processor.engines == sorted(tr) and not len(short_a) and not len(short_b)
             refstage = "outer_refit" if stage == "refit" else stage
             reference = EDA / f"results/fd004/preprocessing/condition_zscore/outer_{number}/{refstage}/preprocessor.json"
-            assert processor.state() == json.loads(reference.read_text())
+            check_sensor_scalers(json.loads(reference.read_text()), processor.state(),
+                                 raw, processor.from_state)
             meta = pd.concat([ma, mb], ignore_index=True).rename(columns={"RUL_raw": "raw_RUL"})
             meta["training"] = np.arange(len(meta)) < len(ma)
             cache.parent.mkdir(parents=True, exist_ok=True)

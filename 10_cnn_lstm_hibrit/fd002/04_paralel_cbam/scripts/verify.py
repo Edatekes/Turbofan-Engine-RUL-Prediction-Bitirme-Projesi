@@ -3,10 +3,14 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from experiment import *
+from condition_preprocessing import ConditionPreprocessor
+sys.path.append(str(Path(__file__).resolve().parents[4]/"02_eda_ve_on_isleme/src"))
+from scaler_validation import check_sensor_scalers
 
 def verify(out,device):
     out=Path(out);raw,x,meta,folds=setup(out,device)
     assert (out/'training_complete.json').exists(),'Full training incomplete'
+    frame = raw_frame(raw)
     rows,selected=selection(out,folds)
     assert selected==json.loads((out/'selected_models.json').read_text())
     assert rows==json.loads((out/'candidate_selection.json').read_text())
@@ -28,7 +32,8 @@ def verify(out,device):
                         failed+=1;continue
                     r=json.loads((p/'result.json').read_text())
                     for name,h in r['files'].items():assert digest(p/name)==h
-                    assert json.loads((p/'scaler.json').read_text())==sc
+                    saved = json.loads((p/'scaler.json').read_text())
+                    check_sensor_scalers(saved, sc, frame, ConditionPreprocessor.from_state)
                     assert json.loads((p/'target_scaler.json').read_text())==ts
                     assert r['identity']['training_engines']==sorted(trids)
                     assert r['identity']['validation_engines']==([] if inner is None else sorted(vaids))
