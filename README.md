@@ -82,4 +82,4 @@ Her bölmede önce motorlar ayrılır. Dönüşümler ilgili eğitim motorların
 
 ## Veri kaynağı ve lisans
 
-C-MAPSS verisinin kaynağı [NASA Ames Prognostics Data Repository](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/), A. Saxena ve K. Goebel (2008). [NASA kataloğunda](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data) lisans belirtilmemiştir. [Zenodo kaydı](https://doi.org/10.5281/zenodo.15346912) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) lisansı taşır. Bu lisans proje koduna otomatik olarak uygulanmaz. [Atıf, veri kullanımı ve lisans ayrıntıları](DATA_LICENSE.md).
+C-MAPSS veri seti NASA Ames tarafından yayımlanmıştır (Saxena ve Goebel, 2008). Yedek [Zenodo kaydında](https://doi.org/10.5281/zenodo.15346912) belirtilen CC BY 4.0 lisansı proje kodunu kapsamaz. [Veri kaynağı, atıf ve kullanım koşulları](VERI_KAYNAGI.md).
