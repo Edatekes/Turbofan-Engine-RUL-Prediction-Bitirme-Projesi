@@ -30,8 +30,26 @@ def test_target_weighting_and_roundtrip():
 
 def test_scaler_training_only(data):
     raw,x,m,f=data;ids=f['folds'][0]['inner_folds'][0]['training_engines']
-    _,sc=scale(raw,x,ids);changed=raw.copy();changed[~np.isin(raw[:,0],ids),5:]+=9999
-    _,other=scale(changed,x,ids);assert sc==other
+    from condition_preprocessing import ConditionPreprocessor
+
+    original, sc = scale(raw, x, ids)
+    changed = raw.copy()
+    changed[~np.isin(raw[:, 0], ids), 5:] += 9999
+    perturbed, other = scale(changed, x, ids)
+
+    # Parallel K-Means reductions can round the last digits differently.
+    expected, actual = sc.copy(), other.copy()
+    for key in ("centers_raw", "centers_standardized"):
+        np.testing.assert_allclose(actual.pop(key), expected.pop(key),
+                                   rtol=0, atol=1e-12, equal_nan=False, strict=True)
+    assert actual == expected
+    frame = raw_frame(raw)
+    np.testing.assert_array_equal(
+        ConditionPreprocessor.from_state(sc).conditions(frame),
+        ConditionPreprocessor.from_state(other).conditions(frame),
+    )
+    training = m.unit_number.isin(ids).to_numpy()
+    np.testing.assert_array_equal(original[training], perturbed[training])
 
 @pytest.mark.parametrize('a',ARCHS)
 def test_shape_gradient_and_eval(a):

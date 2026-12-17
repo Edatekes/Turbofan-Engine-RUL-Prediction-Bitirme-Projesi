@@ -40,7 +40,13 @@ def test_fit_scope_and_roundtrip(train,folds,method):
     # RUL labels cannot affect conditions or normalization.
     aa=a.copy();aa[['RUL_raw','RUL_125']]=-999
     pp=ConditionPreprocessor(method).fit(aa)
-    assert pp.state()==before
+    # Parallel K-Means reductions can round the last digits differently.
+    expected, actual = before.copy(), pp.state()
+    for key in ("centers_raw", "centers_standardized"):
+        np.testing.assert_allclose(actual.pop(key), expected.pop(key),
+                                   rtol=0, atol=1e-12, equal_nan=False, strict=True)
+    assert actual == expected
+    np.testing.assert_array_equal(pp.conditions(train), p.conditions(train))
 
 def test_chronological_mixed_conditions(train):
     a=train[train[U].isin([1,2])].copy();a['condition']=np.arange(len(a))%6
