@@ -8,9 +8,8 @@ PACKAGE=Path(__file__).resolve().parents[1]
 STAGE=PACKAGE.parents[2]
 OUT=STAGE/'runs/fd002_cnn4'
 sys.path.insert(0,str(STAGE/'scripts/fd002'))
-from attention_experiment import modules
+from attention_experiment import modules, verify
 _,e=modules(PACKAGE.name)
-from verify import verify
 from report import report
 
 def worker(job):
@@ -49,7 +48,12 @@ def main():
                 e.save(OUT/'parallel_progress.json',dict(completed_groups=done,total_groups=len(jobs),last_group=job,updated_unix=time.time()))
                 print(f'INNER GROUP {done}/{len(jobs)} completed: {job}',flush=True)
         print('All inner groups complete; original checked selection/refit pipeline begins',flush=True)
-        e.run(OUT,d,lock);verify(OUT,d);report(OUT)
+        e.run(OUT,d,lock)
+        verify(PACKAGE.name, OUT, e)
+        # The report reads the same verified audit as the standard CNN run.
+        audit = OUT / 'repository_audit' / 'verification.json'
+        e.save(OUT / 'verification.json', e.json.loads(audit.read_bytes()))
+        report(OUT)
         e.save(OUT/'progress.json',dict(stage='complete',updated_unix=time.time()))
         print('FULL TRAINING, VERIFICATION, REPORT COMPLETE',flush=True)
 if __name__=='__main__':main()
