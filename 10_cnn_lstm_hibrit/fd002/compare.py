@@ -13,8 +13,6 @@ RAW = DATA / "data/raw/CMAPSSData"
 MODELS = {
     "01_sirali": "Sıralı CNN–LSTM",
     "02_paralel": "Paralel CNN–LSTM",
-    "03_paralel_frm": "Paralel + FRM",
-    "04_paralel_cbam": "Paralel + CBAM",
 }
 
 

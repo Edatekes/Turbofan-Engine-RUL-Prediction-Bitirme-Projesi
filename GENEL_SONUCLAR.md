@@ -19,16 +19,14 @@ Her hücrede sırasıyla **RMSE / MAE** yer alır. Her iki ölçü de çevrim ci
 | Gradient Boosting | 14,279 / 10,517 | 15,556 / 12,163 | 17,640 / 13,181 |
 | Sıralı CNN–LSTM | 19,394 / 14,469 | 19,064 / 15,237 | Kapsam dışı |
 | Paralel CNN–LSTM | 24,097 / 18,703 | 23,210 / 19,241 | Kapsam dışı |
-| Paralel + FRM | 24,765 / 19,904 | 23,315 / 19,355 | Kapsam dışı |
-| Paralel + CBAM | 25,392 / 20,985 | 23,178 / 19,156 | Kapsam dışı |
 
-FD003 her iki sürekli öğrenme deneyinde de üçüncü görevdir. Dört CNN–LSTM hibritinin bağımsız deney kapsamı FD001 ve FD002’dir.
+FD003 her iki sürekli öğrenme deneyinde de üçüncü görevdir. İki CNN–LSTM hibritinin bağımsız deney kapsamı FD001 ve FD002’dir.
 
 Tablo ortalama skorları gösterir. Sinir ağlarında önce her eğitim tohumu için beş dış modelin skorları, sonra beş tohumun sonuçları ortalanır. SVR ve Gradient Boosting’de ortalama beş dış model üzerinden alınır. Ayrıntılı raporlardaki ± değerleri de sırasıyla tohumlar veya dış modeller arasındaki örnek standart sapmayı gösterir.
 
 FD002 ve FD004’te SVR ve Gradient Boosting, CNN/LSTM ile aynı 17 sensörü ve çalışma koşuluna göre ölçeklemeyi kullanır. Klasik modellerin eğitim pencereleri bir çevrim adımla ilerler.
 
-FD002’de dört CNN–LSTM hibriti, CNN, LSTM ve GRU ile aynı 17 sensörü ve altı çalışma koşuluna göre sensör ölçeklemesini kullanır.
+FD002’de iki CNN–LSTM hibriti, CNN, LSTM ve GRU ile aynı 17 sensörü ve altı çalışma koşuluna göre sensör ölçeklemesini kullanır.
 
 [Ayrıntılı CNN sonuçları](04_cnn_attention/reports/cnn_attention_official_tests.md) · [LSTM sonuçları](05_lstm_attention/README.md) · [GRU](06_gru/README.md) · [SVR](07_svr/results/COMPARISON.md) · [Gradient Boosting](08_gradient_boosting/results/COMPARISON.md) · [FD001 hibritleri](10_cnn_lstm_hibrit/fd001/REPORT.md) · [FD002 hibritleri](10_cnn_lstm_hibrit/fd002/COMPARISON.md)
 

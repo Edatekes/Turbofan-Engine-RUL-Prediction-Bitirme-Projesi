@@ -20,7 +20,13 @@ PACKAGES = [
 
 
 def test_package_coverage():
-    assert len(PACKAGES) == 22
+    hybrid = ROOT / "10_cnn_lstm_hibrit"
+    assert {p.parent for p in PACKAGES if hybrid in p.parents} == {
+        hybrid / subset / model
+        for subset in ("fd001", "fd002")
+        for model in ("01_sirali", "02_paralel")
+    }
+    assert len(PACKAGES) == 18
 
 
 @pytest.mark.parametrize(

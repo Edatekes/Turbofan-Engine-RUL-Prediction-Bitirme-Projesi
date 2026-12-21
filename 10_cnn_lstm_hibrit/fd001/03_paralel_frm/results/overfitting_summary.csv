@@ -1,2 +1,0 @@
-architecture,rmse_mean,rmse_std,mae_mean,mae_std,training_rmse,validation_rmse,gap,degradation,late_overfit,selected_inner,early_stopped
-paralel_frm,25.14940447613003,0.1464190116235652,20.792565874869723,0.2058884025340113,25.294566355151154,25.76981725192306,0.47525089677190596,0.0026860341345635182,2,75,11

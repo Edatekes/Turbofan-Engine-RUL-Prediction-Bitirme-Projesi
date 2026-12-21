@@ -19,8 +19,6 @@ ROOT = Path(__file__).resolve().parent
 NAMES = {
     "01_sirali": "Sıralı CNN–LSTM",
     "02_paralel": "Paralel CNN–LSTM",
-    "03_paralel_frm": "Paralel + FRM",
-    "04_paralel_cbam": "Paralel + CBAM",
 }
 SEEDS = {101, 211, 307, 1001, 2030}
 FOLDS = {(seed, fold) for seed in SEEDS for fold in range(1, 6)}
@@ -99,7 +97,7 @@ def main():
         data = {n: validate_inputs(p, n) for n, p in paths.items()}
     except FileNotFoundError as exc:
         raise SystemExit(
-            f"{source} eksik dosya: {exc.filename}. Dört deney aynı kaynaktan tamamlanmalı. Yayımlanmış sonuçlar için --source published kullanın."
+            f"{source} eksik dosya: {exc.filename}. İki deney aynı kaynaktan tamamlanmalı. Yayımlanmış sonuçlar için --source published kullanın."
         ) from exc
     out = runs / ("comparison_" + source)
     out.mkdir(parents=True, exist_ok=True)
@@ -159,16 +157,14 @@ def main():
     df.to_csv(out / "comparison.csv", index=False)
     (out / "verification_summary.json").write_text(json.dumps(sources, indent=2))
     lines = [
-        "# FD001 — Dört CNN–LSTM deneyi",
+        "# FD001 — İki CNN–LSTM deneyi",
         "",
-        "Dört deney ayrı yürütüldü. Mimari dışında aynı motor ayrımları, aday alanı ve eğitim kuralları kullanıldı. Test skorlarıyla model/ayar seçimi yapılmadı.",
+        "İki deney ayrı yürütüldü. Mimari dışında aynı motor ayrımları, aday alanı ve eğitim kuralları kullanıldı. Test skorlarıyla model/ayar seçimi yapılmadı.",
         "## Mimariler",
         "| Deney | Akış |",
         "|---|---|",
         "| Sıralı | Conv16/k5 → ReLU → Conv32/k3 → LSTM → son hidden → Dropout0,3 → Linear1 |",
         "| Paralel | Aynı girdide CNN ve LSTM → bütün zaman çıktılarında kanal concat → adaptive average pooling → Flatten → Dropout0,3 → Linear1 |",
-        "| Paralel + FRM | Aynı paralel kollar; concat sonrasında kanal ağırlıklandırma FRM, sonra aynı başlık |",
-        "| Paralel + CBAM | CNN kolunun çıkışına kanal32→8→32 ve zaman attention; sonra concat ve aynı başlık |",
         "İkinci convolution sonrasında ReLU yok. CNN zaman boyutu40 korunur. CNNstride1; pencere stride5. LSTM tek katman ve tek yönlü, hidden16/32. BatchNorm veya ek Dense gizli katmanı yok.",
         "## Ortak protokol",
         "FD001;14 sensör; pencere40;cap125;train/validation/outer/teststride5. Sensör ve motor dengeli hedef StandardScaler yalnız ilgili eğitim motorlarına fit. Motor dengeli standardizeMSE; RMSE/MAE ters dönüşümden sonra.",
@@ -209,9 +205,12 @@ def main():
         nbformat.v4.new_code_cell("""from pathlib import Path
 import pandas as pd
 from IPython.display import display, Image
-display(pd.read_csv('comparison.csv'))
-for f in sorted(Path.cwd().glob('*/official_test/test_model_rmse.png')):
-    display(Image(filename=str(f)))"""),
+scores = pd.read_csv('comparison.csv')
+display(scores)
+for model in scores['model']:
+    f = Path.cwd() / model / 'official_test/test_model_rmse.png'
+    if f.is_file():
+        display(Image(filename=str(f)))"""),
     ]
     publish_notebook(
         out / "COMPARISON.ipynb",

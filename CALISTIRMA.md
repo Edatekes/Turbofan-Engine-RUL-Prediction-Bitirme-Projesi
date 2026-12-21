@@ -51,7 +51,7 @@ cd ..
 
 ### CNN–LSTM
 
-Aşağıdaki örnekte küme `fd002`, mimari `01_sirali`. Her iki kümede de (`fd001`, `fd002`) diğer seçenekler `02_paralel`, `03_paralel_frm` ve `04_paralel_cbam`.
+Aşağıdaki örnekte küme `fd002`, mimari `01_sirali`. Her iki kümede de (`fd001`, `fd002`) diğer seçenek `02_paralel`.
 
 ```bash
 set -e
@@ -68,17 +68,17 @@ FD001 karşılaştırmasını depo kökünden çalıştırın.
 python 10_cnn_lstm_hibrit/report_comparison.py
 ```
 
-Yerel mimari klasörü yoksa betik dört yayımlanmış deneyin seçim, iç doğrulama ve resmî test kayıtlarını kullanır. Herhangi bir yerel mimari klasörü varsa dördünün de `10_cnn_lstm_hibrit/runs/fd001/` altında tamamlanmış olmasını bekler. Eksik yerel kayıtları yayımlanmış dosyalarla tamamlamaz. Kaynağı doğrudan seçmek için `--source published` veya `--source local` ekleyin.
+Yerel mimari klasörü yoksa betik yayımlanmış iki deneyin seçim, iç doğrulama ve resmî test kayıtlarını kullanır. Herhangi bir yerel mimari klasörü varsa ikisinin de `10_cnn_lstm_hibrit/runs/fd001/` altında tamamlanmış olmasını bekler. Eksik yerel kayıtları yayımlanmış dosyalarla tamamlamaz. Kaynağı doğrudan seçmek için `--source published` veya `--source local` ekleyin.
 
 Çıktılar seçilen kaynağa göre `10_cnn_lstm_hibrit/runs/fd001/comparison_published/` veya `comparison_local/` içine yazılır. [Yayımlanmış FD001 raporu](10_cnn_lstm_hibrit/fd001/REPORT.md) ve karşılaştırma defteri korunur.
 
-FD002'nin dört mimarisi için de yukarıdaki döngüyü ilgili klasör adıyla tamamlayın. Her mimari için betik yolundaki ve `--out` içindeki adı birlikte değiştirin. Ardından depo kökünden karşılaştırmayı çalıştırın.
+FD002’nin iki mimarisi için de yukarıdaki döngüyü ilgili klasör adıyla tamamlayın. Her mimari için betik yolundaki ve `--out` içindeki adı birlikte değiştirin. Ardından depo kökünden karşılaştırmayı çalıştırın.
 
 ```bash
 python 10_cnn_lstm_hibrit/fd002/compare.py
 ```
 
-Betik `10_cnn_lstm_hibrit/runs/fd002/` içindeki dört yerel koşunun tahminlerini denetler. Aynı dizinde `comparison.csv` ve `COMPARISON.md` üretir. [Yayımlanmış karşılaştırma](10_cnn_lstm_hibrit/fd002/COMPARISON.md) korunur.
+Betik `10_cnn_lstm_hibrit/runs/fd002/` içindeki iki yerel koşunun tahminlerini denetler. Aynı dizinde `comparison.csv` ve `COMPARISON.md` üretir. [Yayımlanmış karşılaştırma](10_cnn_lstm_hibrit/fd002/COMPARISON.md) korunur.
 
 <a id="surekli"></a>
 ## Sürekli öğrenme

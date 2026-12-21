@@ -1,8 +1,0 @@
-{
-  "passed": true,
-  "models_used": 25,
-  "new_training_runs": 0,
-  "unchanged_nested_checkpoints": true,
-  "selection_source": "nested selected_models.json",
-  "test_used_for_selection": false
-}

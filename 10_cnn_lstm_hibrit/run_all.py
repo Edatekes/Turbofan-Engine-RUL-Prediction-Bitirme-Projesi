@@ -1,9 +1,10 @@
-"""Run four independent approved FD001 experiments, one CPU thread each."""
+"""Run two independent approved FD001 experiments, one CPU thread each."""
 from pathlib import Path
 import subprocess,sys,os,json,time
 ROOT=Path(__file__).resolve().parent
-names=['01_sirali','02_paralel','03_paralel_frm','04_paralel_cbam']
+names=['01_sirali','02_paralel']
 def worker(name):
+    if name not in names: raise SystemExit(f"Unknown experiment: {name}")
     p=ROOT/'fd001'/name
     env=dict(os.environ,MPLBACKEND='Agg',MPLCONFIGDIR='/tmp/hybrid4-'+name,OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONUNBUFFERED='1')
     for action in ['preflight','run','final-test']:

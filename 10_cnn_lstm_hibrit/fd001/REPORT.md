@@ -1,8 +1,8 @@
-# FD001 — Dört CNN–LSTM deneyi
+# FD001 — İki CNN–LSTM deneyi
 
 
 
-Dört deney ayrı yürütüldü. Mimari dışında aynı motor ayrımları, aday alanı ve eğitim kuralları kullanıldı. Test skorlarıyla model/ayar seçimi yapılmadı.
+İki deney ayrı yürütüldü. Mimari dışında aynı motor ayrımları, aday alanı ve eğitim kuralları kullanıldı. Test skorlarıyla model/ayar seçimi yapılmadı.
 
 ## Mimariler
 
@@ -10,8 +10,6 @@ Dört deney ayrı yürütüldü. Mimari dışında aynı motor ayrımları, aday
 |---|---|
 | Sıralı | Conv16/k5 → ReLU → Conv32/k3 → LSTM → son hidden → Dropout0,3 → Linear1 |
 | Paralel | Aynı girdide CNN ve LSTM → bütün zaman çıktılarında kanal concat → adaptive average pooling → Flatten → Dropout0,3 → Linear1 |
-| Paralel + FRM | Aynı paralel kollar; concat sonrasında kanal ağırlıklandırma FRM, sonra aynı başlık |
-| Paralel + CBAM | CNN kolunun çıkışına kanal32→8→32 ve zaman attention; sonra concat ve aynı başlık |
 
 İkinci convolution sonrasında ReLU yok. CNN zaman boyutu40 korunur. CNNstride1; pencere stride5. LSTM tek katman ve tek yönlü, hidden16/32. BatchNorm veya ek Dense gizli katmanı yok.
 
@@ -29,8 +27,6 @@ Her modelde600iç eğitim+25refit; motorbazlıouter5/inner3. Aday seçimi üç i
 |---|---:|---:|---:|---:|
 | Sıralı CNN–LSTM | 20.935 ± 0.275 | 16.686 ± 0.312 | 20.630 ± 0.833 | 19.394 ± 0.400 |
 | Paralel CNN–LSTM | 24.533 ± 0.138 | 20.111 ± 0.192 | 23.111 ± 0.172 | 24.097 ± 0.124 |
-| Paralel + FRM | 25.149 ± 0.146 | 20.793 ± 0.206 | 24.464 ± 0.317 | 24.765 ± 0.125 |
-| Paralel + CBAM | 25.659 ± 0.162 | 21.368 ± 0.177 | 25.689 ± 0.263 | 25.392 ± 0.154 |
 
 
 
@@ -44,8 +40,6 @@ Testsonpencere: her100motora bir tahmin. Teststride5:40,45,...;kısa geçmişler
 |---|---:|---:|---:|---:|---:|
 | Sıralı CNN–LSTM | 21.123 | 21.613 | 0.490 | 0.002 | 576/600 |
 | Paralel CNN–LSTM | 24.523 | 24.932 | 0.409 | 0.013 | 512/600 |
-| Paralel + FRM | 25.295 | 25.770 | 0.475 | 0.003 | 575/600 |
-| Paralel + CBAM | 26.579 | 27.047 | 0.468 | 0.000 | 600/600 |
 
 
 
@@ -53,11 +47,9 @@ Eğitim ve doğrulama aynı stride5 ile ölçülür. Küçük gap tek başına b
 
 ## Sonuçların yorumu
 
-Bu dört kayıtlı deney içinde sıralı CNN–LSTM hem dış CV hem son-pencere testinde en düşük ortalama RMSE verdi. Bu, test sonucuna göre yeni bir model seçilip tekrar eğitildiği anlamına gelmez; bütün modellerin skorları korunmuştur.
+Bu iki deney arasında sıralı CNN–LSTM hem dış CV hem son-pencere testinde en düşük ortalama RMSE verdi. Bu, test sonucuna göre yeni bir model seçilip tekrar eğitildiği anlamına gelmez; bütün modellerin skorları korunmuştur.
 
-FRM ve CBAM, aynı paralel kontrolün üzerine bu deneyde iyileştirme getirmedi. Bu sonuç modüllerin bütün uygulamaları için genellenemez.
-
-Seçilen iç modellerde eğitim–doğrulama farkı yaklaşık0,4–0,5çevrim olsa da iki hata da yüksek. Özellikle CBAM’in600iç eğitiminin tamamı100epoch sınırına ulaştı; seçilen modellerin eğrileri bütçe sonunda hâlâ azalıyor. Bulgular belirgin aşırı öğrenmeden çok, bu eğitim reçetesi/bütçesi altında yetersiz yakınsamayla uyumludur. Bunun tek nedeninin öğrenme oranı, Adagrad veya mimari olduğu bu deneyle belirlenemez.
+Seçilen iç modellerde eğitim ve doğrulama hataları arasındaki fark yaklaşık 0,4–0,5 çevrim olsa da her iki hata da yüksek. Sıralı modelde 600 iç eğitimin 576’sı, paralel modelde 512’si 100 epoch sınırına ulaştı. Bulgular belirgin aşırı öğrenmeden çok, bu eğitim reçetesi/bütçesi altında yetersiz yakınsamayla uyumludur. Bunun tek nedeninin öğrenme oranı, Adagrad veya mimari olduğu bu deneyle belirlenemez.
 
 Önceki stride1 değerlendirmeleriyle burada kullanılan stride5 skorları doğrudan eşdeğer değildir. Resmî test skorlarının görülmesinden sonra yapılacak ayar değişiklikleri aynı testin bağımsız nihai değerlendirme olma niteliğini sınırlar.
 

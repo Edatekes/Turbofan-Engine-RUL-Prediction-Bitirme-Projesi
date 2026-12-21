@@ -10,8 +10,6 @@ Hazır sonuçları incelemek için eğitim gerekmez. Yerel deney için [veri haz
 | --- | --- | --- |
 | Sıralı | [Dış doğrulama](fd001/01_sirali/results/reports/sirali.md) · [Resmî test](fd001/01_sirali/results/official_test/report.md) | [Dış doğrulama](fd002/01_sirali/results/reports/sirali.md) · [Resmî test](fd002/01_sirali/results/official_test/report.md) |
 | Paralel | [Dış doğrulama](fd001/02_paralel/results/reports/paralel.md) · [Resmî test](fd001/02_paralel/results/official_test/report.md) | [Dış doğrulama](fd002/02_paralel/results/reports/paralel.md) · [Resmî test](fd002/02_paralel/results/official_test/report.md) |
-| Paralel + FRM | [Dış doğrulama](fd001/03_paralel_frm/results/reports/paralel_frm.md) · [Resmî test](fd001/03_paralel_frm/results/official_test/report.md) | [Dış doğrulama](fd002/03_paralel_frm/results/reports/paralel_frm.md) · [Resmî test](fd002/03_paralel_frm/results/official_test/report.md) |
-| Paralel + CBAM | [Dış doğrulama](fd001/04_paralel_cbam/results/reports/paralel_cbam.md) · [Resmî test](fd001/04_paralel_cbam/results/official_test/report.md) | [Dış doğrulama](fd002/04_paralel_cbam/results/reports/paralel_cbam.md) · [Resmî test](fd002/04_paralel_cbam/results/official_test/report.md) |
 
 ## Deney betikleri
 
@@ -19,8 +17,6 @@ Hazır sonuçları incelemek için eğitim gerekmez. Yerel deney için [veri haz
 |---|---|---|
 | Sıralı | [01_sirali](fd001/01_sirali/scripts/) | [01_sirali](fd002/01_sirali/scripts/) |
 | Paralel | [02_paralel](fd001/02_paralel/scripts/) | [02_paralel](fd002/02_paralel/scripts/) |
-| Paralel + FRM | [03_paralel_frm](fd001/03_paralel_frm/scripts/) | [03_paralel_frm](fd002/03_paralel_frm/scripts/) |
-| Paralel + CBAM | [04_paralel_cbam](fd001/04_paralel_cbam/scripts/) | [04_paralel_cbam](fd002/04_paralel_cbam/scripts/) |
 
 Örnek FD002 sıralı modeli içindir. Diğer deneylerde hem betik yolunda hem de `--out` değerinde küme ve mimari adını değiştirin. Her deney için ayrı bir dizin kullanın ve tüm adımlarda o dizini koruyun.
 
@@ -51,7 +47,7 @@ python fd002/01_sirali/scripts/pipeline.py final-test --out runs/fd002/01_sirali
 
 ## Yerel karşılaştırma
 
-İlgili kümenin dört mimarisi için resmî test tamamlandığında o kümeye ait satırı çalıştırın. İki komut da eğitim başlatmaz.
+İlgili kümenin iki mimarisi için resmî test tamamlandığında o kümeye ait satırı çalıştırın. İki komut da eğitim başlatmaz.
 
 ```bash
 python report_comparison.py --source local
