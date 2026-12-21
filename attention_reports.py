@@ -85,15 +85,22 @@ def verify_metrics(folder, predictions, conditional=False):
     return saved
 
 
-def training_summary(runs, ds, arch, experiment, verification, provenance):
+def resolve_training_dir(runs, ds, arch, experiment):
     candidates = [runs / ds / experiment]
     if arch.startswith("lstm_"):
         candidates.append(runs / ds / "lstm_attention_163216" / arch)
+    elif ds in ("fd002", "fd004") and experiment == "cnn_attention_4model":
+        candidates.append(runs / f"{ds}_cnn4")
     found = [p for p in candidates if p.is_dir()]
     if len(found) != 1:
         raise ValueError(f"Tek bir eğitim klasörü bekleniyor: {candidates}")
     train = found[0]
     check(train.resolve() == train, train)
+    return train
+
+
+def training_summary(runs, ds, arch, experiment, verification, provenance):
+    train = resolve_training_dir(runs, ds, arch, experiment)
     check(read(train / "verification.json")["passed"], train)
     if "training_protocol_sha256" in verification:
         check(digest(train / "protocol.json") == verification["training_protocol_sha256"], train)
