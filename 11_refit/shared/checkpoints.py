@@ -9,6 +9,8 @@ from run_safety import local_path
 
 # The original package used the same training and preprocessing implementations.
 ORIGINAL_PACKAGE = "dc6bd6dd9bf97d3c762f03132bf1aa3f6b56d924a08c561bab99399c15928ab7"
+# Removing experiments from the catalog did not change any retained fit.
+PREVIOUS_PACKAGE = "8ca37236f683f04c903b71f85ff8a5bf679d4498e456f8ea7b551fe3fd73ddd4"
 
 
 def require(ok, reason):
@@ -46,7 +48,11 @@ def check_model(folder, identity, config, engines):
     classic = key in ("svr", "gb")
     done = read(local_path(folder, folder / "complete.json"))
     require(
-        done["identity"] in (identity, dict(identity, package=ORIGINAL_PACKAGE)),
+        done["identity"] in (
+            identity,
+            dict(identity, package=PREVIOUS_PACKAGE),
+            dict(identity, package=ORIGINAL_PACKAGE),
+        ),
         "Paket, model, fold, seed veya seçim uyuşmuyor",
     )
     files = done["files"]

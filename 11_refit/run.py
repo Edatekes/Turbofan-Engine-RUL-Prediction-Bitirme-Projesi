@@ -94,7 +94,7 @@ def verify():
                 )
                 check(r.get("architecture", arch) == arch, str(file))
         count += len(rows)
-    check(count == 905, "Eksik seçim kaydı")
+    check(count == 805, "Eksik seçim kaydı")
     return count
 
 

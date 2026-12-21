@@ -3,7 +3,7 @@
 [Kurulum ve çıktı düzeni](../README.md)
 
 - Veri kümeleri FD001, FD002
-- Mimari adları paralel, paralel_cbam, paralel_frm, sirali
+- Mimari adları `sirali` ve `paralel`
 
 Gizli katman genişliği, öğrenme oranı, ağırlık cezası ve epoch sayısı seçilmiş kayıttan alınır. Adagrad kullanılır. Pencere uzunluğu 40 çevrimdir. Her dış katın parametreleri [seçim dosyalarında](selected_parameters/), motor bölmeleri [ayar dosyalarında](config/) yer alır.
 

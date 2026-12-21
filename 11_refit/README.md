@@ -44,7 +44,7 @@ python run.py list
 python run.py smoke cnn fd001 cnn_self_attention_last
 ```
 
-`verify` çevrimdışı çalışır. Dosya bütünlüğü, motor bölmeleri, 905 seçim kaydı ve varsa epoch medyanlarını kontrol eder. `list` her deneyin komut argümanlarını ve kayıt sayısını gösterir. Son sütundaki sayıyı komuta eklemeyin.
+`verify` çevrimdışı çalışır. Dosya bütünlüğü, motor bölmeleri, 805 seçim kaydı ve varsa epoch medyanlarını kontrol eder. `list` her deneyin komut argümanlarını ve kayıt sayısını gösterir. Son sütundaki sayıyı komuta eklemeyin.
 
 Betik önce NASA’yı, gerekirse Zenodo’yu dener. Betik arşivin ve 12 ham dosyanın SHA-256 değerlerini doğrular. İki kaynağa da erişilemiyorsa [doğru arşivi](DATA_LICENSE.md) açmadan `data/raw/CMAPSSData.zip` konumuna koyup aynı komutu çalıştırın. Her model gerekli ön işlemeyi kendisi yapar. Eğitimde yalnızca ilgili eğitim motorlarının verisiyle ölçekleme öğrenilir.
 
@@ -57,7 +57,7 @@ Betik önce NASA’yı, gerekirse Zenodo’yu dener. Betik arşivin ve 12 ham do
 | [GRU](03_gru/README.md) | gru | FD001, FD002, FD004 | 1 | 75 |
 | [SVR](04_svr/README.md) | svr | FD001, FD002, FD004 | 1 | 15 |
 | [Gradient Boosting](05_gradient_boosting/README.md) | gb | FD001, FD002, FD004 | 1 | 15 |
-| [CNN–LSTM](06_cnn_lstm_hibrit/README.md) | hybrid | FD001, FD002 | 4 | 200 |
+| [CNN–LSTM](06_cnn_lstm_hibrit/README.md) | hybrid | FD001, FD002 | 2 | 100 |
 
 Bir mimari ve veri kümesi için örnek kullanım
 
@@ -70,7 +70,7 @@ python run.py test cnn fd001 cnn_self_attention_last
 
 ```bash
 python run.py all gru fd002
-python run.py all hybrid fd001 paralel_cbam --fold 3 --seed 307
+python run.py all hybrid fd001 paralel --fold 3 --seed 307
 python run.py all svr fd001 --fold 1
 ```
 
@@ -107,6 +107,6 @@ python check_refit.py --smoke
 python check_refit.py --reference
 ```
 
-İlk komut 41 mimari ve veri kümesi birleşimini kısa modda sınar. İkincisi her aile için bir seçilmiş katı tam refit bütçesiyle çalıştırır ve iki test kapsamındaki RMSE ile MAE değerlerini `reference_scores.json` ile karşılaştırır. Her ikisi de daha önce doğrulanmış tamamlanmış modelleri kullanabilir. Referans skorları yalnızca bu karşılaştırmada okunur. Farklı işlemci ve kütüphane sürümlerinde sayısal farklar oluşabilir. Mutlak tolerans 0,00001 ve bağıl tolerans 0,000001'dir.
+İlk komut 37 mimari ve veri kümesi birleşimini kısa modda sınar. İkincisi her aile için bir seçilmiş katı tam refit bütçesiyle çalıştırır ve iki test kapsamındaki RMSE ile MAE değerlerini `reference_scores.json` ile karşılaştırır. Her ikisi de daha önce doğrulanmış tamamlanmış modelleri kullanabilir. Referans skorları yalnızca bu karşılaştırmada okunur. Farklı işlemci ve kütüphane sürümlerinde sayısal farklar oluşabilir. Mutlak tolerans 0,00001 ve bağıl tolerans 0,000001'dir.
 
 `selected_parameters/` altındaki kayıtlar seçim aşamasının sabit çıktılarıdır. `config/` motor bölmelerini, `src/` model ve hesaplama kodlarını, `scripts/` çalıştırma girişlerini içerir. Ortak işlevler bu paket içindeki `shared/` dizinindedir. Kaynak ve seçim sürümlerinin kimlikleri ile dosya özetleri `manifest.json` içindedir. Seçimlerin bağımsız olarak yeniden yapılması bu deneyin kapsamı dışındadır.
