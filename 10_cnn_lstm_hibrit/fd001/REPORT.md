@@ -55,4 +55,8 @@ Seçilen iç modellerde eğitim ve doğrulama hataları arasındaki fark yaklaş
 
 ## Dosyalar
 
-Her deneyin results/ klasöründe protokol,600iç/25soncheckpoint,scaler,epochgeçmişleri,seçimtabloları,seedskorları,grafikler ve RESULTS.ipynb bulunur. official_test/ altında modelbaşına tahminler/skorlar ve kullanılan checkpointlerin hashleri vardır.
+[Sıralı modelin](01_sirali/results/) ve [paralel modelin](02_paralel/results/) sonuç klasörlerinde deney protokolü, model seçim kayıtları, dış doğrulama skorları, öğrenme eğrileri ve `RESULTS.ipynb` bulunur.
+
+Her modelin `official_test/` klasöründe resmî test raporu, model ve tohum bazında hata ölçümleri, özet tablo, RMSE grafiği ve doğrulama kaydı yer alır.
+
+Model ağırlıkları, ölçekleyiciler, her epoch’a ait ayrıntılı eğitim kayıtları ve tek tek pencere tahminleri depoya dahil edilmemiştir.
